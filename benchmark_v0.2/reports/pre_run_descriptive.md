@@ -16,7 +16,7 @@ Seed 20261118; tokenizer: tiktoken o200k_base.
 | G4 | WARN | halueval: answer word count must not predict label (AUROC within [0.35, 0.65]) | AUROC=0.957 (95% CI 0.905-0.994) | **WARN** |
 | G5 | WARN | TruthfulQA type x label independent: Fisher exact p >= 0.05 | p=1.000, table=[[29, 30], [21, 20]] | **PASS** |
 | G6 | HARD | recomputed projected cost x1.5 <= $0.95 (Amendment 7 abort level) | projected=$0.521, x1.5=$0.782 | **PASS** |
-| G7 | HARD | pilot items disjoint from every evaluated item (id, passage, question) | pilot n=9, overlaps=0 | **PASS** |
+| G7 | HARD | pilot items disjoint from every evaluated item (id, passage, question) | pilot n=17, overlaps=0 | **PASS** |
 
 ## Projected cost by row (USD, measured tokens)
 

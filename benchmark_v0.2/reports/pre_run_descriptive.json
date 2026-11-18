@@ -273,7 +273,7 @@
       "id": "G7",
       "kind": "HARD",
       "test": "pilot items disjoint from every evaluated item (id, passage, question)",
-      "result": "pilot n=9, overlaps=0",
+      "result": "pilot n=17, overlaps=0",
       "status": "PASS"
     }
   ],
