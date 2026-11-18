@@ -62,3 +62,7 @@ Supersedes the single-model line items above where they conflict. Prices: gpt-4o
 | **Per-model total** | **$0.372** | **$0.365** | **$0.045** |
 
 Shared: decomposition once (gpt-4o-mini) $0.048; d=0 $0.011; d=2 (gated) $0.061. **Projected total $0.90; with 2x margin $1.80** (under the $3.00 abort and the $3.50 cap). Gate G6 will be re-run on the 322-item set before any paid call.
+
+## Revision 2 (2026-11-18): fourth model (Amendment 6)
+
+`qwen/qwen3.6-35b-a3b`, $0.10 / $0.90 per 1M tokens, reasoning disabled by request. Projected per-model total about $0.50 (about 1.5M input and 0.39M output tokens). **Projected total $1.40; with 2x margin $2.80.** Runner order and a $2.40 cumulative-actual check before each new model keep the $3.00 abort from being reached. If thinking cannot be disabled (pilot gate), the model is dropped and projected total returns to $0.90.
