@@ -48,3 +48,17 @@ Per-call cost = `in_tokens * 1.5e-7 + out_tokens * 6e-7`. Token counts below are
 - **LongFact is cut.** It has no ground-truth labels without search-augmented annotation (SAFE), which is out of budget; passage-level F1 is undefined without labels. The spec marked it optional.
 - **No semantic-entropy runs** (clustering needs NLI calls); stated in Limitations.
 - Costs are for 1 seed; no multi-seed or multi-model runs.
+
+## Revision 1 (2026-11-18): three models, 322 items (Amendment 5)
+
+Supersedes the single-model line items above where they conflict. Prices: gpt-4o-mini $0.15/$0.60, claude-haiku-5.5 $0.10/$0.50, llama-3.1-8b-instruct $0.02/$0.04 per 1M tokens (in/out). Non-OpenAI token and verbosity multipliers assumed 1.1x in / 1.3-1.4x out.
+
+| Item | gpt-4o-mini | claude-haiku-5.5 | llama-3.1-8b |
+|---|---|---|---|
+| Verify sub-claims (122 passages x 12, single call) | $0.156 | $0.149 | $0.018 |
+| Table 1 QA, k=5 (200 items) | $0.106 | $0.102 | $0.012 |
+| Table 1 WikiBio whole-passage, k=5 (122) | $0.092 | $0.082 | $0.012 |
+| P(True), 322 items | $0.017 | $0.033 | $0.002 |
+| **Per-model total** | **$0.372** | **$0.365** | **$0.045** |
+
+Shared: decomposition once (gpt-4o-mini) $0.048; d=0 $0.011; d=2 (gated) $0.061. **Projected total $0.90; with 2x margin $1.80** (under the $3.00 abort and the $3.50 cap). Gate G6 will be re-run on the 322-item set before any paid call.

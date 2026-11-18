@@ -136,3 +136,27 @@ Evidence: `qa/risk_register.md`, `qa/simulation_results.json`, `qa/decision_rule
 6. **Secondary tie-breaking score.** Mean verbalized `confidence` over the k = 5 calls, reported alongside the primary scores, at no cost.
 7. **Pilot (corrects an earlier plan).** The pilot, 3 WikiBio hallucinated passages and 6 QA items, is drawn only from rows outside the 250 evaluated items and outside the pooled WikiBio set. Pilot outputs are excluded from every analysis. Pilot gate: JSON parse success >= 95%; flag rate on sub-claims from `accurate` sentences in [0.03, 0.60]; real token use within 1.5x of the estimate. If the gate fails, the prompt is revised once, the revision is logged here, and the pilot is repeated. After the pilot, all prompts are frozen: SHA-256 of each prompt is written into every trace and any later change requires a new amendment and a re-run of the affected stage.
 8. **Engineering controls (not statistical, listed for the audit trail).** Resumable idempotent runner; `max_tokens` caps; retry cap 2; per-stage spend caps (aggregation plus E1 <= $0.40, Table 1 <= $0.50, each gated item <= $0.45); global abort at $3.00; `model` and `provider` logged per call; mock-provider test suite must pass before the first paid call (no label, dataset name or HaluEval `knowledge` in any prompt; 1-based sentence-index round trip; trace replay reproduces tables; computed vs reported cost within 5%).
+
+### Amendment 5 (2026-11-18, still before any API call): three models, at least 100 items per dataset
+
+**Models (all via OpenRouter, non-reasoning, JSON mode supported; prices from the public model list on 2026-11-18, per 1M tokens in/out):**
+
+| Model | Why | Price | Logprobs |
+|---|---|---|---|
+| `openai/gpt-4o-mini` | mid-size closed model (the original single model) | $0.15 / $0.60 | yes |
+| `anthropic/claude-haiku-5.5` | different vendor, expected strongest | $0.10 / $0.50 | no (P(True) uses the preregistered verbalized fallback) |
+| `meta-llama/llama-3.1-8b-instruct` | small open-weights model, expected weakest | $0.02 / $0.04 | yes |
+
+If a model fails the pilot gate (item 7 of Amendment 4) after one prompt-format fix, it is replaced by `google/gemma-3-27b-it` and the substitution is logged here.
+
+**Sample size.** Every dataset has at least 100 items: TruthfulQA 100, HaluEval 100, WikiBio 122 (the pooled set of Amendment 4: 61 factual plus 61 hallucinated). Table 1 therefore runs on **322 items per model**. The earlier 250-item and 50-passage figures are labeled subsets.
+
+**Design simplifications that make three models affordable and comparable.**
+- Decomposition runs **once** with `openai/gpt-4o-mini` and is shared by all three verifiers, so every model sees identical sub-claims, identical n_i and identical frozen bins. Limitation: the decomposer is fixed.
+- All three models get identical frozen prompts and temperatures. Each model is analysed **separately** with the Amendment 4 rule; there is no cross-model pooled test and no test of model differences. The paper reports each model's outcome (SUPPORTED / PARTIAL / REFUTED / INCONCLUSIVE) and states "k of 3" mechanically.
+- The faithful SelfCheckGPT-Prompt is dropped; SC-YN is the only SelfCheckGPT-style baseline and is named as such.
+- d=0 and d=2 (over-verification) run on `openai/gpt-4o-mini` and TruthfulQA only, gated at $1.80 cumulative.
+- The scrubbed analysis (Amendment 3) is computed offline for every model at no cost. The 20-claim hand check is done only if some model's primary outcome is SUPPORTED.
+- The self-consistent-error replication is offline and runs on every model's Table 1 data.
+
+**Budget.** Projected $0.90 (per model: gpt-4o-mini $0.37, claude-haiku-5.5 $0.37, llama-3.1-8b $0.05; shared decomposition $0.05; d=0 plus gated d=2 $0.07), $1.80 with 2x margin. Stage caps: gpt-4o-mini and claude-haiku-5.5 $0.60 each, llama-3.1-8b $0.10, decomposition $0.10, d=0/d=2 $0.15. Global abort $3.00; hard cap $3.50.
