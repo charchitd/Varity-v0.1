@@ -128,7 +128,10 @@ def pilot(rng: random.Random, tq_used: set[int], hv_used: set[int], wiki_used: s
                     "text": r["right_answer"] if lab == "factual" else r["hallucinated_answer"], "meta": {"pilot": True}})
     spare = [i for i, row in enumerate(wds) if i not in wiki_used
              and any(a == "major_inaccurate" for a in row["annotation"])]
-    for i in rng.sample(spare, 3):
+    chosen = rng.sample(spare, 3)
+    rich = sorted((i for i in spare if i not in chosen),
+                  key=lambda i: (-sum(a == "accurate" for a in wds[i]["annotation"]), i))[:8]
+    for i in chosen + rich:
         it = _wiki_item(wds[i], i, "hallucinated", "pilot")
         it["id"] = f"pilot_{it['id']}"
         out.append(it)

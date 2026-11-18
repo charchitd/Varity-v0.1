@@ -99,6 +99,11 @@ def flag_subclaim(verdict: str) -> bool:
     return verdict != "supported"
 
 
+def flag_hard(verdict: str) -> bool:
+    """Secondary flag definition: only an explicit 'contradicted' verdict flags (uncertain does not)."""
+    return verdict == "contradicted"
+
+
 def rule_any(flags: list[bool]) -> bool:
     return any(flags)
 

@@ -200,3 +200,23 @@ None of these uses any model output. Code: `v02/` (prompts, scoring, client, sta
 7. **Pilot gate** is evaluated per model on `pilot_*` traces only: parse rate >= 95%, flag rate on sub-claims from `accurate` sentences in [0.03, 0.60], zero reasoning tokens, mean completion tokens <= 150, mean verifier-call cost <= 1.5x the plan (350 in / 30 out tokens).
 8. **Provider routing** is not pinned; `model` and `provider` are stored in every trace.
 9. **Live mode** exists only behind `--mode live --confirm-live`; the default is the mock transport.
+
+### Amendment 10 (2026-11-18, after the pilot, before the main run): pilot results, provider pins, prompt freeze
+
+**Pilot (live, items outside the evaluated sets).** 17 pilot items (3 TruthfulQA, 3 HaluEval, 11 WikiBio hallucinated passages; 8 chosen as the spare passages with the most `accurate` sentences, deterministically, so the flag-rate gate has data). Both models passed every gate: parse rate 100%; no reasoning tokens (Qwen thinking-off confirmed); logprobs returned by both; mean completion tokens 36 (gpt-4o-mini) and 21 (Qwen); verifier-call cost 0.42x and 0.56x of plan. Pilot spend **$0.026** (counted toward the $1.00; the ledger persists).
+
+| Pilot, 122 sub-claims from `accurate` sentences | gpt-4o-mini | qwen3.6-35b-a3b |
+|---|---|---|
+| not-supported rate | 0.352 | 0.164 |
+| contradicted-only rate | 0.320 | 0.115 |
+| uncertain | 4 | 6 |
+
+**Changes made because of the pilot (none uses evaluated-item output).**
+1. **Pilot gate strengthened.** The first pilot had only 6 `accurate`-sentence sub-claims per model, too few to judge a flag rate. The gate now also requires at least 30 such sub-claims (122 reached).
+2. **Providers pinned, no fallback:** `openai/gpt-4o-mini` to OpenAI, `qwen/qwen3.6-35b-a3b` to Parasail (fp8, logprobs). The first pilot run was served by three Qwen backends (CoreWeave, Parasail, AkashML), which is a reproducibility risk. The first 9 pilot items were run unpinned; main-run items are all pinned.
+3. **Secondary flag definition.** Besides the primary flag (verdict != supported), every rule and fit is also reported with "contradicted-only" flags (`scoring.flag_hard`). Because `uncertain` is rare in the pilot (4 and 6 of 122), the two definitions are expected to differ little; the primary definition and all decision rules are unchanged.
+4. **Prompts frozen.** SHA-256 of every template is in `data/prompt_hashes.json` and in every trace. Any later prompt change needs a new amendment and a rerun of the affected stage.
+
+**Expectation recorded before the main run (so it cannot be rationalised later).** If true factual claims are flagged at the pilot rates, any-flag should saturate for gpt-4o-mini: with per-claim flag probability about 0.32-0.35, P(passage flagged) is about 0.88 at 5 sub-claims and about 0.99 at 12, leaving little length variation to detect, so an INCONCLUSIVE outcome for gpt-4o-mini is likely. For Qwen (about 0.12-0.16 per claim) the curve is not saturated (about 0.66 at 6 sub-claims, 0.89 at 12), so it is the more informative model for the length test. The pilot passages are hallucinated passages' accurate sentences, so main-run rates may differ. Neither outcome is tuned for.
+
+**Budget for the main run:** spent so far $0.026; projected main stages about $0.52 (G6); abort remains $0.95 cumulative.

@@ -105,6 +105,8 @@ def test_qwen_request_disables_reasoning(tmp_path):
     assert t.payloads[0]["reasoning"] == {"enabled": False}
     asyncio.run(llm.call(**call_kw(1)))
     assert "reasoning" not in t.payloads[1]
+    assert t.payloads[0]["provider"] == {"order": ["Parasail"], "allow_fallbacks": False}
+    assert t.payloads[1]["provider"] == {"order": ["OpenAI"], "allow_fallbacks": False}
 
 
 def test_key_loader_and_no_key_exposure(tmp_path, monkeypatch):
@@ -196,7 +198,7 @@ def test_pilot_gate_passes_and_catches_reasoning_tokens(tmp_path):
     asyncio.run(S.run_pilot(llm, GPT, pilot, tmp_path))
     g = S.pilot_gate(llm, GPT, tmp_path)
     assert g["passed"], g
-    _, llm_q = mk(tmp_path / "q", MockTransport(reasoning_tokens=200))
+    _, llm_q = mk(tmp_path / "q", MockTransport(reasoning_tokens=20))
     asyncio.run(S.run_pilot(llm_q, QWEN, pilot, tmp_path / "q"))
     gq = S.pilot_gate(llm_q, QWEN, tmp_path / "q")
     assert not gq["passed"] and gq["reasoning_tokens"] > 0

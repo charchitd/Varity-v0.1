@@ -218,8 +218,10 @@ def pilot_gate(llm: LLM, model: str, root: Path) -> dict:
     planned = (PLANNED_VERIFY_TOKENS[0] * spec.price_in + PLANNED_VERIFY_TOKENS[1] * spec.price_out) / 1e6
     mean_cost = sum(t["cost_counted"] for t in verify) / len(verify) if verify else 0.0
     ratio = mean_cost / planned
-    res = {"model": model, "parse_rate": parse_rate, "accurate_flag_rate": flag_rate, "mean_completion_tokens": mean_ct,
+    res = {"model": model, "parse_rate": parse_rate, "accurate_flag_rate": flag_rate, "n_accurate_subclaims": len(sub),
+           "mean_completion_tokens": mean_ct,
            "reasoning_tokens": reasoning, "cost_ratio_vs_plan": ratio, "n_traces": len(traces)}
-    res["passed"] = bool(parse_rate >= 0.95 and flag_rate is not None and 0.03 <= flag_rate <= 0.60
+    res["passed"] = bool(parse_rate >= 0.95 and len(sub) >= 30 and flag_rate is not None
+                         and 0.03 <= flag_rate <= 0.60
                          and mean_ct <= 150 and reasoning == 0 and ratio <= 1.5)
     return res

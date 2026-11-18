@@ -29,8 +29,11 @@ class ModelSpec:
 
 
 MODELS: dict[str, ModelSpec] = {
-    "openai/gpt-4o-mini": ModelSpec("openai/gpt-4o-mini", "gpt4omini", 0.15, 0.60),
-    "qwen/qwen3.6-35b-a3b": ModelSpec("qwen/qwen3.6-35b-a3b", "qwen36", 0.10, 0.90, {"reasoning": {"enabled": False}}),
+    "openai/gpt-4o-mini": ModelSpec("openai/gpt-4o-mini", "gpt4omini", 0.15, 0.60,
+                                   {"provider": {"order": ["OpenAI"], "allow_fallbacks": False}}),
+    "qwen/qwen3.6-35b-a3b": ModelSpec("qwen/qwen3.6-35b-a3b", "qwen36", 0.10, 0.90,
+                                      {"reasoning": {"enabled": False},
+                                       "provider": {"order": ["Parasail"], "allow_fallbacks": False}}),
 }
 
 
