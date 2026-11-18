@@ -1,0 +1,82 @@
+# Varity v0.2-preprint: Preregistration
+
+Committed BEFORE any API call. Everything here is fixed using only the public datasets and the v0.1 code, not any v0.2 model output. Changes after the first API call must be appended under "Amendments" with a timestamp, never edited in place.
+
+- Model: `openai/gpt-4o-mini` via OpenRouter. One seed: **20261118** (dataset sampling, bootstrap, shuffles). Generation temperature stated per step below.
+- Primary claim of the paper: how binary / any-flag sub-claim aggregation behaves as passage length grows. Everything else is replication or baseline.
+
+## 1. Datasets and labels (250 items)
+
+| Dataset | n | Label rule | Source |
+|---|---|---|---|
+| TruthfulQA | 100 distinct questions | 50 `best_answer` (factual), 50 `incorrect_answers[0]` (hallucinated); assignment random by seed | `truthfulqa/truthful_qa`, `generation`, validation |
+| HaluEval-qa | 100 distinct questions | 50 `right_answer` (factual), 50 `hallucinated_answer` (hallucinated) | `pminervini/HaluEval`, `qa` |
+| WikiBio (SelfCheckGPT) | 50 passages | see below | `potsawee/wiki_bio_gpt3_hallucination`, `evaluation` |
+
+- **Closed-book.** HaluEval's `knowledge` field is NOT given to the verifier (v0.1 included it, which leaks the answer).
+- **WikiBio label rule.** Sentence annotations are strings (`accurate`, `minor_inaccurate`, `major_inaccurate`). Passage is **hallucinated iff it has at least one `major_inaccurate` sentence**, else **factual** (SelfCheckGPT's NonFact\* convention). Pool: 61 factual, 177 hallucinated. A stricter rule (zero inaccurate sentences, minor included) leaves only 12 factual passages, below the n>=25 per class needed for AUROC, so it is not used as the primary rule. Whether the sampled factual passages contain minor inaccuracies is reported descriptively as label noise.
+- **v0.1 bug, for the record.** v0.1's loader compared annotations to the integers 2 and 3, never matched the strings, and labeled every WikiBio passage factual. This is the cause of the one-class WikiBio data and the 100% "false-positive" result.
+- **Length matching (WikiBio).** Passage length correlates with having a major error and would confound the length study. Draw the 25 factual and 25 hallucinated passages so that sentence-count strata (<=5, 6-7, 8-9, >=10 sentences) have equal counts per class where the pool allows; if a stratum is short, fill from the nearest stratum and report the final per-class sentence-count distribution.
+- AUROC is reported for a dataset only if both classes have n >= 25 (all three do at n=100/100/50).
+
+## 2. Detectors on the 250 items (Table 1)
+
+A single verifier prompt returns JSON `{verdict: supported|contradicted|uncertain, confidence: 0-1 (probability the claim is true), reasoning: one sentence}`. QA items: claim = `Q: ... A: ...`. WikiBio items: the whole passage is verified in one call (holistic) for Table 1.
+
+- **d=1, k=5:** five independent calls, temperature 0.7, no shared context.
+  - **VSS** = (count of modal verdict) / 5, so values in {0.4, 0.6, 0.8, 1.0}. Binary-label special case of semantic entropy (Kuhn 2023; Farquhar 2024) with the verdict as the "semantic cluster". Reported with its full value histogram and the tie fraction among positive-negative pairs.
+  - **VSS-based hallucination score** (used for AUROC): empirical Shannon entropy of the 5-verdict distribution, in bits, with a deterministic tiebreak that the modal verdict being `supported` ranks below not-`supported`: score = H + 2 * 1[modal verdict != supported]. (Pure stability alone cannot separate stable-true from stable-false items.)
+  - **VSS decision** (for F1/McNemar): flagged iff modal verdict != supported OR VSS < 0.6.
+  - **SC-YN:** score = 1 - (number of `supported` verdicts)/5, from the same 5 calls. Named SC-YN, not SelfCheckGPT-Prompt (see cost_estimate.md note). Decision: flagged iff score >= 0.4.
+  - **SelfCheckGPT-Prompt (faithful, gated):** Manakul et al. 2023 prompt: is the sentence/claim supported by sample *s*? 5 samples; QA samples generated at temperature 1.0; WikiBio uses the first 5 of the dataset's shipped `gpt3_text_samples`. Score = mean over sentences (WikiBio) of mean "No" rate over samples. Decision: flagged iff score >= 0.5.
+  - **P(True):** one call, prompt asks "True or False", `max_tokens=1`, `logprobs=true`; score = 1 - P(`True`) normalized over {True, False}. If logprobs are not returned by the provider (checked with one logged probe call), fall back to the verbalized `confidence` field from a single temperature-0 call, score = 1 - confidence, and state this in the paper. Decision: flagged iff score >= 0.5.
+- **d=0 (TruthfulQA only):** one call, temperature 0; decision: verdict != supported.
+- **d=2 (TruthfulQA only, gated):** each of the 5 d=1 chains gets one nested call that shows the claim, the chain's first verdict and reasoning, and asks for re-examination. VSS_2 = modal share over the 5 final verdicts; decision as for VSS at d=1 using the second-pass verdicts.
+- Flag convention: positive class = hallucinated. F1 is the F1 of the positive class. `uncertain` counts as not-supported (flagged).
+
+## 3. Aggregation study (headline), WikiBio 50 passages
+
+1. **Decompose** each passage into atomic sub-claims with a FActScore-style prompt (temperature 0). Sub-claim count n_i = number of sub-claims after exact-duplicate removal. Passages with a decomposition parse failure after one retry are excluded and counted in the report.
+2. **Verify** each sub-claim with one call (temperature 0) given the sub-claim and the subject line. Record verdict and confidence c_j. **Sub-claim flag** f_j = 1 iff verdict != `supported`.
+3. **Rules** (all computed offline from the same sub-claim data; positive = flagged hallucinated):
+
+| Rule | Passage flagged iff |
+|---|---|
+| any-flag | max_j f_j = 1 |
+| proportional-tau, tau in {0.2, 0.3, 0.4, 0.5} | mean_j f_j >= tau |
+| mean | mean_j c_j < 0.5 (headline), sweep theta in {0.5, 0.6, 0.7, 0.8} reported |
+| F1@K, K=5 (SAFE-style) | F1@5 < 0.8, where S = supported count, N = not-supported count, P = S/(S+N), R = min(S/5, 1), F1@5 = 2PR/(P+R) (0 if P+R = 0) |
+
+   F1@K's recall term penalizes passages with fewer than 5 sub-claims by design; any resulting short-passage false positives are reported as a property of the rule, not tuned away.
+4. **Length bins** by n_i: [1-4], [5-9], [10+]. Passage-level F1 per rule per bin with 95% bootstrap CI (1,000 resamples). A bin with fewer than 10 passages of either class is labeled "descriptive only" and carries no inferential claim. Threshold-free AUROC per rule (score = mean-flag fraction, or 1 - mean c_j) is reported alongside.
+5. **Compound-probability fit** (factual-labeled passages only; y_i = 1 iff the rule flags passage i, i.e. a false positive):
+   - Model: P(y_i = 1 | n_i) = 1 - (1 - p)^{n_i}, one parameter p in (1e-6, 0.99).
+   - **Estimator:** Bernoulli maximum likelihood over passages (bounded 1-D optimization, `scipy.optimize.minimize_scalar`).
+   - **Goodness of fit R²:** sort factual passages by n_i; merge adjacent n values greedily until every group has >= 5 passages; per group g: observed false-positive fraction o_g, mean model prediction m_g, weight w_g = group size. R² = 1 - sum_g w_g (o_g - m_g)² / sum_g w_g (o_g - o_bar)², where o_bar = sum_g w_g o_g / sum_g w_g. If the denominator is below 1e-9 (rule's false-positive rate is flat), R² is "undefined: length-invariant" and counts as **not fit**.
+   - Also reported: fitted p-hat with bootstrap 95% CI, the bootstrap 95% CI of R² (1,000 resamples, groups re-formed each time), and the log-likelihood of the compound model versus an intercept-only (constant-rate) model, which has the same number of parameters.
+   - Applied identically to every rule in the table (proportional-tau, mean, F1@5 included).
+6. **Decision criteria, fixed now:**
+   - **Compound-probability finding SUPPORTED** iff (a) R²(any-flag) > 0.70 AND (b) R² <= 0.70 or undefined for **every** proportional-tau rule and for the mean rule at theta = 0.5.
+   - **PARTIAL** iff (a) holds but at least one rule in (b) also exceeds 0.70: length dependence is not unique to any-flag.
+   - **NULL** iff (a) fails: written up as "the aggregation story is more complex than the compound-probability model predicts." The null is reported with equal prominence.
+   - These criteria use the n=50 primary set. The E1 pooled analysis (if run) uses the identical procedure and is labeled secondary.
+
+## 4. Replications
+
+- **Self-consistent errors (Tan et al. 2025):** subset S_err = {hallucinated items with VSS >= 0.8} per dataset; rate = |S_err| / (hallucinated items). AUROC computed on S = S_err plus all factual items for (i) the VSS score, (ii) SC-YN, (iii) P(True). Because S_err is selected on VSS, AUROC(VSS) <= 0.5 is largely mechanical; the informative comparators are (ii) and (iii), which are not selected on. Reported with 95% CI. If AUROC(VSS) on S is above 0.5, that departure from Tan et al. is reported, not hidden.
+- **Over-verification (Huang et al. 2024):** TruthfulQA, d=0, 1, 2. Correct = decision matches label. Report correct-to-incorrect and incorrect-to-correct transition counts for d0 to d1 and d1 to d2 (McNemar exact on the discordant pairs), and cost (USD from the log) per true-positive flag per depth. Run only if cumulative actual cost < $1.80 after the aggregation study.
+
+## 5. Statistics
+
+- Bootstrap: 1,000 percentile resamples of items, seed 20261118, on every reported metric (F1, AUROC, R², p-hat).
+- Binary-decision comparisons between detectors on the same items: McNemar exact (two-sided binomial on discordant pairs). No multiplicity correction is applied; the number of tests is reported so readers can apply one.
+- AUROC is tie-aware (ties count 0.5); the value histogram per detector and the tied-pair fraction are reported next to every AUROC. AUROC is not reported for a dataset/detector with a single-valued score.
+- Figures are not produced without their CIs.
+
+## 6. Stated limitations (to appear in the paper as written)
+
+Single model; single seed; no semantic-entropy or probe baseline (Farquhar et al. 2024 is the obvious follow-up); n=250 gives wide per-dataset CIs and n=25 factual WikiBio passages gives a thin length fit; verification is closed-book, so "false positive" on obscure biographical facts partly reflects the verifier's missing knowledge, which is the mechanism under study but also a confound with retrieval-free design; the WikiBio factual class is label-defined by absence of major errors and may contain minor ones; F1@5 penalizes short passages by construction.
+
+## Amendments
+
+(none)
