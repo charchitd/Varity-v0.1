@@ -118,83 +118,83 @@
       "non_substantive_answers": 3
     },
     "wikibio": {
-      "n": 50,
+      "n": 122,
       "classes": {
-        "factual": 25,
-        "hallucinated": 25
+        "factual": 61,
+        "hallucinated": 61
       },
       "text_words": {
-        "n": 50,
-        "mean": 131.5,
-        "median": 126.0,
-        "min": 83,
-        "max": 182,
-        "sd": 29.4
+        "n": 122,
+        "mean": 125.8,
+        "median": 120.5,
+        "min": 81,
+        "max": 200,
+        "sd": 27.8
       },
       "text_tokens": {
-        "n": 50,
-        "mean": 181.3,
-        "median": 178.5,
+        "n": 122,
+        "mean": 173.9,
+        "median": 171.5,
         "min": 108,
         "max": 254,
-        "sd": 40.4
+        "sd": 37.3
       },
       "question_tokens": null,
       "by_class_text_words": {
         "factual": {
-          "n": 25,
-          "mean": 136.0,
-          "median": 126,
-          "min": 90,
+          "n": 61,
+          "mean": 125.9,
+          "median": 120,
+          "min": 87,
           "max": 182,
-          "sd": 26.6
+          "sd": 25.4
         },
         "hallucinated": {
-          "n": 25,
-          "mean": 127.0,
-          "median": 124,
-          "min": 83,
-          "max": 179,
-          "sd": 31.4
+          "n": 61,
+          "mean": 125.7,
+          "median": 121,
+          "min": 81,
+          "max": 200,
+          "sd": 30.0
         }
       },
       "sentences_by_class": {
         "factual": {
-          "n": 25,
-          "mean": 7.2,
-          "median": 7,
-          "min": 4,
+          "n": 61,
+          "mean": 6.6,
+          "median": 6,
+          "min": 3,
           "max": 12,
-          "sd": 2.1
+          "sd": 1.9
         },
         "hallucinated": {
-          "n": 25,
-          "mean": 7.1,
+          "n": 61,
+          "mean": 7,
           "median": 7,
-          "min": 5,
-          "max": 10,
-          "sd": 1.8
+          "min": 4,
+          "max": 13,
+          "sd": 1.9
         }
       },
       "sentence_strata": {
         "factual": {
-          "<=5": 7,
-          "6-7": 8,
-          "8-9": 6,
-          ">=10": 4
+          "<=5": 21,
+          "6-7": 23,
+          "8-9": 10,
+          ">=10": 7
         },
         "hallucinated": {
-          "<=5": 7,
-          "6-7": 8,
-          "8-9": 6,
-          ">=10": 4
+          "<=5": 15,
+          "6-7": 29,
+          "8-9": 10,
+          ">=10": 7
         }
       },
       "label_noise": {
-        "factual_with_minor_inaccuracy": 19,
-        "factual_total": 25,
-        "factual_fully_accurate": 6,
-        "hallucinated_mean_major_sentences": 3.4
+        "factual_with_minor_inaccuracy": 49,
+        "factual_total": 61,
+        "factual_fully_accurate": 12,
+        "hallucinated_mean_major_sentences": 3.69
       }
     }
   },
@@ -216,8 +216,8 @@
     {
       "id": "G1",
       "kind": "HARD",
-      "test": "wikibio: class counts == (25 factual, 25 hallucinated)",
-      "result": "factual=25, hallucinated=25",
+      "test": "wikibio: class counts == (61 factual, 61 hallucinated)",
+      "result": "factual=61, hallucinated=61",
       "status": "PASS"
     },
     {
@@ -231,14 +231,14 @@
       "id": "G3a",
       "kind": "HARD",
       "test": "WikiBio sentence count balanced: Mann-Whitney p >= 0.10 and |Cohen d| < 0.3",
-      "result": "p=0.921, d=+0.06 (factual mean 7.2 vs hallucinated 7.1)",
+      "result": "p=0.270, d=-0.20 (factual mean 6.6 vs hallucinated 7.0)",
       "status": "PASS"
     },
     {
       "id": "G3b",
       "kind": "WARN",
       "test": "WikiBio word count balanced: Mann-Whitney p >= 0.10",
-      "result": "p=0.240 (factual mean 136 vs hallucinated 127 words)",
+      "result": "p=0.759 (factual mean 126 vs hallucinated 126 words)",
       "status": "PASS"
     },
     {
@@ -265,20 +265,30 @@
     {
       "id": "G6",
       "kind": "HARD",
-      "test": "recomputed projected cost x2 (margin) <= $3.00",
-      "result": "projected=$0.556, x2=$1.113 (cost_estimate.md projected about $0.67)",
+      "test": "recomputed projected cost x1.5 <= $0.95 (Amendment 7 abort level)",
+      "result": "projected=$0.521, x1.5=$0.782",
+      "status": "PASS"
+    },
+    {
+      "id": "G7",
+      "kind": "HARD",
+      "test": "pilot items disjoint from every evaluated item (id, passage, question)",
+      "result": "pilot n=9, overlaps=0",
       "status": "PASS"
     }
   ],
   "cost_rows_usd": {
-    "1 decompose 50 passages": 0.0171,
-    "2 verify sub-claims (10/passage)": 0.0495,
-    "3 Table1 VSS k=5": 0.1252,
-    "4 P(True)": 0.0079,
-    "5 d=0 TruthfulQA": 0.0095,
-    "7 d=2 TruthfulQA (5 nested)": 0.0587,
-    "8 faithful SelfCheckGPT": 0.1923,
-    "9 E1 (72 passages)": 0.0959
+    "openai/gpt-4o-mini: verify sub-claims": 0.0922,
+    "openai/gpt-4o-mini: Table1 QA k=5": 0.0596,
+    "openai/gpt-4o-mini: Table1 WikiBio k=5": 0.0498,
+    "openai/gpt-4o-mini: P(True)": 0.0114,
+    "qwen/qwen3.6-35b-a3b: verify sub-claims": 0.0997,
+    "qwen/qwen3.6-35b-a3b: Table1 QA k=5": 0.0656,
+    "qwen/qwen3.6-35b-a3b: Table1 WikiBio k=5": 0.0499,
+    "qwen/qwen3.6-35b-a3b: P(True)": 0.0086,
+    "decompose (gpt-4o-mini)": 0.0416,
+    "d=0 TruthfulQA": 0.0059,
+    "d=2 TruthfulQA (5 nested)": 0.037
   },
-  "cost_projected_usd": 0.5563
+  "cost_projected_usd": 0.5212
 }

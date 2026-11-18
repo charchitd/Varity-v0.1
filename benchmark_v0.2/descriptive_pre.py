@@ -77,7 +77,7 @@ def main() -> int:
                       "status": "PASS" if passed else ("FAIL" if kind == "HARD" else "WARN")})
 
     # G1 counts
-    expect = {"truthfulqa": (50, 50), "halueval": (50, 50), "wikibio": (25, 25)}
+    expect = {"truthfulqa": (50, 50), "halueval": (50, 50), "wikibio": (61, 61)}
     counts = {}
     for ds, (ef, eh) in expect.items():
         c = collections.Counter(i["label"] for i in by_ds[ds])
@@ -160,33 +160,42 @@ def main() -> int:
         snap[ds]["non_substantive_answers"] = sum(
             1 for i in by_ds[ds] if i["text"].strip().lower().rstrip(".") in non_subst)
 
-    # G6 cost recompute with measured tokens
+    # G6 cost recompute with measured tokens (Amendment 7: two models, compact verifier output, $0.95 abort)
     qa = by_ds["truthfulqa"] + by_ds["halueval"]
     ov = 250
+    models = {"openai/gpt-4o-mini": (0.15, 0.60, 1.0, 1.0), "qwen/qwen3.6-35b-a3b": (0.10, 0.90, 1.1, 1.3)}
+    vo, n_sub = 30, 12
 
-    def c(i_tok: float, o_tok: float, n: float = 1) -> float:
-        return n * (i_tok * PRICE_IN + o_tok * PRICE_OUT)
+    def c(pi: float, po: float, ti: float, to: float, i_tok: float, o_tok: float, n: float = 1) -> float:
+        return n * (i_tok * ti * pi + o_tok * to * po) / 1e6
 
     qa_in = [ov + ntok(i["question"]) + ntok(i["text"]) for i in qa]
     wk_in = [ov + ntok(i["text"]) for i in wk]
     tq_in = [ov + ntok(i["question"]) + ntok(i["text"]) for i in by_ds["truthfulqa"]]
-    mean_wk_tok = float(np.mean([ntok(i["text"]) for i in wk]))
-    rows = {
-        "1 decompose 50 passages": sum(c(300 + ntok(i["text"]), 450) for i in wk),
-        "2 verify sub-claims (10/passage)": c(300, 90, 500),
-        "3 Table1 VSS k=5": 5 * (sum(c(x, 90) for x in qa_in) + sum(c(x, 90) for x in wk_in)),
-        "4 P(True)": sum(c(x - 100, 1) for x in qa_in + wk_in),
-        "5 d=0 TruthfulQA": sum(c(x, 90) for x in tq_in),
-        "7 d=2 TruthfulQA (5 nested)": 5 * sum(c(x + 150, 90) for x in tq_in),
-        "8 faithful SelfCheckGPT": (
-            1000 * c(60, 60) + 1000 * c(150 + 120, 3)
-            + sum(c(150 + 30 + ntok(s), 3, 5 * i["meta"]["n_sentences"]) for i in wk for s in [i["meta"]["samples"][0]])
-        ),
-        "9 E1 (72 passages)": 72 * (c(300 + mean_wk_tok, 450) + c(300, 90, 10)),
-    }
+    rows = {}
+    for mname, (pi, po, ti, to) in models.items():
+        rows[f"{mname}: verify sub-claims"] = c(pi, po, ti, to, 300, vo, len(wk) * n_sub)
+        rows[f"{mname}: Table1 QA k=5"] = 5 * sum(c(pi, po, ti, to, x, vo) for x in qa_in)
+        rows[f"{mname}: Table1 WikiBio k=5"] = 5 * sum(c(pi, po, ti, to, x, vo) for x in wk_in)
+        rows[f"{mname}: P(True)"] = sum(c(pi, po, ti, to, x - 100, 1) for x in qa_in + wk_in)
+    g = (0.15, 0.60, 1.0, 1.0)
+    rows["decompose (gpt-4o-mini)"] = sum(c(*g, 300 + ntok(i["text"]), 450) for i in wk)
+    rows["d=0 TruthfulQA"] = sum(c(*g, x, vo) for x in tq_in)
+    rows["d=2 TruthfulQA (5 nested)"] = 5 * sum(c(*g, x + 100, vo) for x in tq_in)
     proj = sum(rows.values())
-    gate("G6", "HARD", "recomputed projected cost x2 (margin) <= $3.00",
-         f"projected=${proj:.3f}, x2=${2 * proj:.3f} (cost_estimate.md projected about $0.67)", 2 * proj <= 3.00)
+    gate("G6", "HARD", "recomputed projected cost x1.5 <= $0.95 (Amendment 7 abort level)",
+         f"projected=${proj:.3f}, x1.5=${1.5 * proj:.3f}", 1.5 * proj <= 0.95)
+
+    # G7 pilot disjointness
+    pilot_path = HERE / "data" / "pilot.jsonl"
+    pilot = [json.loads(line) for line in pilot_path.open(encoding="utf-8")]
+    ev_ids = {i["id"] for i in items}
+    ev_wiki = {i["meta"]["wiki_bio_test_idx"] for i in wk}
+    ev_q = {(i["dataset"], i["question"]) for i in qa}
+    clash = sum(1 for x in pilot if x["id"] in ev_ids or (x["dataset"] == "wikibio" and x["meta"]["wiki_bio_test_idx"] in ev_wiki)
+                or (x["dataset"] != "wikibio" and (x["dataset"], x["question"]) in ev_q))
+    gate("G7", "HARD", "pilot items disjoint from every evaluated item (id, passage, question)",
+         f"pilot n={len(pilot)}, overlaps={clash}", clash == 0 and len(pilot) > 0)
 
     report = {"seed": SEED, "tokenizer": TOK_METHOD, "snapshot": snap, "gates": gates,
               "cost_rows_usd": {k: round(v, 4) for k, v in rows.items()}, "cost_projected_usd": round(proj, 4)}
