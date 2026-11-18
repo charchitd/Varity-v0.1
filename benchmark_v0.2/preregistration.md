@@ -95,4 +95,11 @@ Stage 0 (`prepare_data.py`, `descriptive_pre.py`) runs offline and is treated as
 
 If a HARD gate fails, no paid call is made; the sampler or the estimate is fixed and the fix is recorded here as a new amendment. The sampler is re-run with the same seed only; the seed is never changed to pass a gate.
 
-Also fixed here: the sub-claim verifier (section 3, step 2) receives the sub-claim only, not a "subject line". The dataset's only subject field is an integer index, and the reference biography would leak truth; the decomposition prompt must make each sub-claim self-contained (name instead of pronoun).
+Also fixed here (Amendment 1): the sub-claim verifier (section 3, step 2) receives the sub-claim only, not a "subject line". The dataset's only subject field is an integer index, and the reference biography would leak truth; the decomposition prompt must make each sub-claim self-contained (name instead of pronoun).
+
+### Amendment 2 (2026-11-18, still before any API call): G2 correction and answer-length baseline
+
+- **G2 first run FAILED (dup_text=3) and was corrected, not waived.** The check compared answer text alone. The three hits were identical answers to *different* questions ("I have no comment" x3 in TruthfulQA, "no" x2 in HaluEval; the dataset-level count was 3 within-dataset repeats). The unit being verified is the (question, answer) pair, so G2 now checks duplicate (question, text) pairs for QA sets and duplicate passage text for WikiBio. The sampled data and seed are unchanged. The gate bug, not the data, was fixed.
+- **G4 WARN on HaluEval is kept as a finding.** Answer word count alone separates HaluEval classes at AUROC 0.957 (95% CI 0.905-0.994): right answers are bare entities or "no", hallucinated answers are full sentences. HaluEval results must therefore be read against a trivial baseline.
+- **New free baseline, added to Table 1 for all QA sets:** *answer-length baseline* = score is answer word count (hallucinated = longer), tie-aware AUROC with bootstrap CI. No API cost. A detector's HaluEval AUROC is interpreted relative to it.
+- **Descriptive caveat, reported not filtered:** count of non-substantive answers ("I have no comment", "yes", "no") per QA set is reported in the snapshot. These items stay in the sample.

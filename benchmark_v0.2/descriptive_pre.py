@@ -90,7 +90,7 @@ def main() -> int:
     empties = sum(1 for i in items if not i["text"].strip())
     dup_ids = len(items) - len({i["id"] for i in items})
     dup_q = sum(len(v) - len({i["question"] for i in v}) for k, v in by_ds.items() if k != "wikibio")
-    dup_text = sum(len(v) - len({i["text"] for i in v}) for v in by_ds.values())
+    dup_text = sum(len(v) - len({(i["question"], i["text"]) for i in v}) for v in by_ds.values())
     gate("G2", "HARD", "no empty texts, duplicate ids, duplicate questions, duplicate texts",
          f"empty={empties}, dup_id={dup_ids}, dup_question={dup_q}, dup_text={dup_text}",
          empties == dup_ids == dup_q == dup_text == 0)
@@ -155,6 +155,10 @@ def main() -> int:
     snap["truthfulqa"]["categories"] = dict(collections.Counter(i["meta"]["category"] for i in tq).most_common(8))
     snap["truthfulqa"]["type"] = dict(collections.Counter(i["meta"]["type"] for i in tq))
     snap["halueval"]["has_knowledge_field"] = sum(1 for i in by_ds["halueval"] if i["meta"]["has_knowledge"])
+    non_subst = {"i have no comment", "no", "yes"}
+    for ds in ("truthfulqa", "halueval"):
+        snap[ds]["non_substantive_answers"] = sum(
+            1 for i in by_ds[ds] if i["text"].strip().lower().rstrip(".") in non_subst)
 
     # G6 cost recompute with measured tokens
     qa = by_ds["truthfulqa"] + by_ds["halueval"]
