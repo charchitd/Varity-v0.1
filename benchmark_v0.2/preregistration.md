@@ -79,4 +79,20 @@ Single model; single seed; no semantic-entropy or probe baseline (Farquhar et al
 
 ## Amendments
 
-(none)
+### Amendment 1 (2026-11-18, before any API call and before the sampled data was inspected): pre-run descriptive gate
+
+Stage 0 (`prepare_data.py`, `descriptive_pre.py`) runs offline and is treated as a statistical test of the data. All outputs are labeled exploratory; nothing in them can change a decision rule in sections 3-5. HARD gates block the paid runs; WARN gates are reported as caveats in the paper.
+
+| Gate | Kind | Test and threshold |
+|---|---|---|
+| G1 | HARD | Class counts exactly TruthfulQA 50/50, HaluEval 50/50, WikiBio 25/25 |
+| G2 | HARD | No empty texts; no duplicate ids, questions or texts |
+| G3a | HARD | WikiBio sentence count balanced across classes: Mann-Whitney two-sided p >= 0.10 and abs(Cohen d) < 0.3 |
+| G3b | WARN | WikiBio word count balanced: Mann-Whitney p >= 0.10 |
+| G4 | WARN | Answer word count does not predict label on each QA set: AUROC in [0.35, 0.65] (bootstrap CI reported) |
+| G5 | WARN | TruthfulQA type (adversarial vs non-adversarial) independent of label: Fisher exact p >= 0.05 |
+| G6 | HARD | Cost recomputed from measured item tokens, x2 margin, <= $3.00 |
+
+If a HARD gate fails, no paid call is made; the sampler or the estimate is fixed and the fix is recorded here as a new amendment. The sampler is re-run with the same seed only; the seed is never changed to pass a gate.
+
+Also fixed here: the sub-claim verifier (section 3, step 2) receives the sub-claim only, not a "subject line". The dataset's only subject field is an integer index, and the reference biography would leak truth; the decomposition prompt must make each sub-claim self-contained (name instead of pronoun).
