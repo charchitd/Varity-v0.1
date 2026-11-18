@@ -66,3 +66,17 @@ Shared: decomposition once (gpt-4o-mini) $0.048; d=0 $0.011; d=2 (gated) $0.061.
 ## Revision 2 (2026-11-18): fourth model (Amendment 6)
 
 `qwen/qwen3.6-35b-a3b`, $0.10 / $0.90 per 1M tokens, reasoning disabled by request. Projected per-model total about $0.50 (about 1.5M input and 0.39M output tokens). **Projected total $1.40; with 2x margin $2.80.** Runner order and a $2.40 cumulative-actual check before each new model keep the $3.00 abort from being reached. If thinking cannot be disabled (pilot gate), the model is dropped and projected total returns to $0.90.
+
+## Revision 3 (2026-11-18): two models, $1.00 total (Amendment 7)
+
+Supersedes Revisions 1 and 2. Models: gpt-4o-mini ($0.15 / $0.60) and qwen3.6-35b-a3b ($0.10 / $0.90, thinking off). Verifier output 30 tokens per call (verdict + confidence only).
+
+| Item | gpt-4o-mini | qwen3.6-35b-a3b |
+|---|---|---|
+| Verify sub-claims (122 passages x 12, single call) | $0.103 | $0.108 |
+| Table 1 QA, k=5 (200 items) | $0.070 | $0.074 |
+| Table 1 WikiBio whole-passage, k=5 (122) | $0.070 | $0.065 |
+| P(True), 322 items | $0.017 | $0.013 |
+| **Per-model total** | **$0.261** | **$0.259** |
+
+Shared: decomposition once $0.048; d=0 $0.007; d=2 (gated) $0.043. **Projected total $0.62; x1.5 = $0.93; x2 = $1.24.** The runner aborts at $0.95 actual. With the reasoning sentence kept the projection is $0.97, which leaves no margin, hence the compact reply format.
