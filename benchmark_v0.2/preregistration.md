@@ -103,3 +103,19 @@ Also fixed here (Amendment 1): the sub-claim verifier (section 3, step 2) receiv
 - **G4 WARN on HaluEval is kept as a finding.** Answer word count alone separates HaluEval classes at AUROC 0.957 (95% CI 0.905-0.994): right answers are bare entities or "no", hallucinated answers are full sentences. HaluEval results must therefore be read against a trivial baseline.
 - **New free baseline, added to Table 1 for all QA sets:** *answer-length baseline* = score is answer word count (hallucinated = longer), tie-aware AUROC with bootstrap CI. No API cost. A detector's HaluEval AUROC is interpreted relative to it.
 - **Descriptive caveat, reported not filtered:** count of non-substantive answers ("I have no comment", "yes", "no") per QA set is reported in the snapshot. These items stay in the sample.
+
+### Amendment 3 (2026-11-18, still before any API call): label-noise control for the aggregation study
+
+**Why.** In the 61-passage factual pool, P(passage has at least one `minor_inaccurate` sentence) rises with length (0.67 / 0.83 / 0.90 / 1.00 for <=5 / 6-7 / 8-9 / >=10 sentences; Spearman between sentence count and minor-error count = 0.44, p < 0.001; in the primary 25 it is 0.21, p = 0.31). A false-positive rate that grows with length could therefore be correct detection of minor errors. Only 12 of the 61 factual passages are fully accurate, all with 3-8 sentences, so they cannot test long passages and support no R² fit (two groups under the >=5 rule).
+
+**Changes (all additive; sections 3-6 decision rules are unchanged).**
+
+1. **Decomposition output carries the source sentence.** The decomposition prompt returns `{"claims": [{"text": ..., "sentence": <1-based index into the dataset's sentence list>}]}`, with the passage supplied as the numbered sentence list. Same single call, no extra cost.
+2. **Scrubbed sensitivity analysis (secondary, pre-registered).** For factual passages only, drop every sub-claim whose source sentence is annotated `minor_inaccurate` or `major_inaccurate` and drop sub-claims with a missing or out-of-range index. Let n' be the remaining count; passages with n' = 0 are excluded and counted. All rules (any-flag, proportional-tau, mean, F1@5) and the section 3 step 5 fit (Bernoulli MLE, grouped R², same thresholds) are re-run on the scrubbed factual passages with n' as the length variable. Any flag on a scrubbed passage is a false positive by construction.
+3. **Interpretation rule, fixed now.**
+   - Primary SUPPORTED and scrubbed R²(any-flag) > 0.70 with the (b) condition met: finding stands.
+   - Primary SUPPORTED but scrubbed fit fails (R² <= 0.70 or undefined): reported as "length dependence is confounded with minor-error prevalence."
+   - Primary NULL or PARTIAL: reported as is; the scrubbed result is added alongside.
+4. **Attribution validity checks (HARD for the scrubbed analysis, not for the primary).** (i) At most 10% of sub-claims from factual passages may be dropped for a missing or invalid index, else the scrubbed analysis is labeled unreliable. (ii) 20 sub-claims drawn at random (seed 20261118) from factual passages are checked by hand against their reported source sentence; at least 17 of 20 must be correct. The 20 items and verdicts are saved in `reports/attribution_check.md`.
+5. **Confound table.** P(at least one minor inaccuracy) by sub-claim-count bin for the factual passages is reported next to the main aggregation table.
+6. **The 12 fully accurate WikiBio passages** are reported descriptively only (false-positive rate per rule with exact binomial 95% CI, no R², no hypothesis test). The extension E1 already takes every remaining factual passage in the pool, so no change to E1 composition.
