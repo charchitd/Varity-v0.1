@@ -1,0 +1,62 @@
+{
+  "n=25 primary | compound p=0.03": {
+    "P(reject beta=0)": 0.192,
+    "P(reject beta=1)": 0.072,
+    "P(SUPPORTED: reject 0, keep 1)": 0.147
+  },
+  "n=25 primary | compound p=0.06": {
+    "P(reject beta=0)": 0.251,
+    "P(reject beta=1)": 0.063,
+    "P(SUPPORTED: reject 0, keep 1)": 0.216
+  },
+  "n=25 primary | compound p=0.12": {
+    "P(reject beta=0)": 0.33,
+    "P(reject beta=1)": 0.068,
+    "P(SUPPORTED: reject 0, keep 1)": 0.277
+  },
+  "n=25 primary | overdispersed p=0.06": {
+    "P(reject beta=0)": 0.106,
+    "P(reject beta=1)": 0.086,
+    "P(SUPPORTED: reject 0, keep 1)": 0.083
+  },
+  "n=25 primary | constant FP=0.30": {
+    "P(reject beta=0)": 0.067,
+    "P(reject beta=1)": 0.2,
+    "P(SUPPORTED: reject 0, keep 1)": 0.029
+  },
+  "n=25 primary | mild length dep. beta=0.5 (a=-1.6)": {
+    "P(reject beta=0)": 0.113,
+    "P(reject beta=1)": 0.115,
+    "P(SUPPORTED: reject 0, keep 1)": 0.098
+  },
+  "n=61 pooled | compound p=0.03": {
+    "P(reject beta=0)": 0.346,
+    "P(reject beta=1)": 0.066,
+    "P(SUPPORTED: reject 0, keep 1)": 0.31
+  },
+  "n=61 pooled | compound p=0.06": {
+    "P(reject beta=0)": 0.53,
+    "P(reject beta=1)": 0.072,
+    "P(SUPPORTED: reject 0, keep 1)": 0.487
+  },
+  "n=61 pooled | compound p=0.12": {
+    "P(reject beta=0)": 0.641,
+    "P(reject beta=1)": 0.064,
+    "P(SUPPORTED: reject 0, keep 1)": 0.603
+  },
+  "n=61 pooled | overdispersed p=0.06": {
+    "P(reject beta=0)": 0.158,
+    "P(reject beta=1)": 0.102,
+    "P(SUPPORTED: reject 0, keep 1)": 0.148
+  },
+  "n=61 pooled | constant FP=0.30": {
+    "P(reject beta=0)": 0.051,
+    "P(reject beta=1)": 0.374,
+    "P(SUPPORTED: reject 0, keep 1)": 0.023
+  },
+  "n=61 pooled | mild length dep. beta=0.5 (a=-1.6)": {
+    "P(reject beta=0)": 0.177,
+    "P(reject beta=1)": 0.161,
+    "P(SUPPORTED: reject 0, keep 1)": 0.171
+  }
+}
