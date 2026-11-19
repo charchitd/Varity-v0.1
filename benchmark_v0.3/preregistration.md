@@ -56,3 +56,9 @@ the paper must report all six.
 ## Limitations to state
 Same passages as test1; two correlated verifier calls from one model are not independent annotators; strict flag
 lowers recall; WikiBio factual class contains minor inaccuracies; decomposer shared across models.
+
+## Post-run note (2026-11-19)
+Run completed as preregistered: probe passed, no aborts, spend $0.24 of the $0.67 budget, parse rate 100% for all
+models. All six prefix tests (3 models x strict/lenient) returned SUPPORTED. The strict flag barely differs from the
+lenient one (k=0/k=1 kappa 0.81-0.95), so it did not fix the passage-level false-flag problem (80-98%). Same
+passages as test1: not an independent replication. Results: `results/analysis_v03.json`, `figures/figure_1_prefix.pdf`.
