@@ -21,6 +21,7 @@ from varity.providers.base import BaseLLMProvider
 from varity.strategies.claim_decompose import ClaimDecomposer
 from varity.strategies.confidence import ConfidenceAggregator
 from varity.strategies.cross_check import CrossChecker
+from varity.strategies.response_risk import response_risk, review_queue
 from varity.strategies.self_verify import SelfVerifier
 from varity.utils import count_tokens, now_ms
 
@@ -42,6 +43,7 @@ class RecursiveChecker:
         self,
         provider: BaseLLMProvider,
         config: VarityConfig | None = None,
+        cross_provider: BaseLLMProvider | None = None,
     ) -> None:
         """Initialise the checker with a provider and optional config.
 
@@ -49,6 +51,9 @@ class RecursiveChecker:
             provider: LLM provider used for all pipeline stages.
             config: Optional :class:`~varity.models.VarityConfig`; defaults
                 are used when omitted.
+            cross_provider: Optional second provider for the cross-check stage.
+                A different model gives a genuinely independent vote; the same
+                model re-asked mostly repeats its own verdict.
         """
         self._provider = provider
         self._config = config or VarityConfig()
@@ -60,7 +65,7 @@ class RecursiveChecker:
             provider=provider,
             depth=self._config.effective_depth,
         )
-        self._cross_checker = CrossChecker(provider=provider)
+        self._cross_checker = CrossChecker(provider=cross_provider or provider)
         self._aggregator = ConfidenceAggregator(
             confidence_threshold=self._config.confidence_threshold,
             vss_threshold=self._config.vss_threshold,
@@ -138,6 +143,13 @@ class RecursiveChecker:
             overall_confidence = 0.5
             vss_score = 0.5
 
+        try:
+            claims, resp_risk = response_risk(claims, list(verification_chain) + list(cross_steps))
+        except Exception as exc:
+            logger.error("Response-risk stage failed: %s", exc)
+            resp_risk = 0.0
+        threshold = self._config.response_threshold
+        resp_flagged = None if threshold is None else resp_risk >= threshold
         flagged = [c for c in claims if c.flagged]
         logger.debug(
             "Stage 4 complete: overall_confidence=%.3f vss=%.3f flagged=%d",
@@ -174,6 +186,9 @@ class RecursiveChecker:
             verification_chain=all_steps,
             token_usage=token_usage,
             duration_ms=now_ms() - start_ms,
+            response_risk=round(resp_risk, 4),
+            response_flagged=resp_flagged,
+            review_queue=review_queue(claims),
         )
 
     # ------------------------------------------------------------------

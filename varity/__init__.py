@@ -9,7 +9,7 @@ from varity.checker import RecursiveChecker
 from varity.models import CheckResult, Claim, VarityConfig
 from varity.providers.base import BaseLLMProvider
 
-__version__ = "0.1.12"
+__version__ = "0.2.1"
 __all__ = ["Varity", "CheckResult", "Claim", "VarityConfig", "__version__"]
 
 
@@ -36,6 +36,7 @@ class Varity:
         self,
         provider: BaseLLMProvider,
         config: Optional[VarityConfig] = None,
+        cross_provider: Optional[BaseLLMProvider] = None,
     ) -> None:
         """Initialise Varity.
 
@@ -44,8 +45,10 @@ class Varity:
                       Obtain one via :func:`varity.providers.get_provider`.
             config: Optional :class:`~varity.models.VarityConfig`.  Defaults
                     are used when omitted.
+            cross_provider: Optional second provider used for the cross-check
+                    stage (an independent verifier).
         """
-        self._checker = RecursiveChecker(provider=provider, config=config)
+        self._checker = RecursiveChecker(provider=provider, config=config, cross_provider=cross_provider)
 
     # ------------------------------------------------------------------
     # Public API

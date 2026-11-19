@@ -18,6 +18,7 @@ class Claim(BaseModel):
     verification_notes: str = ""
     vss_score: float = Field(default=1.0, ge=0.0, le=1.0)
     flip_count: int = 0
+    risk: float = Field(default=0.0, ge=0.0, le=1.0)
 
 
 class VerificationStep(BaseModel):
@@ -42,6 +43,9 @@ class CheckResult(BaseModel):
     verification_chain: list[VerificationStep]
     token_usage: dict[str, int] = Field(default_factory=dict)
     duration_ms: int
+    response_risk: float = Field(default=0.0, ge=0.0, le=1.0)
+    response_flagged: Optional[bool] = None
+    review_queue: list[Claim] = Field(default_factory=list)
 
 
 class VarityConfig(BaseModel):
@@ -53,6 +57,7 @@ class VarityConfig(BaseModel):
     vss_threshold: float = Field(default=0.5, ge=0.0, le=1.0)
     max_claims: int = Field(default=20, ge=1, le=100)
     timeout: int = Field(default=30, ge=5, le=300)
+    response_threshold: Optional[float] = Field(default=None, ge=0.0, le=1.0)
 
     @property
     def effective_depth(self) -> int:
