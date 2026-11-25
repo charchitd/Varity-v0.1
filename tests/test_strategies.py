@@ -95,6 +95,28 @@ async def test_decompose_invalid_claim_type_defaults_to_factual() -> None:
 
 
 @pytest.mark.asyncio
+async def test_decompose_sanitizes_inverted_source_span() -> None:
+    """An LLM-provided source_span with start > end must be reordered and
+    clamped, not stored as-is (would silently slice to '' downstream)."""
+    payload = json.dumps({
+        "claims": [{"text": "Reversed span claim.", "claim_type": "factual", "source_span": [50, 10]}]
+    })
+    decomposer = ClaimDecomposer(MockProvider(response=payload), max_claims=5)
+    claims = await decomposer.decompose("x" * 100)
+    assert claims[0].source_span == (10, 50)
+
+
+@pytest.mark.asyncio
+async def test_decompose_clamps_out_of_bounds_source_span() -> None:
+    payload = json.dumps({
+        "claims": [{"text": "Overflowing span claim.", "claim_type": "factual", "source_span": [5, 500]}]
+    })
+    decomposer = ClaimDecomposer(MockProvider(response=payload), max_claims=5)
+    claims = await decomposer.decompose("x" * 20)
+    assert claims[0].source_span == (5, 20)
+
+
+@pytest.mark.asyncio
 async def test_decompose_skips_malformed_items() -> None:
     payload = json.dumps({
         "claims": [

@@ -120,7 +120,10 @@ class ClaimDecomposer:
             and len(raw_span) == 2
             and all(isinstance(v, int) for v in raw_span)
         ):
-            span: tuple[int, int] = (int(raw_span[0]), int(raw_span[1]))
+            start, end = sorted((int(raw_span[0]), int(raw_span[1])))
+            start = max(0, min(start, len(original)))
+            end = max(start, min(end, len(original)))
+            span: tuple[int, int] = (start, end)
         else:
             span = (0, len(original))
 
