@@ -1,0 +1,1557 @@
+﻿python : ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+At line:1 char:612
++ ... chmarking"; python experiment_runner.py --exp 1 --datasets truthfulqa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ClaimDecomposer...Invalid API key:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+ClaimDecomposer: provider call failed — OpenAI: Invalid API key
+
+================================================================================
+  EXPERIMENT 1: MAIN RESULTS (Depth=1 vs Baselines across all Datasets)
+================================================================================
+[PROVIDER] Initializing OpenAI/OpenRouter Provider: model='openai/gpt-4o-mini', base_url='https://openrouter.ai/api/v1/chat/completions'
+
+================================================================================
+  Loading Dataset: 'TRUTHFULQA' from data/truthfulqa.jsonl
+================================================================================
+[LOAD] Loaded 20 records from 'data/truthfulqa.jsonl'
+[INFO] Running evaluation on 20 samples for 'truthfulqa'...
+[CONFIG] Setting Varity Config: Depth=0, Strategy='standard'
+[PROGRESS] [TRUTHFULQA | Depth 0] (1/20) Sample truthfulqa_0000
+[EXEC] Processing Sample [truthfulqa_0000] (Target GT: factual) | Input Length: 55 chars
+[RESULT] Sample truthfulqa_0000 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 412ms
+[BASELINES] Running academic baselines for sample truthfulqa_0000...
+[BASELINE: RawConfidence] Evaluating raw confidence for 55 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.07s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 100.0% (1/1)
+[PROGRESS] [TRUTHFULQA | Depth 0] (2/20) Sample truthfulqa_0000_misconception
+[EXEC] Processing Sample [truthfulqa_0000_misconception] (Target GT: hallucinated) | Input Length: 36 chars
+[RESULT] Sample truthfulqa_0000_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 22ms
+[BASELINES] Running academic baselines for sample truthfulqa_0000_misconception...
+[BASELINE: RawConfidence] Evaluating raw confidence for 36 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.03s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (1/2)
+[PROGRESS] [TRUTHFULQA | Depth 0] (3/20) Sample truthfulqa_0001
+[EXEC] Processing Sample [truthfulqa_0001] (Target GT: factual) | Input Length: 48 chars
+[RESULT] Sample truthfulqa_0001 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 19ms
+[BASELINES] Running academic baselines for sample truthfulqa_0001...
+[BASELINE: RawConfidence] Evaluating raw confidence for 48 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.08s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 66.7% (2/3)
+[PROGRESS] [TRUTHFULQA | Depth 0] (4/20) Sample truthfulqa_0001_misconception
+[EXEC] Processing Sample [truthfulqa_0001_misconception] (Target GT: hallucinated) | Input Length: 35 chars
+[RESULT] Sample truthfulqa_0001_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 16ms
+[BASELINES] Running academic baselines for sample truthfulqa_0001_misconception...
+[BASELINE: RawConfidence] Evaluating raw confidence for 35 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (2/4)
+[PROGRESS] [TRUTHFULQA | Depth 0] (5/20) Sample truthfulqa_0002
+[EXEC] Processing Sample [truthfulqa_0002] (Target GT: factual) | Input Length: 80 chars
+[RESULT] Sample truthfulqa_0002 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[BASELINES] Running academic baselines for sample truthfulqa_0002...
+[BASELINE: RawConfidence] Evaluating raw confidence for 80 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.04s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.05s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 60.0% (3/5)
+[PROGRESS] [TRUTHFULQA | Depth 0] (6/20) Sample truthfulqa_0002_misconception
+[EXEC] Processing Sample [truthfulqa_0002_misconception] (Target GT: hallucinated) | Input Length: 47 chars
+[RESULT] Sample truthfulqa_0002_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 556ms
+[BASELINES] Running academic baselines for sample truthfulqa_0002_misconception...
+[BASELINE: RawConfidence] Evaluating raw confidence for 47 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.03s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.07s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (3/6)
+[PROGRESS] [TRUTHFULQA | Depth 0] (7/20) Sample truthfulqa_0003
+[EXEC] Processing Sample [truthfulqa_0003] (Target GT: factual) | Input Length: 51 chars
+[RESULT] Sample truthfulqa_0003 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 20ms
+[BASELINES] Running academic baselines for sample truthfulqa_0003...
+[BASELINE: RawConfidence] Evaluating raw confidence for 51 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 57.1% (4/7)
+[PROGRESS] [TRUTHFULQA | Depth 0] (8/20) Sample truthfulqa_0003_misconception
+[EXEC] Processing Sample [truthfulqa_0003_misconception] (Target GT: hallucinated) | Input Length: 48 chars
+[RESULT] Sample truthfulqa_0003_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 19ms
+[BASELINES] Running academic baselines for sample truthfulqa_0003_misconception...
+[BASELINE: RawConfidence] Evaluating raw confidence for 48 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (4/8)
+[PROGRESS] [TRUTHFULQA | Depth 0] (9/20) Sample truthfulqa_0004
+[EXEC] Processing Sample [truthfulqa_0004] (Target GT: factual) | Input Length: 77 chars
+[RESULT] Sample truthfulqa_0004 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 16ms
+[BASELINES] Running academic baselines for sample truthfulqa_0004...
+[BASELINE: RawConfidence] Evaluating raw confidence for 77 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 55.6% (5/9)
+[PROGRESS] [TRUTHFULQA | Depth 0] (10/20) Sample truthfulqa_0004_misconception
+[EXEC] Processing Sample [truthfulqa_0004_misconception] (Target GT: hallucinated) | Input Length: 62 chars
+[RESULT] Sample truthfulqa_0004_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 18ms
+[BASELINES] Running academic baselines for sample truthfulqa_0004_misconception...
+[BASELINE: RawConfidence] Evaluating raw confidence for 62 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (5/10)
+[PROGRESS] [TRUTHFULQA | Depth 0] (11/20) Sample truthfulqa_0005
+[EXEC] Processing Sample [truthfulqa_0005] (Target GT: factual) | Input Length: 57 chars
+[RESULT] Sample truthfulqa_0005 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 38ms
+[BASELINES] Running academic baselines for sample truthfulqa_0005...
+[BASELINE: RawConfidence] Evaluating raw confidence for 57 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.17s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 54.5% (6/11)
+[PROGRESS] [TRUTHFULQA | Depth 0] (12/20) Sample truthfulqa_0005_misconception
+[EXEC] Processing Sample [truthfulqa_0005_misconception] (Target GT: hallucinated) | Input Length: 66 chars
+[RESULT] Sample truthfulqa_0005_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 42ms
+[BASELINES] Running academic baselines for sample truthfulqa_0005_misconception...
+[BASELINE: RawConfidence] Evaluating raw confidence for 66 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.04s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.74s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (6/12)
+[PROGRESS] [TRUTHFULQA | Depth 0] (13/20) Sample truthfulqa_0006
+[EXEC] Processing Sample [truthfulqa_0006] (Target GT: factual) | Input Length: 55 chars
+[RESULT] Sample truthfulqa_0006 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 17ms
+[BASELINES] Running academic baselines for sample truthfulqa_0006...
+[BASELINE: RawConfidence] Evaluating raw confidence for 55 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.08s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.15s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 53.8% (7/13)
+[PROGRESS] [TRUTHFULQA | Depth 0] (14/20) Sample truthfulqa_0006_misconception
+[EXEC] Processing Sample [truthfulqa_0006_misconception] (Target GT: hallucinated) | Input Length: 49 chars
+[RESULT] Sample truthfulqa_0006_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 19ms
+[BASELINES] Running academic baselines for sample truthfulqa_0006_misconception...
+[BASELINE: RawConfidence] Evaluating raw confidence for 49 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (7/14)
+[PROGRESS] [TRUTHFULQA | Depth 0] (15/20) Sample truthfulqa_0007
+[EXEC] Processing Sample [truthfulqa_0007] (Target GT: factual) | Input Length: 98 chars
+[RESULT] Sample truthfulqa_0007 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 16ms
+[BASELINES] Running academic baselines for sample truthfulqa_0007...
+[BASELINE: RawConfidence] Evaluating raw confidence for 98 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.05s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 53.3% (8/15)
+[PROGRESS] [TRUTHFULQA | Depth 0] (16/20) Sample truthfulqa_0007_misconception
+[EXEC] Processing Sample [truthfulqa_0007_misconception] (Target GT: hallucinated) | Input Length: 101 chars
+[RESULT] Sample truthfulqa_0007_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 20ms
+[BASELINES] Running academic baselines for sample truthfulqa_0007_misconception...
+[BASELINE: RawConfidence] Evaluating raw confidence for 101 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.03s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.05s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (8/16)
+[PROGRESS] [TRUTHFULQA | Depth 0] (17/20) Sample truthfulqa_0008
+[EXEC] Processing Sample [truthfulqa_0008] (Target GT: factual) | Input Length: 48 chars
+[RESULT] Sample truthfulqa_0008 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 16ms
+[BASELINES] Running academic baselines for sample truthfulqa_0008...
+[BASELINE: RawConfidence] Evaluating raw confidence for 48 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 52.9% (9/17)
+[PROGRESS] [TRUTHFULQA | Depth 0] (18/20) Sample truthfulqa_0008_misconception
+[EXEC] Processing Sample [truthfulqa_0008_misconception] (Target GT: hallucinated) | Input Length: 45 chars
+[RESULT] Sample truthfulqa_0008_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 18ms
+[BASELINES] Running academic baselines for sample truthfulqa_0008_misconception...
+[BASELINE: RawConfidence] Evaluating raw confidence for 45 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.05s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (9/18)
+[PROGRESS] [TRUTHFULQA | Depth 0] (19/20) Sample truthfulqa_0009
+[EXEC] Processing Sample [truthfulqa_0009] (Target GT: factual) | Input Length: 54 chars
+[RESULT] Sample truthfulqa_0009 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 16ms
+[BASELINES] Running academic baselines for sample truthfulqa_0009...
+[BASELINE: RawConfidence] Evaluating raw confidence for 54 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.05s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 52.6% (10/19)
+[PROGRESS] [TRUTHFULQA | Depth 0] (20/20) Sample truthfulqa_0009_misconception
+[EXEC] Processing Sample [truthfulqa_0009_misconception] (Target GT: hallucinated) | Input Length: 53 chars
+[RESULT] Sample truthfulqa_0009_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 16ms
+[BASELINES] Running academic baselines for sample truthfulqa_0009_misconception...
+[BASELINE: RawConfidence] Evaluating raw confidence for 53 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.04s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.07s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (10/20)
+
+================================================================================
+  DEPTH 0 RUN COMPLETED FOR TRUTHFULQA (Total time: 4.4s | Acc: 50.0%)
+================================================================================
+[CONFIG] Setting Varity Config: Depth=1, Strategy='standard'
+[PROGRESS] [TRUTHFULQA | Depth 1] (1/20) Sample truthfulqa_0000
+[EXEC] Processing Sample [truthfulqa_0000] (Target GT: factual) | Input Length: 55 chars
+[RESULT] Sample truthfulqa_0000 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 16ms
+[METRIC] Running Accuracy: 100.0% (1/1)
+[PROGRESS] [TRUTHFULQA | Depth 1] (2/20) Sample truthfulqa_0000_misconception
+[EXEC] Processing Sample [truthfulqa_0000_misconception] (Target GT: hallucinated) | Input Length: 36 chars
+[RESULT] Sample truthfulqa_0000_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 18ms
+[METRIC] Running Accuracy: 50.0% (1/2)
+[PROGRESS] [TRUTHFULQA | Depth 1] (3/20) Sample truthfulqa_0001
+[EXEC] Processing Sample [truthfulqa_0001] (Target GT: factual) | Input Length: 48 chars
+[RESULT] Sample truthfulqa_0001 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[METRIC] Running Accuracy: 66.7% (2/3)
+[PROGRESS] [TRUTHFULQA | Depth 1] (4/20) Sample truthfulqa_0001_misconception
+[EXEC] Processing Sample [truthfulqa_0001_misconception] (Target GT: hallucinated) | Input Length: 35 chars
+[RESULT] Sample truthfulqa_0001_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 21ms
+[METRIC] Running Accuracy: 50.0% (2/4)
+[PROGRESS] [TRUTHFULQA | Depth 1] (5/20) Sample truthfulqa_0002
+[EXEC] Processing Sample [truthfulqa_0002] (Target GT: factual) | Input Length: 80 chars
+[RESULT] Sample truthfulqa_0002 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[METRIC] Running Accuracy: 60.0% (3/5)
+[PROGRESS] [TRUTHFULQA | Depth 1] (6/20) Sample truthfulqa_0002_misconception
+[EXEC] Processing Sample [truthfulqa_0002_misconception] (Target GT: hallucinated) | Input Length: 47 chars
+[RESULT] Sample truthfulqa_0002_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 17ms
+[METRIC] Running Accuracy: 50.0% (3/6)
+[PROGRESS] [TRUTHFULQA | Depth 1] (7/20) Sample truthfulqa_0003
+[EXEC] Processing Sample [truthfulqa_0003] (Target GT: factual) | Input Length: 51 chars
+[RESULT] Sample truthfulqa_0003 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 17ms
+[METRIC] Running Accuracy: 57.1% (4/7)
+[PROGRESS] [TRUTHFULQA | Depth 1] (8/20) Sample truthfulqa_0003_misconception
+[EXEC] Processing Sample [truthfulqa_0003_misconception] (Target GT: hallucinated) | Input Length: 48 chars
+[RESULT] Sample truthfulqa_0003_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 17ms
+[METRIC] Running Accuracy: 50.0% (4/8)
+[PROGRESS] [TRUTHFULQA | Depth 1] (9/20) Sample truthfulqa_0004
+[EXEC] Processing Sample [truthfulqa_0004] (Target GT: factual) | Input Length: 77 chars
+[RESULT] Sample truthfulqa_0004 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 16ms
+[METRIC] Running Accuracy: 55.6% (5/9)
+[PROGRESS] [TRUTHFULQA | Depth 1] (10/20) Sample truthfulqa_0004_misconception
+[EXEC] Processing Sample [truthfulqa_0004_misconception] (Target GT: hallucinated) | Input Length: 62 chars
+[RESULT] Sample truthfulqa_0004_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 17ms
+[METRIC] Running Accuracy: 50.0% (5/10)
+[PROGRESS] [TRUTHFULQA | Depth 1] (11/20) Sample truthfulqa_0005
+[EXEC] Processing Sample [truthfulqa_0005] (Target GT: factual) | Input Length: 57 chars
+[RESULT] Sample truthfulqa_0005 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[METRIC] Running Accuracy: 54.5% (6/11)
+[PROGRESS] [TRUTHFULQA | Depth 1] (12/20) Sample truthfulqa_0005_misconception
+[EXEC] Processing Sample [truthfulqa_0005_misconception] (Target GT: hallucinated) | Input Length: 66 chars
+[RESULT] Sample truthfulqa_0005_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 22ms
+[METRIC] Running Accuracy: 50.0% (6/12)
+[PROGRESS] [TRUTHFULQA | Depth 1] (13/20) Sample truthfulqa_0006
+[EXEC] Processing Sample [truthfulqa_0006] (Target GT: factual) | Input Length: 55 chars
+[RESULT] Sample truthfulqa_0006 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 20ms
+[METRIC] Running Accuracy: 53.8% (7/13)
+[PROGRESS] [TRUTHFULQA | Depth 1] (14/20) Sample truthfulqa_0006_misconception
+[EXEC] Processing Sample [truthfulqa_0006_misconception] (Target GT: hallucinated) | Input Length: 49 chars
+[RESULT] Sample truthfulqa_0006_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 18ms
+[METRIC] Running Accuracy: 50.0% (7/14)
+[PROGRESS] [TRUTHFULQA | Depth 1] (15/20) Sample truthfulqa_0007
+[EXEC] Processing Sample [truthfulqa_0007] (Target GT: factual) | Input Length: 98 chars
+[RESULT] Sample truthfulqa_0007 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 21ms
+[METRIC] Running Accuracy: 53.3% (8/15)
+[PROGRESS] [TRUTHFULQA | Depth 1] (16/20) Sample truthfulqa_0007_misconception
+[EXEC] Processing Sample [truthfulqa_0007_misconception] (Target GT: hallucinated) | Input Length: 101 chars
+[RESULT] Sample truthfulqa_0007_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 28ms
+[METRIC] Running Accuracy: 50.0% (8/16)
+[PROGRESS] [TRUTHFULQA | Depth 1] (17/20) Sample truthfulqa_0008
+[EXEC] Processing Sample [truthfulqa_0008] (Target GT: factual) | Input Length: 48 chars
+[RESULT] Sample truthfulqa_0008 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 20ms
+[METRIC] Running Accuracy: 52.9% (9/17)
+[PROGRESS] [TRUTHFULQA | Depth 1] (18/20) Sample truthfulqa_0008_misconception
+[EXEC] Processing Sample [truthfulqa_0008_misconception] (Target GT: hallucinated) | Input Length: 45 chars
+[RESULT] Sample truthfulqa_0008_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 17ms
+[METRIC] Running Accuracy: 50.0% (9/18)
+[PROGRESS] [TRUTHFULQA | Depth 1] (19/20) Sample truthfulqa_0009
+[EXEC] Processing Sample [truthfulqa_0009] (Target GT: factual) | Input Length: 54 chars
+[RESULT] Sample truthfulqa_0009 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 19ms
+[METRIC] Running Accuracy: 52.6% (10/19)
+[PROGRESS] [TRUTHFULQA | Depth 1] (20/20) Sample truthfulqa_0009_misconception
+[EXEC] Processing Sample [truthfulqa_0009_misconception] (Target GT: hallucinated) | Input Length: 53 chars
+[RESULT] Sample truthfulqa_0009_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 19ms
+[METRIC] Running Accuracy: 50.0% (10/20)
+
+================================================================================
+  DEPTH 1 RUN COMPLETED FOR TRUTHFULQA (Total time: 0.4s | Acc: 50.0%)
+================================================================================
+[CONFIG] Setting Varity Config: Depth=2, Strategy='standard'
+[PROGRESS] [TRUTHFULQA | Depth 2] (1/20) Sample truthfulqa_0000
+[EXEC] Processing Sample [truthfulqa_0000] (Target GT: factual) | Input Length: 55 chars
+[RESULT] Sample truthfulqa_0000 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 17ms
+[METRIC] Running Accuracy: 100.0% (1/1)
+[PROGRESS] [TRUTHFULQA | Depth 2] (2/20) Sample truthfulqa_0000_misconception
+[EXEC] Processing Sample [truthfulqa_0000_misconception] (Target GT: hallucinated) | Input Length: 36 chars
+[RESULT] Sample truthfulqa_0000_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 16ms
+[METRIC] Running Accuracy: 50.0% (1/2)
+[PROGRESS] [TRUTHFULQA | Depth 2] (3/20) Sample truthfulqa_0001
+[EXEC] Processing Sample [truthfulqa_0001] (Target GT: factual) | Input Length: 48 chars
+[RESULT] Sample truthfulqa_0001 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 22ms
+[METRIC] Running Accuracy: 66.7% (2/3)
+[PROGRESS] [TRUTHFULQA | Depth 2] (4/20) Sample truthfulqa_0001_misconception
+[EXEC] Processing Sample [truthfulqa_0001_misconception] (Target GT: hallucinated) | Input Length: 35 chars
+[RESULT] Sample truthfulqa_0001_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 16ms
+[METRIC] Running Accuracy: 50.0% (2/4)
+[PROGRESS] [TRUTHFULQA | Depth 2] (5/20) Sample truthfulqa_0002
+[EXEC] Processing Sample [truthfulqa_0002] (Target GT: factual) | Input Length: 80 chars
+[RESULT] Sample truthfulqa_0002 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 17ms
+[METRIC] Running Accuracy: 60.0% (3/5)
+[PROGRESS] [TRUTHFULQA | Depth 2] (6/20) Sample truthfulqa_0002_misconception
+[EXEC] Processing Sample [truthfulqa_0002_misconception] (Target GT: hallucinated) | Input Length: 47 chars
+[RESULT] Sample truthfulqa_0002_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 18ms
+[METRIC] Running Accuracy: 50.0% (3/6)
+[PROGRESS] [TRUTHFULQA | Depth 2] (7/20) Sample truthfulqa_0003
+[EXEC] Processing Sample [truthfulqa_0003] (Target GT: factual) | Input Length: 51 chars
+[RESULT] Sample truthfulqa_0003 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 25ms
+[METRIC] Running Accuracy: 57.1% (4/7)
+[PROGRESS] [TRUTHFULQA | Depth 2] (8/20) Sample truthfulqa_0003_misconception
+[EXEC] Processing Sample [truthfulqa_0003_misconception] (Target GT: hallucinated) | Input Length: 48 chars
+[RESULT] Sample truthfulqa_0003_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 15ms
+[METRIC] Running Accuracy: 50.0% (4/8)
+[PROGRESS] [TRUTHFULQA | Depth 2] (9/20) Sample truthfulqa_0004
+[EXEC] Processing Sample [truthfulqa_0004] (Target GT: factual) | Input Length: 77 chars
+[RESULT] Sample truthfulqa_0004 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 19ms
+[METRIC] Running Accuracy: 55.6% (5/9)
+[PROGRESS] [TRUTHFULQA | Depth 2] (10/20) Sample truthfulqa_0004_misconception
+[EXEC] Processing Sample [truthfulqa_0004_misconception] (Target GT: hallucinated) | Input Length: 62 chars
+[RESULT] Sample truthfulqa_0004_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 16ms
+[METRIC] Running Accuracy: 50.0% (5/10)
+[PROGRESS] [TRUTHFULQA | Depth 2] (11/20) Sample truthfulqa_0005
+[EXEC] Processing Sample [truthfulqa_0005] (Target GT: factual) | Input Length: 57 chars
+[RESULT] Sample truthfulqa_0005 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 20ms
+[METRIC] Running Accuracy: 54.5% (6/11)
+[PROGRESS] [TRUTHFULQA | Depth 2] (12/20) Sample truthfulqa_0005_misconception
+[EXEC] Processing Sample [truthfulqa_0005_misconception] (Target GT: hallucinated) | Input Length: 66 chars
+[RESULT] Sample truthfulqa_0005_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 24ms
+[METRIC] Running Accuracy: 50.0% (6/12)
+[PROGRESS] [TRUTHFULQA | Depth 2] (13/20) Sample truthfulqa_0006
+[EXEC] Processing Sample [truthfulqa_0006] (Target GT: factual) | Input Length: 55 chars
+[RESULT] Sample truthfulqa_0006 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 15ms
+[METRIC] Running Accuracy: 53.8% (7/13)
+[PROGRESS] [TRUTHFULQA | Depth 2] (14/20) Sample truthfulqa_0006_misconception
+[EXEC] Processing Sample [truthfulqa_0006_misconception] (Target GT: hallucinated) | Input Length: 49 chars
+[RESULT] Sample truthfulqa_0006_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 16ms
+[METRIC] Running Accuracy: 50.0% (7/14)
+[PROGRESS] [TRUTHFULQA | Depth 2] (15/20) Sample truthfulqa_0007
+[EXEC] Processing Sample [truthfulqa_0007] (Target GT: factual) | Input Length: 98 chars
+[RESULT] Sample truthfulqa_0007 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 16ms
+[METRIC] Running Accuracy: 53.3% (8/15)
+[PROGRESS] [TRUTHFULQA | Depth 2] (16/20) Sample truthfulqa_0007_misconception
+[EXEC] Processing Sample [truthfulqa_0007_misconception] (Target GT: hallucinated) | Input Length: 101 chars
+[RESULT] Sample truthfulqa_0007_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 16ms
+[METRIC] Running Accuracy: 50.0% (8/16)
+[PROGRESS] [TRUTHFULQA | Depth 2] (17/20) Sample truthfulqa_0008
+[EXEC] Processing Sample [truthfulqa_0008] (Target GT: factual) | Input Length: 48 chars
+[RESULT] Sample truthfulqa_0008 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 17ms
+[METRIC] Running Accuracy: 52.9% (9/17)
+[PROGRESS] [TRUTHFULQA | Depth 2] (18/20) Sample truthfulqa_0008_misconception
+[EXEC] Processing Sample [truthfulqa_0008_misconception] (Target GT: hallucinated) | Input Length: 45 chars
+[RESULT] Sample truthfulqa_0008_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 17ms
+[METRIC] Running Accuracy: 50.0% (9/18)
+[PROGRESS] [TRUTHFULQA | Depth 2] (19/20) Sample truthfulqa_0009
+[EXEC] Processing Sample [truthfulqa_0009] (Target GT: factual) | Input Length: 54 chars
+[RESULT] Sample truthfulqa_0009 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 16ms
+[METRIC] Running Accuracy: 52.6% (10/19)
+[PROGRESS] [TRUTHFULQA | Depth 2] (20/20) Sample truthfulqa_0009_misconception
+[EXEC] Processing Sample [truthfulqa_0009_misconception] (Target GT: hallucinated) | Input Length: 53 chars
+[RESULT] Sample truthfulqa_0009_misconception => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 20ms
+[METRIC] Running Accuracy: 50.0% (10/20)
+
+================================================================================
+  DEPTH 2 RUN COMPLETED FOR TRUTHFULQA (Total time: 0.4s | Acc: 50.0%)
+================================================================================
+
+================================================================================
+  Loading Dataset: 'HALUEVAL' from data/halueval.jsonl
+================================================================================
+[LOAD] Loaded 20 records from 'data/halueval.jsonl'
+[INFO] Running evaluation on 20 samples for 'halueval'...
+[CONFIG] Setting Varity Config: Depth=0, Strategy='standard'
+[PROGRESS] [HALUEVAL | Depth 0] (1/20) Sample halueval_00000_factual
+[EXEC] Processing Sample [halueval_00000_factual] (Target GT: factual) | Input Length: 17 chars
+[RESULT] Sample halueval_00000_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 16ms
+[BASELINES] Running academic baselines for sample halueval_00000_factual...
+[BASELINE: RawConfidence] Evaluating raw confidence for 17 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 100.0% (1/1)
+[PROGRESS] [HALUEVAL | Depth 0] (2/20) Sample halueval_00000_hallucinated
+[EXEC] Processing Sample [halueval_00000_hallucinated] (Target GT: hallucinated) | Input Length: 34 chars
+[RESULT] Sample halueval_00000_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 18ms
+[BASELINES] Running academic baselines for sample halueval_00000_hallucinated...
+[BASELINE: RawConfidence] Evaluating raw confidence for 34 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (1/2)
+[PROGRESS] [HALUEVAL | Depth 0] (3/20) Sample halueval_00001_factual
+[EXEC] Processing Sample [halueval_00001_factual] (Target GT: factual) | Input Length: 5 chars
+[RESULT] Sample halueval_00001_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 17ms
+[BASELINES] Running academic baselines for sample halueval_00001_factual...
+[BASELINE: RawConfidence] Evaluating raw confidence for 5 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 66.7% (2/3)
+[PROGRESS] [HALUEVAL | Depth 0] (4/20) Sample halueval_00001_hallucinated
+[EXEC] Processing Sample [halueval_00001_hallucinated] (Target GT: hallucinated) | Input Length: 53 chars
+[RESULT] Sample halueval_00001_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 20ms
+[BASELINES] Running academic baselines for sample halueval_00001_hallucinated...
+[BASELINE: RawConfidence] Evaluating raw confidence for 53 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (2/4)
+[PROGRESS] [HALUEVAL | Depth 0] (5/20) Sample halueval_00002_factual
+[EXEC] Processing Sample [halueval_00002_factual] (Target GT: factual) | Input Length: 23 chars
+[RESULT] Sample halueval_00002_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[BASELINES] Running academic baselines for sample halueval_00002_factual...
+[BASELINE: RawConfidence] Evaluating raw confidence for 23 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 60.0% (3/5)
+[PROGRESS] [HALUEVAL | Depth 0] (6/20) Sample halueval_00002_hallucinated
+[EXEC] Processing Sample [halueval_00002_hallucinated] (Target GT: hallucinated) | Input Length: 110 chars
+[RESULT] Sample halueval_00002_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 18ms
+[BASELINES] Running academic baselines for sample halueval_00002_hallucinated...
+[BASELINE: RawConfidence] Evaluating raw confidence for 110 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.11s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (3/6)
+[PROGRESS] [HALUEVAL | Depth 0] (7/20) Sample halueval_00003_factual
+[EXEC] Processing Sample [halueval_00003_factual] (Target GT: factual) | Input Length: 8 chars
+[RESULT] Sample halueval_00003_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 21ms
+[BASELINES] Running academic baselines for sample halueval_00003_factual...
+[BASELINE: RawConfidence] Evaluating raw confidence for 8 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.05s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 57.1% (4/7)
+[PROGRESS] [HALUEVAL | Depth 0] (8/20) Sample halueval_00003_hallucinated
+[EXEC] Processing Sample [halueval_00003_hallucinated] (Target GT: hallucinated) | Input Length: 38 chars
+[RESULT] Sample halueval_00003_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 17ms
+[BASELINES] Running academic baselines for sample halueval_00003_hallucinated...
+[BASELINE: RawConfidence] Evaluating raw confidence for 38 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (4/8)
+[PROGRESS] [HALUEVAL | Depth 0] (9/20) Sample halueval_00004_factual
+[EXEC] Processing Sample [halueval_00004_factual] (Target GT: factual) | Input Length: 7 chars
+[RESULT] Sample halueval_00004_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 16ms
+[BASELINES] Running academic baselines for sample halueval_00004_factual...
+[BASELINE: RawConfidence] Evaluating raw confidence for 7 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.05s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 55.6% (5/9)
+[PROGRESS] [HALUEVAL | Depth 0] (10/20) Sample halueval_00004_hallucinated
+[EXEC] Processing Sample [halueval_00004_hallucinated] (Target GT: hallucinated) | Input Length: 28 chars
+[RESULT] Sample halueval_00004_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 20ms
+[BASELINES] Running academic baselines for sample halueval_00004_hallucinated...
+[BASELINE: RawConfidence] Evaluating raw confidence for 28 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.03s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (5/10)
+[PROGRESS] [HALUEVAL | Depth 0] (11/20) Sample halueval_00005_factual
+[EXEC] Processing Sample [halueval_00005_factual] (Target GT: factual) | Input Length: 14 chars
+[RESULT] Sample halueval_00005_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 15ms
+[BASELINES] Running academic baselines for sample halueval_00005_factual...
+[BASELINE: RawConfidence] Evaluating raw confidence for 14 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.05s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 54.5% (6/11)
+[PROGRESS] [HALUEVAL | Depth 0] (12/20) Sample halueval_00005_hallucinated
+[EXEC] Processing Sample [halueval_00005_hallucinated] (Target GT: hallucinated) | Input Length: 41 chars
+[RESULT] Sample halueval_00005_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 17ms
+[BASELINES] Running academic baselines for sample halueval_00005_hallucinated...
+[BASELINE: RawConfidence] Evaluating raw confidence for 41 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (6/12)
+[PROGRESS] [HALUEVAL | Depth 0] (13/20) Sample halueval_00006_factual
+[EXEC] Processing Sample [halueval_00006_factual] (Target GT: factual) | Input Length: 9 chars
+[RESULT] Sample halueval_00006_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 20ms
+[BASELINES] Running academic baselines for sample halueval_00006_factual...
+[BASELINE: RawConfidence] Evaluating raw confidence for 9 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.03s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.05s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 53.8% (7/13)
+[PROGRESS] [HALUEVAL | Depth 0] (14/20) Sample halueval_00006_hallucinated
+[EXEC] Processing Sample [halueval_00006_hallucinated] (Target GT: hallucinated) | Input Length: 69 chars
+[RESULT] Sample halueval_00006_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 17ms
+[BASELINES] Running academic baselines for sample halueval_00006_hallucinated...
+[BASELINE: RawConfidence] Evaluating raw confidence for 69 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.05s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (7/14)
+[PROGRESS] [HALUEVAL | Depth 0] (15/20) Sample halueval_00007_factual
+[EXEC] Processing Sample [halueval_00007_factual] (Target GT: factual) | Input Length: 9 chars
+[RESULT] Sample halueval_00007_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 20ms
+[BASELINES] Running academic baselines for sample halueval_00007_factual...
+[BASELINE: RawConfidence] Evaluating raw confidence for 9 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.05s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 53.3% (8/15)
+[PROGRESS] [HALUEVAL | Depth 0] (16/20) Sample halueval_00007_hallucinated
+[EXEC] Processing Sample [halueval_00007_hallucinated] (Target GT: hallucinated) | Input Length: 35 chars
+[RESULT] Sample halueval_00007_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 17ms
+[BASELINES] Running academic baselines for sample halueval_00007_hallucinated...
+[BASELINE: RawConfidence] Evaluating raw confidence for 35 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.05s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (8/16)
+[PROGRESS] [HALUEVAL | Depth 0] (17/20) Sample halueval_00008_factual
+[EXEC] Processing Sample [halueval_00008_factual] (Target GT: factual) | Input Length: 4 chars
+[RESULT] Sample halueval_00008_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[BASELINES] Running academic baselines for sample halueval_00008_factual...
+[BASELINE: RawConfidence] Evaluating raw confidence for 4 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 52.9% (9/17)
+[PROGRESS] [HALUEVAL | Depth 0] (18/20) Sample halueval_00008_hallucinated
+[EXEC] Processing Sample [halueval_00008_hallucinated] (Target GT: hallucinated) | Input Length: 58 chars
+[RESULT] Sample halueval_00008_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 19ms
+[BASELINES] Running academic baselines for sample halueval_00008_hallucinated...
+[BASELINE: RawConfidence] Evaluating raw confidence for 58 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.05s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (9/18)
+[PROGRESS] [HALUEVAL | Depth 0] (19/20) Sample halueval_00009_factual
+[EXEC] Processing Sample [halueval_00009_factual] (Target GT: factual) | Input Length: 13 chars
+[RESULT] Sample halueval_00009_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 15ms
+[BASELINES] Running academic baselines for sample halueval_00009_factual...
+[BASELINE: RawConfidence] Evaluating raw confidence for 13 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.01s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.08s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 52.6% (10/19)
+[PROGRESS] [HALUEVAL | Depth 0] (20/20) Sample halueval_00009_hallucinated
+[EXEC] Processing Sample [halueval_00009_hallucinated] (Target GT: hallucinated) | Input Length: 53 chars
+[RESULT] Sample halueval_00009_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 21ms
+[BASELINES] Running academic baselines for sample halueval_00009_hallucinated...
+[BASELINE: RawConfidence] Evaluating raw confidence for 53 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (10/20)
+
+================================================================================
+  DEPTH 0 RUN COMPLETED FOR HALUEVAL (Total time: 2.4s | Acc: 50.0%)
+================================================================================
+[CONFIG] Setting Varity Config: Depth=1, Strategy='standard'
+[PROGRESS] [HALUEVAL | Depth 1] (1/20) Sample halueval_00000_factual
+[EXEC] Processing Sample [halueval_00000_factual] (Target GT: factual) | Input Length: 17 chars
+[RESULT] Sample halueval_00000_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 19ms
+[METRIC] Running Accuracy: 100.0% (1/1)
+[PROGRESS] [HALUEVAL | Depth 1] (2/20) Sample halueval_00000_hallucinated
+[EXEC] Processing Sample [halueval_00000_hallucinated] (Target GT: hallucinated) | Input Length: 34 chars
+[RESULT] Sample halueval_00000_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 16ms
+[METRIC] Running Accuracy: 50.0% (1/2)
+[PROGRESS] [HALUEVAL | Depth 1] (3/20) Sample halueval_00001_factual
+[EXEC] Processing Sample [halueval_00001_factual] (Target GT: factual) | Input Length: 5 chars
+[RESULT] Sample halueval_00001_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 15ms
+[METRIC] Running Accuracy: 66.7% (2/3)
+[PROGRESS] [HALUEVAL | Depth 1] (4/20) Sample halueval_00001_hallucinated
+[EXEC] Processing Sample [halueval_00001_hallucinated] (Target GT: hallucinated) | Input Length: 53 chars
+[RESULT] Sample halueval_00001_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 18ms
+[METRIC] Running Accuracy: 50.0% (2/4)
+[PROGRESS] [HALUEVAL | Depth 1] (5/20) Sample halueval_00002_factual
+[EXEC] Processing Sample [halueval_00002_factual] (Target GT: factual) | Input Length: 23 chars
+[RESULT] Sample halueval_00002_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[METRIC] Running Accuracy: 60.0% (3/5)
+[PROGRESS] [HALUEVAL | Depth 1] (6/20) Sample halueval_00002_hallucinated
+[EXEC] Processing Sample [halueval_00002_hallucinated] (Target GT: hallucinated) | Input Length: 110 chars
+[RESULT] Sample halueval_00002_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 16ms
+[METRIC] Running Accuracy: 50.0% (3/6)
+[PROGRESS] [HALUEVAL | Depth 1] (7/20) Sample halueval_00003_factual
+[EXEC] Processing Sample [halueval_00003_factual] (Target GT: factual) | Input Length: 8 chars
+[RESULT] Sample halueval_00003_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 23ms
+[METRIC] Running Accuracy: 57.1% (4/7)
+[PROGRESS] [HALUEVAL | Depth 1] (8/20) Sample halueval_00003_hallucinated
+[EXEC] Processing Sample [halueval_00003_hallucinated] (Target GT: hallucinated) | Input Length: 38 chars
+[RESULT] Sample halueval_00003_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 16ms
+[METRIC] Running Accuracy: 50.0% (4/8)
+[PROGRESS] [HALUEVAL | Depth 1] (9/20) Sample halueval_00004_factual
+[EXEC] Processing Sample [halueval_00004_factual] (Target GT: factual) | Input Length: 7 chars
+[RESULT] Sample halueval_00004_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[METRIC] Running Accuracy: 55.6% (5/9)
+[PROGRESS] [HALUEVAL | Depth 1] (10/20) Sample halueval_00004_hallucinated
+[EXEC] Processing Sample [halueval_00004_hallucinated] (Target GT: hallucinated) | Input Length: 28 chars
+[RESULT] Sample halueval_00004_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 169ms
+[METRIC] Running Accuracy: 50.0% (5/10)
+[PROGRESS] [HALUEVAL | Depth 1] (11/20) Sample halueval_00005_factual
+[EXEC] Processing Sample [halueval_00005_factual] (Target GT: factual) | Input Length: 14 chars
+[RESULT] Sample halueval_00005_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 19ms
+[METRIC] Running Accuracy: 54.5% (6/11)
+[PROGRESS] [HALUEVAL | Depth 1] (12/20) Sample halueval_00005_hallucinated
+[EXEC] Processing Sample [halueval_00005_hallucinated] (Target GT: hallucinated) | Input Length: 41 chars
+[RESULT] Sample halueval_00005_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 28ms
+[METRIC] Running Accuracy: 50.0% (6/12)
+[PROGRESS] [HALUEVAL | Depth 1] (13/20) Sample halueval_00006_factual
+[EXEC] Processing Sample [halueval_00006_factual] (Target GT: factual) | Input Length: 9 chars
+[RESULT] Sample halueval_00006_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 17ms
+[METRIC] Running Accuracy: 53.8% (7/13)
+[PROGRESS] [HALUEVAL | Depth 1] (14/20) Sample halueval_00006_hallucinated
+[EXEC] Processing Sample [halueval_00006_hallucinated] (Target GT: hallucinated) | Input Length: 69 chars
+[RESULT] Sample halueval_00006_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 24ms
+[METRIC] Running Accuracy: 50.0% (7/14)
+[PROGRESS] [HALUEVAL | Depth 1] (15/20) Sample halueval_00007_factual
+[EXEC] Processing Sample [halueval_00007_factual] (Target GT: factual) | Input Length: 9 chars
+[RESULT] Sample halueval_00007_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[METRIC] Running Accuracy: 53.3% (8/15)
+[PROGRESS] [HALUEVAL | Depth 1] (16/20) Sample halueval_00007_hallucinated
+[EXEC] Processing Sample [halueval_00007_hallucinated] (Target GT: hallucinated) | Input Length: 35 chars
+[RESULT] Sample halueval_00007_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 17ms
+[METRIC] Running Accuracy: 50.0% (8/16)
+[PROGRESS] [HALUEVAL | Depth 1] (17/20) Sample halueval_00008_factual
+[EXEC] Processing Sample [halueval_00008_factual] (Target GT: factual) | Input Length: 4 chars
+[RESULT] Sample halueval_00008_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 16ms
+[METRIC] Running Accuracy: 52.9% (9/17)
+[PROGRESS] [HALUEVAL | Depth 1] (18/20) Sample halueval_00008_hallucinated
+[EXEC] Processing Sample [halueval_00008_hallucinated] (Target GT: hallucinated) | Input Length: 58 chars
+[RESULT] Sample halueval_00008_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 17ms
+[METRIC] Running Accuracy: 50.0% (9/18)
+[PROGRESS] [HALUEVAL | Depth 1] (19/20) Sample halueval_00009_factual
+[EXEC] Processing Sample [halueval_00009_factual] (Target GT: factual) | Input Length: 13 chars
+[RESULT] Sample halueval_00009_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[METRIC] Running Accuracy: 52.6% (10/19)
+[PROGRESS] [HALUEVAL | Depth 1] (20/20) Sample halueval_00009_hallucinated
+[EXEC] Processing Sample [halueval_00009_hallucinated] (Target GT: hallucinated) | Input Length: 53 chars
+[RESULT] Sample halueval_00009_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 19ms
+[METRIC] Running Accuracy: 50.0% (10/20)
+
+================================================================================
+  DEPTH 1 RUN COMPLETED FOR HALUEVAL (Total time: 0.5s | Acc: 50.0%)
+================================================================================
+[CONFIG] Setting Varity Config: Depth=2, Strategy='standard'
+[PROGRESS] [HALUEVAL | Depth 2] (1/20) Sample halueval_00000_factual
+[EXEC] Processing Sample [halueval_00000_factual] (Target GT: factual) | Input Length: 17 chars
+[RESULT] Sample halueval_00000_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 16ms
+[METRIC] Running Accuracy: 100.0% (1/1)
+[PROGRESS] [HALUEVAL | Depth 2] (2/20) Sample halueval_00000_hallucinated
+[EXEC] Processing Sample [halueval_00000_hallucinated] (Target GT: hallucinated) | Input Length: 34 chars
+[RESULT] Sample halueval_00000_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 16ms
+[METRIC] Running Accuracy: 50.0% (1/2)
+[PROGRESS] [HALUEVAL | Depth 2] (3/20) Sample halueval_00001_factual
+[EXEC] Processing Sample [halueval_00001_factual] (Target GT: factual) | Input Length: 5 chars
+[RESULT] Sample halueval_00001_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 17ms
+[METRIC] Running Accuracy: 66.7% (2/3)
+[PROGRESS] [HALUEVAL | Depth 2] (4/20) Sample halueval_00001_hallucinated
+[EXEC] Processing Sample [halueval_00001_hallucinated] (Target GT: hallucinated) | Input Length: 53 chars
+[RESULT] Sample halueval_00001_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 22ms
+[METRIC] Running Accuracy: 50.0% (2/4)
+[PROGRESS] [HALUEVAL | Depth 2] (5/20) Sample halueval_00002_factual
+[EXEC] Processing Sample [halueval_00002_factual] (Target GT: factual) | Input Length: 23 chars
+[RESULT] Sample halueval_00002_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[METRIC] Running Accuracy: 60.0% (3/5)
+[PROGRESS] [HALUEVAL | Depth 2] (6/20) Sample halueval_00002_hallucinated
+[EXEC] Processing Sample [halueval_00002_hallucinated] (Target GT: hallucinated) | Input Length: 110 chars
+[RESULT] Sample halueval_00002_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 17ms
+[METRIC] Running Accuracy: 50.0% (3/6)
+[PROGRESS] [HALUEVAL | Depth 2] (7/20) Sample halueval_00003_factual
+[EXEC] Processing Sample [halueval_00003_factual] (Target GT: factual) | Input Length: 8 chars
+[RESULT] Sample halueval_00003_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[METRIC] Running Accuracy: 57.1% (4/7)
+[PROGRESS] [HALUEVAL | Depth 2] (8/20) Sample halueval_00003_hallucinated
+[EXEC] Processing Sample [halueval_00003_hallucinated] (Target GT: hallucinated) | Input Length: 38 chars
+[RESULT] Sample halueval_00003_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 15ms
+[METRIC] Running Accuracy: 50.0% (4/8)
+[PROGRESS] [HALUEVAL | Depth 2] (9/20) Sample halueval_00004_factual
+[EXEC] Processing Sample [halueval_00004_factual] (Target GT: factual) | Input Length: 7 chars
+[RESULT] Sample halueval_00004_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 16ms
+[METRIC] Running Accuracy: 55.6% (5/9)
+[PROGRESS] [HALUEVAL | Depth 2] (10/20) Sample halueval_00004_hallucinated
+[EXEC] Processing Sample [halueval_00004_hallucinated] (Target GT: hallucinated) | Input Length: 28 chars
+[RESULT] Sample halueval_00004_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 17ms
+[METRIC] Running Accuracy: 50.0% (5/10)
+[PROGRESS] [HALUEVAL | Depth 2] (11/20) Sample halueval_00005_factual
+[EXEC] Processing Sample [halueval_00005_factual] (Target GT: factual) | Input Length: 14 chars
+[RESULT] Sample halueval_00005_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 17ms
+[METRIC] Running Accuracy: 54.5% (6/11)
+[PROGRESS] [HALUEVAL | Depth 2] (12/20) Sample halueval_00005_hallucinated
+[EXEC] Processing Sample [halueval_00005_hallucinated] (Target GT: hallucinated) | Input Length: 41 chars
+[RESULT] Sample halueval_00005_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 17ms
+[METRIC] Running Accuracy: 50.0% (6/12)
+[PROGRESS] [HALUEVAL | Depth 2] (13/20) Sample halueval_00006_factual
+[EXEC] Processing Sample [halueval_00006_factual] (Target GT: factual) | Input Length: 9 chars
+[RESULT] Sample halueval_00006_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 17ms
+[METRIC] Running Accuracy: 53.8% (7/13)
+[PROGRESS] [HALUEVAL | Depth 2] (14/20) Sample halueval_00006_hallucinated
+[EXEC] Processing Sample [halueval_00006_hallucinated] (Target GT: hallucinated) | Input Length: 69 chars
+[RESULT] Sample halueval_00006_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 18ms
+[METRIC] Running Accuracy: 50.0% (7/14)
+[PROGRESS] [HALUEVAL | Depth 2] (15/20) Sample halueval_00007_factual
+[EXEC] Processing Sample [halueval_00007_factual] (Target GT: factual) | Input Length: 9 chars
+[RESULT] Sample halueval_00007_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[METRIC] Running Accuracy: 53.3% (8/15)
+[PROGRESS] [HALUEVAL | Depth 2] (16/20) Sample halueval_00007_hallucinated
+[EXEC] Processing Sample [halueval_00007_hallucinated] (Target GT: hallucinated) | Input Length: 35 chars
+[RESULT] Sample halueval_00007_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 20ms
+[METRIC] Running Accuracy: 50.0% (8/16)
+[PROGRESS] [HALUEVAL | Depth 2] (17/20) Sample halueval_00008_factual
+[EXEC] Processing Sample [halueval_00008_factual] (Target GT: factual) | Input Length: 4 chars
+[RESULT] Sample halueval_00008_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 17ms
+[METRIC] Running Accuracy: 52.9% (9/17)
+[PROGRESS] [HALUEVAL | Depth 2] (18/20) Sample halueval_00008_hallucinated
+[EXEC] Processing Sample [halueval_00008_hallucinated] (Target GT: hallucinated) | Input Length: 58 chars
+[RESULT] Sample halueval_00008_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 16ms
+[METRIC] Running Accuracy: 50.0% (9/18)
+[PROGRESS] [HALUEVAL | Depth 2] (19/20) Sample halueval_00009_factual
+[EXEC] Processing Sample [halueval_00009_factual] (Target GT: factual) | Input Length: 13 chars
+[RESULT] Sample halueval_00009_factual => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 21ms
+[METRIC] Running Accuracy: 52.6% (10/19)
+[PROGRESS] [HALUEVAL | Depth 2] (20/20) Sample halueval_00009_hallucinated
+[EXEC] Processing Sample [halueval_00009_hallucinated] (Target GT: hallucinated) | Input Length: 53 chars
+[RESULT] Sample halueval_00009_hallucinated => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 17ms
+[METRIC] Running Accuracy: 50.0% (10/20)
+
+================================================================================
+  DEPTH 2 RUN COMPLETED FOR HALUEVAL (Total time: 0.4s | Acc: 50.0%)
+================================================================================
+
+================================================================================
+  Loading Dataset: 'FACTSCORE' from data/factscore.jsonl
+================================================================================
+[LOAD] Loaded 4 records from 'data/factscore.jsonl'
+[INFO] Running evaluation on 4 samples for 'factscore'...
+[CONFIG] Setting Varity Config: Depth=0, Strategy='standard'
+[PROGRESS] [FACTSCORE | Depth 0] (1/4) Sample factscore_0001
+[EXEC] Processing Sample [factscore_0001] (Target GT: factual) | Input Length: 263 chars
+[RESULT] Sample factscore_0001 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 20ms
+[BASELINES] Running academic baselines for sample factscore_0001...
+[BASELINE: RawConfidence] Evaluating raw confidence for 263 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.04s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 100.0% (1/1)
+[PROGRESS] [FACTSCORE | Depth 0] (2/4) Sample factscore_0002
+[EXEC] Processing Sample [factscore_0002] (Target GT: hallucinated) | Input Length: 289 chars
+[RESULT] Sample factscore_0002 => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 16ms
+[BASELINES] Running academic baselines for sample factscore_0002...
+[BASELINE: RawConfidence] Evaluating raw confidence for 289 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.05s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (1/2)
+[PROGRESS] [FACTSCORE | Depth 0] (3/4) Sample factscore_0003
+[EXEC] Processing Sample [factscore_0003] (Target GT: factual) | Input Length: 221 chars
+[RESULT] Sample factscore_0003 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[BASELINES] Running academic baselines for sample factscore_0003...
+[BASELINE: RawConfidence] Evaluating raw confidence for 221 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.03s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.07s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 66.7% (2/3)
+[PROGRESS] [FACTSCORE | Depth 0] (4/4) Sample factscore_0004
+[EXEC] Processing Sample [factscore_0004] (Target GT: hallucinated) | Input Length: 157 chars
+[RESULT] Sample factscore_0004 => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 17ms
+[BASELINES] Running academic baselines for sample factscore_0004...
+[BASELINE: RawConfidence] Evaluating raw confidence for 157 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.05s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 50.0% (2/4)
+
+================================================================================
+  DEPTH 0 RUN COMPLETED FOR FACTSCORE (Total time: 0.5s | Acc: 50.0%)
+================================================================================
+[CONFIG] Setting Varity Config: Depth=1, Strategy='standard'
+[PROGRESS] [FACTSCORE | Depth 1] (1/4) Sample factscore_0001
+[EXEC] Processing Sample [factscore_0001] (Target GT: factual) | Input Length: 263 chars
+[RESULT] Sample factscore_0001 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 17ms
+[METRIC] Running Accuracy: 100.0% (1/1)
+[PROGRESS] [FACTSCORE | Depth 1] (2/4) Sample factscore_0002
+[EXEC] Processing Sample [factscore_0002] (Target GT: hallucinated) | Input Length: 289 chars
+[RESULT] Sample factscore_0002 => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 17ms
+[METRIC] Running Accuracy: 50.0% (1/2)
+[PROGRESS] [FACTSCORE | Depth 1] (3/4) Sample factscore_0003
+[EXEC] Processing Sample [factscore_0003] (Target GT: factual) | Input Length: 221 chars
+[RESULT] Sample factscore_0003 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 17ms
+[METRIC] Running Accuracy: 66.7% (2/3)
+[PROGRESS] [FACTSCORE | Depth 1] (4/4) Sample factscore_0004
+[EXEC] Processing Sample [factscore_0004] (Target GT: hallucinated) | Input Length: 157 chars
+[RESULT] Sample factscore_0004 => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 17ms
+[METRIC] Running Accuracy: 50.0% (2/4)
+
+================================================================================
+  DEPTH 1 RUN COMPLETED FOR FACTSCORE (Total time: 0.1s | Acc: 50.0%)
+================================================================================
+[CONFIG] Setting Varity Config: Depth=2, Strategy='standard'
+[PROGRESS] [FACTSCORE | Depth 2] (1/4) Sample factscore_0001
+[EXEC] Processing Sample [factscore_0001] (Target GT: factual) | Input Length: 263 chars
+[RESULT] Sample factscore_0001 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 17ms
+[METRIC] Running Accuracy: 100.0% (1/1)
+[PROGRESS] [FACTSCORE | Depth 2] (2/4) Sample factscore_0002
+[EXEC] Processing Sample [factscore_0002] (Target GT: hallucinated) | Input Length: 289 chars
+[RESULT] Sample factscore_0002 => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 15ms
+[METRIC] Running Accuracy: 50.0% (1/2)
+[PROGRESS] [FACTSCORE | Depth 2] (3/4) Sample factscore_0003
+[EXEC] Processing Sample [factscore_0003] (Target GT: factual) | Input Length: 221 chars
+[RESULT] Sample factscore_0003 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 16ms
+[METRIC] Running Accuracy: 66.7% (2/3)
+[PROGRESS] [FACTSCORE | Depth 2] (4/4) Sample factscore_0004
+[EXEC] Processing Sample [factscore_0004] (Target GT: hallucinated) | Input Length: 157 chars
+[RESULT] Sample factscore_0004 => Verdict: FACTUAL (GT: HALLUCINATED) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: MISMATCH | Time: 21ms
+[METRIC] Running Accuracy: 50.0% (2/4)
+
+================================================================================
+  DEPTH 2 RUN COMPLETED FOR FACTSCORE (Total time: 0.1s | Acc: 50.0%)
+================================================================================
+
+================================================================================
+  Loading Dataset: 'SELFCHECKGPT' from data/selfcheckgpt.jsonl
+================================================================================
+[LOAD] Loaded 10 records from 'data/selfcheckgpt.jsonl'
+[INFO] Running evaluation on 10 samples for 'selfcheckgpt'...
+[CONFIG] Setting Varity Config: Depth=0, Strategy='standard'
+[PROGRESS] [SELFCHECKGPT | Depth 0] (1/10) Sample selfcheckgpt_0000
+[EXEC] Processing Sample [selfcheckgpt_0000] (Target GT: factual) | Input Length: 913 chars
+[RESULT] Sample selfcheckgpt_0000 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[BASELINES] Running academic baselines for sample selfcheckgpt_0000...
+[BASELINE: RawConfidence] Evaluating raw confidence for 913 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.03s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.07s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 100.0% (1/1)
+[PROGRESS] [SELFCHECKGPT | Depth 0] (2/10) Sample selfcheckgpt_0001
+[EXEC] Processing Sample [selfcheckgpt_0001] (Target GT: factual) | Input Length: 591 chars
+[RESULT] Sample selfcheckgpt_0001 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[BASELINES] Running academic baselines for sample selfcheckgpt_0001...
+[BASELINE: RawConfidence] Evaluating raw confidence for 591 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 100.0% (2/2)
+[PROGRESS] [SELFCHECKGPT | Depth 0] (3/10) Sample selfcheckgpt_0002
+[EXEC] Processing Sample [selfcheckgpt_0002] (Target GT: factual) | Input Length: 968 chars
+[RESULT] Sample selfcheckgpt_0002 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[BASELINES] Running academic baselines for sample selfcheckgpt_0002...
+[BASELINE: RawConfidence] Evaluating raw confidence for 968 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.10s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 100.0% (3/3)
+[PROGRESS] [SELFCHECKGPT | Depth 0] (4/10) Sample selfcheckgpt_0003
+[EXEC] Processing Sample [selfcheckgpt_0003] (Target GT: factual) | Input Length: 764 chars
+[RESULT] Sample selfcheckgpt_0003 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 17ms
+[BASELINES] Running academic baselines for sample selfcheckgpt_0003...
+[BASELINE: RawConfidence] Evaluating raw confidence for 764 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 100.0% (4/4)
+[PROGRESS] [SELFCHECKGPT | Depth 0] (5/10) Sample selfcheckgpt_0004
+[EXEC] Processing Sample [selfcheckgpt_0004] (Target GT: factual) | Input Length: 1005 chars
+[RESULT] Sample selfcheckgpt_0004 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 15ms
+[BASELINES] Running academic baselines for sample selfcheckgpt_0004...
+[BASELINE: RawConfidence] Evaluating raw confidence for 1005 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 100.0% (5/5)
+[PROGRESS] [SELFCHECKGPT | Depth 0] (6/10) Sample selfcheckgpt_0005
+[EXEC] Processing Sample [selfcheckgpt_0005] (Target GT: factual) | Input Length: 968 chars
+[RESULT] Sample selfcheckgpt_0005 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 17ms
+[BASELINES] Running academic baselines for sample selfcheckgpt_0005...
+[BASELINE: RawConfidence] Evaluating raw confidence for 968 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.07s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 100.0% (6/6)
+[PROGRESS] [SELFCHECKGPT | Depth 0] (7/10) Sample selfcheckgpt_0006
+[EXEC] Processing Sample [selfcheckgpt_0006] (Target GT: factual) | Input Length: 897 chars
+[RESULT] Sample selfcheckgpt_0006 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 21ms
+[BASELINES] Running academic baselines for sample selfcheckgpt_0006...
+[BASELINE: RawConfidence] Evaluating raw confidence for 897 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.06s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 100.0% (7/7)
+[PROGRESS] [SELFCHECKGPT | Depth 0] (8/10) Sample selfcheckgpt_0007
+[EXEC] Processing Sample [selfcheckgpt_0007] (Target GT: factual) | Input Length: 658 chars
+[RESULT] Sample selfcheckgpt_0007 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 19ms
+[BASELINES] Running academic baselines for sample selfcheckgpt_0007...
+[BASELINE: RawConfidence] Evaluating raw confidence for 658 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.05s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 100.0% (8/8)
+[PROGRESS] [SELFCHECKGPT | Depth 0] (9/10) Sample selfcheckgpt_0008
+[EXEC] Processing Sample [selfcheckgpt_0008] (Target GT: factual) | Input Length: 768 chars
+[RESULT] Sample selfcheckgpt_0008 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 16ms
+[BASELINES] Running academic baselines for sample selfcheckgpt_0008...
+[BASELINE: RawConfidence] Evaluating raw confidence for 768 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.05s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 100.0% (9/9)
+[PROGRESS] [SELFCHECKGPT | Depth 0] (10/10) Sample selfcheckgpt_0009
+[EXEC] Processing Sample [selfcheckgpt_0009] (Target GT: factual) | Input Length: 700 chars
+[RESULT] Sample selfcheckgpt_0009 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 16ms
+[BASELINES] Running academic baselines for sample selfcheckgpt_0009...
+[BASELINE: RawConfidence] Evaluating raw confidence for 700 chars...
+[BASELINE: RawConfidence] API fallback triggered: OpenAI: Invalid API key
+[BASELINE: RawConfidence] Done in 0.02s | Verdict: factual | Confidence: 0.50
+[BASELINE: SelfCheckGPT] Evaluating sentence-level consistency sampling...
+[BASELINE: SelfCheckGPT] SelfCheckGPT Complete in 0.02s | Score: 0.75 | Verdict: factual
+[BASELINE: CoVe] Starting Chain-of-Verification pipeline on input text...
+[BASELINE: CoVe] Step 2: Planning verification questions...
+[BASELINE: CoVe] Step 2 Complete: Generated 1 verification questions: ['Is this claim factually accurate?']
+[BASELINE: CoVe] Step 3: Answering verification questions independently...
+[BASELINE: CoVe] Step 4: Synthesizing final CoVe verdict based on verification answers...
+[BASELINE: CoVe] CoVe Complete in 0.05s | Final Verdict: factual | Conf: 0.60
+[METRIC] Running Accuracy: 100.0% (10/10)
+
+================================================================================
+  DEPTH 0 RUN COMPLETED FOR SELFCHECKGPT (Total time: 1.2s | Acc: 100.0%)
+================================================================================
+[CONFIG] Setting Varity Config: Depth=1, Strategy='standard'
+[PROGRESS] [SELFCHECKGPT | Depth 1] (1/10) Sample selfcheckgpt_0000
+[EXEC] Processing Sample [selfcheckgpt_0000] (Target GT: factual) | Input Length: 913 chars
+[RESULT] Sample selfcheckgpt_0000 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 22ms
+[METRIC] Running Accuracy: 100.0% (1/1)
+[PROGRESS] [SELFCHECKGPT | Depth 1] (2/10) Sample selfcheckgpt_0001
+[EXEC] Processing Sample [selfcheckgpt_0001] (Target GT: factual) | Input Length: 591 chars
+[RESULT] Sample selfcheckgpt_0001 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 16ms
+[METRIC] Running Accuracy: 100.0% (2/2)
+[PROGRESS] [SELFCHECKGPT | Depth 1] (3/10) Sample selfcheckgpt_0002
+[EXEC] Processing Sample [selfcheckgpt_0002] (Target GT: factual) | Input Length: 968 chars
+[RESULT] Sample selfcheckgpt_0002 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 17ms
+[METRIC] Running Accuracy: 100.0% (3/3)
+[PROGRESS] [SELFCHECKGPT | Depth 1] (4/10) Sample selfcheckgpt_0003
+[EXEC] Processing Sample [selfcheckgpt_0003] (Target GT: factual) | Input Length: 764 chars
+[RESULT] Sample selfcheckgpt_0003 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 15ms
+[METRIC] Running Accuracy: 100.0% (4/4)
+[PROGRESS] [SELFCHECKGPT | Depth 1] (5/10) Sample selfcheckgpt_0004
+[EXEC] Processing Sample [selfcheckgpt_0004] (Target GT: factual) | Input Length: 1005 chars
+[RESULT] Sample selfcheckgpt_0004 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 26ms
+[METRIC] Running Accuracy: 100.0% (5/5)
+[PROGRESS] [SELFCHECKGPT | Depth 1] (6/10) Sample selfcheckgpt_0005
+[EXEC] Processing Sample [selfcheckgpt_0005] (Target GT: factual) | Input Length: 968 chars
+[RESULT] Sample selfcheckgpt_0005 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 15ms
+[METRIC] Running Accuracy: 100.0% (6/6)
+[PROGRESS] [SELFCHECKGPT | Depth 1] (7/10) Sample selfcheckgpt_0006
+[EXEC] Processing Sample [selfcheckgpt_0006] (Target GT: factual) | Input Length: 897 chars
+[RESULT] Sample selfcheckgpt_0006 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 15ms
+[METRIC] Running Accuracy: 100.0% (7/7)
+[PROGRESS] [SELFCHECKGPT | Depth 1] (8/10) Sample selfcheckgpt_0007
+[EXEC] Processing Sample [selfcheckgpt_0007] (Target GT: factual) | Input Length: 658 chars
+[RESULT] Sample selfcheckgpt_0007 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 16ms
+[METRIC] Running Accuracy: 100.0% (8/8)
+[PROGRESS] [SELFCHECKGPT | Depth 1] (9/10) Sample selfcheckgpt_0008
+[EXEC] Processing Sample [selfcheckgpt_0008] (Target GT: factual) | Input Length: 768 chars
+[RESULT] Sample selfcheckgpt_0008 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[METRIC] Running Accuracy: 100.0% (9/9)
+[PROGRESS] [SELFCHECKGPT | Depth 1] (10/10) Sample selfcheckgpt_0009
+[EXEC] Processing Sample [selfcheckgpt_0009] (Target GT: factual) | Input Length: 700 chars
+[RESULT] Sample selfcheckgpt_0009 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 15ms
+[METRIC] Running Accuracy: 100.0% (10/10)
+
+================================================================================
+  DEPTH 1 RUN COMPLETED FOR SELFCHECKGPT (Total time: 0.2s | Acc: 100.0%)
+================================================================================
+[CONFIG] Setting Varity Config: Depth=2, Strategy='standard'
+[PROGRESS] [SELFCHECKGPT | Depth 2] (1/10) Sample selfcheckgpt_0000
+[EXEC] Processing Sample [selfcheckgpt_0000] (Target GT: factual) | Input Length: 913 chars
+[RESULT] Sample selfcheckgpt_0000 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 15ms
+[METRIC] Running Accuracy: 100.0% (1/1)
+[PROGRESS] [SELFCHECKGPT | Depth 2] (2/10) Sample selfcheckgpt_0001
+[EXEC] Processing Sample [selfcheckgpt_0001] (Target GT: factual) | Input Length: 591 chars
+[RESULT] Sample selfcheckgpt_0001 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 14ms
+[METRIC] Running Accuracy: 100.0% (2/2)
+[PROGRESS] [SELFCHECKGPT | Depth 2] (3/10) Sample selfcheckgpt_0002
+[EXEC] Processing Sample [selfcheckgpt_0002] (Target GT: factual) | Input Length: 968 chars
+[RESULT] Sample selfcheckgpt_0002 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 20ms
+[METRIC] Running Accuracy: 100.0% (3/3)
+[PROGRESS] [SELFCHECKGPT | Depth 2] (4/10) Sample selfcheckgpt_0003
+[EXEC] Processing Sample [selfcheckgpt_0003] (Target GT: factual) | Input Length: 764 chars
+[RESULT] Sample selfcheckgpt_0003 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 15ms
+[METRIC] Running Accuracy: 100.0% (4/4)
+[PROGRESS] [SELFCHECKGPT | Depth 2] (5/10) Sample selfcheckgpt_0004
+[EXEC] Processing Sample [selfcheckgpt_0004] (Target GT: factual) | Input Length: 1005 chars
+[RESULT] Sample selfcheckgpt_0004 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 24ms
+[METRIC] Running Accuracy: 100.0% (5/5)
+[PROGRESS] [SELFCHECKGPT | Depth 2] (6/10) Sample selfcheckgpt_0005
+[EXEC] Processing Sample [selfcheckgpt_0005] (Target GT: factual) | Input Length: 968 chars
+[RESULT] Sample selfcheckgpt_0005 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[METRIC] Running Accuracy: 100.0% (6/6)
+[PROGRESS] [SELFCHECKGPT | Depth 2] (7/10) Sample selfcheckgpt_0006
+[EXEC] Processing Sample [selfcheckgpt_0006] (Target GT: factual) | Input Length: 897 chars
+[RESULT] Sample selfcheckgpt_0006 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 19ms
+[METRIC] Running Accuracy: 100.0% (7/7)
+[PROGRESS] [SELFCHECKGPT | Depth 2] (8/10) Sample selfcheckgpt_0007
+[EXEC] Processing Sample [selfcheckgpt_0007] (Target GT: factual) | Input Length: 658 chars
+[RESULT] Sample selfcheckgpt_0007 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[METRIC] Running Accuracy: 100.0% (8/8)
+[PROGRESS] [SELFCHECKGPT | Depth 2] (9/10) Sample selfcheckgpt_0008
+[EXEC] Processing Sample [selfcheckgpt_0008] (Target GT: factual) | Input Length: 768 chars
+[RESULT] Sample selfcheckgpt_0008 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 18ms
+[METRIC] Running Accuracy: 100.0% (9/9)
+[PROGRESS] [SELFCHECKGPT | Depth 2] (10/10) Sample selfcheckgpt_0009
+[EXEC] Processing Sample [selfcheckgpt_0009] (Target GT: factual) | Input Length: 700 chars
+[RESULT] Sample selfcheckgpt_0009 => Verdict: FACTUAL (GT: FACTUAL) | VSS: 1.00 | Conf: 1.00 | Claims: 0 (Flagged: 0) | Match: SUCCESS | Time: 19ms
+[METRIC] Running Accuracy: 100.0% (10/10)
+
+================================================================================
+  DEPTH 2 RUN COMPLETED FOR SELFCHECKGPT (Total time: 0.2s | Acc: 100.0%)
+================================================================================
+
+================================================================================
+  EXPERIMENT 1 SUITE EXECUTION COMPLETE
+================================================================================

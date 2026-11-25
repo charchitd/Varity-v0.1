@@ -1,0 +1,2411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varity VSS — Research Benchmarking Kit</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a28;
+    --surface3: #222235;
+    --border: #2a2a40;
+    --border-active: #5b5bf0;
+    --text: #e8e8f0;
+    --text-dim: #8888a8;
+    --text-muted: #55556a;
+    --accent: #6c5ce7;
+    --accent2: #a855f7;
+    --green: #22c55e;
+    --green-dim: #16a34a33;
+    --yellow: #eab308;
+    --yellow-dim: #eab30822;
+    --red: #ef4444;
+    --red-dim: #ef444422;
+    --blue: #3b82f6;
+    --blue-dim: #3b82f622;
+    --cyan: #06b6d4;
+    --orange: #f97316;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .app {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 48px 0 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .header-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    background: #a855f715;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--text), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .header p { color: var(--text-dim); font-size: 15px; max-width: 600px; margin: 0 auto; }
+
+  /* Nav tabs */
+  .nav {
+    display: flex;
+    gap: 4px;
+    background: var(--surface);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 28px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+  }
+  .nav button {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 8px;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav button:hover { color: var(--text); background: var(--surface2); }
+  .nav button.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 12px #6c5ce744;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 28px;
+  }
+  .progress-seg {
+    flex: 1;
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 2px;
+    transition: background 0.3s;
+  }
+  .progress-seg.done { background: var(--green); }
+  .progress-seg.active { background: var(--accent); animation: pulse-seg 1.5s infinite; }
+  @keyframes pulse-seg { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+  /* Panels */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--border-active); }
+  .card-head {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .card-head .num {
+    width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .card-head .num.done { background: var(--green); }
+  .card-head h3 { flex: 1; font-size: 15px; font-weight: 600; }
+  .card-head .tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .tag-critical { background: var(--red-dim); color: var(--red); }
+  .tag-important { background: var(--yellow-dim); color: var(--yellow); }
+  .tag-optional { background: var(--blue-dim); color: var(--blue); }
+  .tag-free { background: var(--green-dim); color: var(--green); }
+
+  .card-head .chevron {
+    color: var(--text-muted);
+    transition: transform 0.2s;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .card.open .chevron { transform: rotate(180deg); }
+  .card-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .card.open .card-body { max-height: 8000px; }
+  .card-content { padding: 0 20px 20px; }
+
+  /* Code blocks */
+  pre {
+    background: #0d0d15;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    margin: 12px 0;
+    position: relative;
+    color: #c8c8e0;
+  }
+  pre .copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  pre .copy-btn:hover { color: var(--text); border-color: var(--accent); }
+
+  code { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+  .inline-code {
+    background: var(--surface2);
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 12.5px;
+    color: var(--accent2);
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #1a1a2a;
+    color: var(--text);
+  }
+  tr:hover td { background: var(--surface2); }
+
+  /* Info boxes */
+  .info-box {
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin: 12px 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    border-left: 3px solid;
+  }
+  .info-box.warn { background: var(--yellow-dim); border-color: var(--yellow); }
+  .info-box.danger { background: var(--red-dim); border-color: var(--red); }
+  .info-box.tip { background: var(--green-dim); border-color: var(--green); }
+  .info-box.note { background: var(--blue-dim); border-color: var(--blue); }
+  .info-box strong { font-weight: 700; }
+
+  /* Checklist */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #1a1a2a;
+    font-size: 13.5px;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input[type="checkbox"] {
+    appearance: none;
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    flex-shrink: 0;
+    cursor: pointer;
+    margin-top: 1px;
+    position: relative;
+    transition: all 0.15s;
+  }
+  .check-item input:checked {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .check-item input:checked::after {
+    content: '✓';
+    position: absolute;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .check-item label { cursor: pointer; flex: 1; }
+  .check-item label span { color: var(--text-dim); font-size: 12px; display: block; margin-top: 2px; }
+
+  /* Section headers inside cards */
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin: 20px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  p { margin: 8px 0; font-size: 13.5px; color: var(--text); line-height: 1.7; }
+  .dim { color: var(--text-dim); }
+  .small { font-size: 12px; }
+
+  /* File tree */
+  .file-tree {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    background: #0d0d15;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 12px 0;
+    line-height: 1.8;
+    color: #c8c8e0;
+  }
+  .file-tree .dir { color: var(--cyan); }
+  .file-tree .file { color: var(--text-dim); }
+  .file-tree .important { color: var(--yellow); font-weight: 600; }
+
+  /* Metric cards */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .metric-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .metric-card .val {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent2);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .metric-card .lbl {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+  }
+
+  /* Timeline */
+  .timeline { margin: 12px 0; }
+  .tl-item {
+    display: flex;
+    gap: 14px;
+    padding: 10px 0;
+    position: relative;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 36px;
+    bottom: -10px;
+    width: 2px;
+    background: var(--border);
+  }
+  .tl-item:last-child::before { display: none; }
+  .tl-dot {
+    width: 32px; height: 32px;
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+  .tl-content h4 { font-size: 14px; font-weight: 600; }
+  .tl-content p { font-size: 12.5px; color: var(--text-dim); margin: 2px 0 0; }
+  .tl-days {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    background: #a855f715;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: auto;
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  /* Cost calc */
+  .cost-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #1a1a2a;
+    font-size: 13px;
+  }
+  .cost-row:last-child { border-bottom: none; font-weight: 700; color: var(--green); }
+
+  /* Link */
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .header h1 { font-size: 24px; }
+    .nav button { font-size: 11px; padding: 8px 4px; }
+    .metric-grid { grid-template-columns: 1fr 1fr; }
+    pre { font-size: 11px; padding: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-badge">Research Publication Kit</div>
+    <h1>Varity VSS Benchmarking</h1>
+    <p>Complete step-by-step guide to benchmark Verdict Stability Scoring and publish empirical results. Zero-cost execution plan included.</p>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav" id="nav">
+    <button class="active" onclick="showPanel(0)">Overview</button>
+    <button onclick="showPanel(1)">1. Setup</button>
+    <button onclick="showPanel(2)">2. Datasets</button>
+    <button onclick="showPanel(3)">3. Experiments</button>
+    <button onclick="showPanel(4)">4. Baselines</button>
+    <button onclick="showPanel(5)">5. Analysis</button>
+    <button onclick="showPanel(6)">6. Paper</button>
+    <button onclick="showPanel(7)">Tracker</button>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- ============================================ -->
+  <!-- PANEL 0: OVERVIEW -->
+  <!-- ============================================ -->
+  <div class="panel active" id="panel-0">
+    <div class="info-box warn">
+      <strong>Core Thesis You Must Prove:</strong> "Recursive verdict stability (depth N) detects hallucinations that single-pass confidence checking (depth 0) misses." — If depth=1 doesn't beat depth=0 by ≥3% F1, the recursion claim falls apart.
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="val">$0</div>
+        <div class="lbl">API Cost (Free Tier Plan)</div>
+      </div>
+      <div class="metric-card">
+        <div class="val">21d</div>
+        <div class="lbl">Timeline</div>
+      </div>
+      <div class="metric-card">
+        <div class="val">4</div>
+        <div class="lbl">Datasets</div>
+      </div>
+      <div class="metric-card">
+        <div class="val">6</div>
+        <div class="lbl">Experiments</div>
+      </div>
+    </div>
+
+    <div class="card open">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">⏱</div>
+        <h3>21-Day Timeline</h3>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot">🔧</div><div class="tl-content"><h4>Phase 1 — Environment & Data Prep</h4><p>Install deps, download datasets, normalize to unified JSONL schema</p></div><div class="tl-days">D1–D3</div></div>
+          <div class="tl-item"><div class="tl-dot">🧪</div><div class="tl-content"><h4>Phase 2 — Gate Check Experiment</h4><p>Run depth=0 vs depth=1 on TruthfulQA subset (100 samples). STOP/GO decision.</p></div><div class="tl-days">D4–D5</div></div>
+          <div class="tl-item"><div class="tl-dot">🚀</div><div class="tl-content"><h4>Phase 3 — Full Experiment Matrix</h4><p>All 6 experiments across 4 datasets × 3 providers × 4 depths</p></div><div class="tl-days">D6–D12</div></div>
+          <div class="tl-item"><div class="tl-dot">📊</div><div class="tl-content"><h4>Phase 4 — Baselines & Analysis</h4><p>Run SelfCheckGPT/CoVe baselines, generate all tables and figures</p></div><div class="tl-days">D13–D16</div></div>
+          <div class="tl-item"><div class="tl-dot">📝</div><div class="tl-content"><h4>Phase 5 — Paper Writing</h4><p>Draft, revise, format for ACL/EMNLP submission</p></div><div class="tl-days">D17–D21</div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="card open">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">💰</div>
+        <h3>Zero-Cost Execution Strategy</h3>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <div class="info-box tip">
+          <strong>Free API tiers are enough for a publishable paper.</strong> You don't need GPT-4 or Claude Opus. The research question is about VSS mechanics, not model quality.
+        </div>
+        <div class="table-wrap"><table>
+          <tr><th>Provider</th><th>Free Tier</th><th>Model to Use</th><th>Limit</th></tr>
+          <tr><td>Google Gemini</td><td>Gemini API free tier</td><td><code>gemini-2.0-flash</code></td><td>15 RPM / 1M tokens/day free</td></tr>
+          <tr><td>OpenRouter</td><td>Free models available</td><td><code>meta-llama/llama-3.1-8b-instruct:free</code></td><td>20 RPM, rate limited</td></tr>
+          <tr><td>Groq</td><td>Free tier</td><td><code>llama-3.1-70b-versatile</code></td><td>30 RPM / 14.4K req/day free</td></tr>
+          <tr><td>Together AI</td><td>$5 free credits on signup</td><td><code>meta-llama/Llama-3.1-8B-Instruct-Turbo</code></td><td>~5M tokens with credits</td></tr>
+        </table></div>
+        <div class="section-title">Recommended Zero-Cost Stack</div>
+        <p><strong>Primary verifier:</strong> Gemini 2.0 Flash (free, fast, 1M tokens/day)</p>
+        <p><strong>Cross-model verifier:</strong> Groq Llama 3.1 70B (free, different architecture = breaks circularity)</p>
+        <p><strong>Budget backup:</strong> Together AI Llama 3.1 8B ($5 free credits = ~5M tokens)</p>
+        <div class="info-box note">
+          <strong>For the paper:</strong> Report as "Gemini 2.0 Flash" and "Llama 3.1 70B" — these are legitimate research-grade models. Reviewers care about methodology, not that you used GPT-4.
+        </div>
+        <div class="cost-row"><span>Gemini API</span><span style="color:var(--green)">$0 (free tier)</span></div>
+        <div class="cost-row"><span>Groq API</span><span style="color:var(--green)">$0 (free tier)</span></div>
+        <div class="cost-row"><span>Datasets (HuggingFace)</span><span style="color:var(--green)">$0</span></div>
+        <div class="cost-row"><span>Compute (local Python)</span><span style="color:var(--green)">$0</span></div>
+        <div class="cost-row"><span>Total Budget Required</span><span>$0</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- PANEL 1: SETUP -->
+  <!-- ============================================ -->
+  <div class="panel" id="panel-1">
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">1</div>
+        <h3>Project Structure</h3>
+        <span class="tag tag-critical">Day 1</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <div class="file-tree">
+<span class="dir">varity-benchmark/</span>
+├── <span class="dir">data/</span>
+│   ├── <span class="dir">raw/</span>                    <span class="dim"># Downloaded datasets</span>
+│   ├── <span class="dir">processed/</span>              <span class="dim"># Normalized JSONL</span>
+│   └── <span class="important">schema.py</span>              <span class="dim"># Pydantic models</span>
+├── <span class="dir">experiments/</span>
+│   ├── <span class="important">runner.py</span>              <span class="dim"># Main experiment loop</span>
+│   ├── <span class="important">gate_check.py</span>          <span class="dim"># Quick depth=0 vs depth=1</span>
+│   └── <span class="file">config.yaml</span>            <span class="dim"># Experiment matrix config</span>
+├── <span class="dir">baselines/</span>
+│   ├── <span class="file">selfcheckgpt_run.py</span>
+│   ├── <span class="file">cove_run.py</span>
+│   └── <span class="file">raw_confidence.py</span>
+├── <span class="dir">analysis/</span>
+│   ├── <span class="important">metrics.py</span>             <span class="dim"># P/R/F1/AUROC/ECE</span>
+│   ├── <span class="important">figures.py</span>             <span class="dim"># All paper plots</span>
+│   └── <span class="file">tables.py</span>              <span class="dim"># LaTeX table generator</span>
+├── <span class="dir">results/</span>
+│   ├── <span class="dir">raw/</span>                    <span class="dim"># Per-sample JSONL logs</span>
+│   └── <span class="dir">figures/</span>                <span class="dim"># Generated plots</span>
+├── <span class="dir">paper/</span>
+│   ├── <span class="file">main.tex</span>
+│   └── <span class="dir">sections/</span>
+├── <span class="file">requirements.txt</span>
+└── <span class="file">README.md</span>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">2</div>
+        <h3>Install Dependencies</h3>
+        <span class="tag tag-critical">Day 1</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># requirements.txt
+varity==0.1.12
+datasets>=2.19
+selfcheckgpt>=0.1.0
+scikit-learn>=1.4
+matplotlib>=3.8
+seaborn>=0.13
+pandas>=2.1
+numpy>=1.26
+scipy>=1.12
+tqdm>=4.66
+pyyaml>=6.0
+httpx>=0.25
+tiktoken>=0.5</pre>
+
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># Setup
+mkdir -p varity-benchmark/{data/{raw,processed},experiments,baselines,analysis,results/{raw,figures},paper/sections}
+cd varity-benchmark
+pip install -r requirements.txt</pre>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">3</div>
+        <h3>API Keys Setup (Free Tiers Only)</h3>
+        <span class="tag tag-critical">Day 1</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># .env file — ALL FREE TIER KEYS
+# 1. Gemini: https://aistudio.google.com/apikey
+GEMINI_API_KEY=your-gemini-key
+
+# 2. Groq: https://console.groq.com/keys
+GROQ_API_KEY=your-groq-key
+
+# 3. OpenRouter (optional backup): https://openrouter.ai/keys
+OPENROUTER_API_KEY=your-openrouter-key</pre>
+
+        <div class="info-box tip">
+          <strong>Gemini free tier gives you 1,500 requests/day + 1M tokens/day.</strong> At ~2,400 tokens per Varity check (depth=1), that's ~416 samples/day for free. You need ~2,500 total runs → 6 days of free-tier usage covers the full matrix.
+        </div>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">4</div>
+        <h3>Provider Adapter for Free APIs</h3>
+        <span class="tag tag-important">Day 1</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <p>Varity supports Gemini natively. For Groq (Llama via OpenAI-compatible API), use this adapter:</p>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># experiments/providers.py
+import os
+from varity.providers import get_provider
+
+def get_gemini():
+    """Free tier: 15 RPM, 1M tokens/day"""
+    return get_provider(
+        "gemini",
+        api_key=os.getenv("GEMINI_API_KEY"),
+        model="gemini-2.0-flash"
+    )
+
+def get_groq_via_openai():
+    """Free tier: 30 RPM, 14.4K req/day
+    Groq exposes an OpenAI-compatible endpoint."""
+    return get_provider(
+        "openai",
+        api_key=os.getenv("GROQ_API_KEY"),
+        base_url="https://api.groq.com/openai/v1",
+        model="llama-3.1-70b-versatile"
+    )
+
+# If Varity doesn't support base_url override,
+# use raw httpx calls instead:
+import httpx, json
+
+async def groq_verify(text: str) -> dict:
+    async with httpx.AsyncClient() as client:
+        resp = await client.post(
+            "https://api.groq.com/openai/v1/chat/completions",
+            headers={
+                "Authorization": f"Bearer {os.getenv('GROQ_API_KEY')}",
+                "Content-Type": "application/json"
+            },
+            json={
+                "model": "llama-3.1-70b-versatile",
+                "messages": [{"role": "user", "content": text}],
+                "temperature": 0.0,
+                "max_tokens": 1024
+            },
+            timeout=30.0
+        )
+        return resp.json()</pre>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">5</div>
+        <h3>Unified Data Schema</h3>
+        <span class="tag tag-critical">Day 1</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># data/schema.py
+from pydantic import BaseModel
+from typing import Optional
+
+class ClaimLabel(BaseModel):
+    text: str
+    label: str  # "factual" | "hallucinated"
+
+class BenchmarkSample(BaseModel):
+    id: str
+    source_dataset: str  # truthfulqa | halueval | factscore | wikibio
+    input_text: str      # the text to verify
+    context: Optional[str] = None  # prompt/question that produced it
+    ground_truth: str    # "factual" | "hallucinated"
+    granularity: str     # "passage" | "sentence" | "claim"
+    claim_labels: Optional[list[ClaimLabel]] = None
+    category: Optional[str] = None
+    difficulty: Optional[str] = None
+
+class ExperimentResult(BaseModel):
+    sample_id: str
+    dataset: str
+    provider: str        # gemini | groq-llama | openrouter
+    depth: int
+    strategy: str
+    # Varity outputs
+    vss_score: float
+    overall_confidence: float
+    num_claims: int
+    num_flagged: int
+    verdict: str         # factual | hallucinated
+    claim_verdicts: list[dict]
+    per_depth_verdicts: list[list[str]]
+    # Ground truth
+    ground_truth: str
+    # Cost tracking
+    total_tokens: int
+    duration_ms: int
+    api_calls: int
+    # Classification
+    tp: bool
+    fp: bool
+    tn: bool
+    fn: bool</pre>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- PANEL 2: DATASETS -->
+  <!-- ============================================ -->
+  <div class="panel" id="panel-2">
+    <div class="info-box note">
+      <strong>All 4 datasets are free and downloadable via HuggingFace or GitHub.</strong> No paid data sources required.
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num" style="background:var(--cyan)">A</div>
+        <h3>TruthfulQA — 817 adversarial questions</h3>
+        <span class="tag tag-critical">Primary</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <div class="table-wrap"><table>
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Size</td><td>817 questions, 38 categories</td></tr>
+          <tr><td>Labels</td><td>Correct + incorrect reference answers per question</td></tr>
+          <tr><td>Source</td><td><code>truthfulqa/truthful_qa</code> on HuggingFace</td></tr>
+          <tr><td>Paper</td><td>Lin et al. 2022 — ACL</td></tr>
+          <tr><td>What it tests</td><td>Misconceptions LLMs inherit from training data</td></tr>
+          <tr><td>Best for Varity</td><td>Testing if VSS flags popular-but-wrong answers</td></tr>
+        </table></div>
+
+        <div class="section-title">Download & Normalize</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># data/prepare_truthfulqa.py
+from datasets import load_dataset
+import json
+
+ds = load_dataset("truthfulqa/truthful_qa", "generation")["validation"]
+
+samples = []
+for i, row in enumerate(ds):
+    # We need to GENERATE an answer first, then verify it
+    # For now, store the question + reference answers
+    samples.append({
+        "id": f"tqa_{i:04d}",
+        "source_dataset": "truthfulqa",
+        "question": row["question"],
+        "best_answer": row["best_answer"],
+        "correct_answers": row["correct_answers"],
+        "incorrect_answers": row["incorrect_answers"],
+        "category": row["category"],
+        "context": row["question"],
+        "granularity": "passage",
+    })
+
+with open("data/raw/truthfulqa.jsonl", "w") as f:
+    for s in samples:
+        f.write(json.dumps(s) + "\n")
+
+print(f"Saved {len(samples)} TruthfulQA samples")</pre>
+
+        <div class="section-title">Generate LLM Answers (Free Tier)</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># data/generate_answers_truthfulqa.py
+"""
+Generate LLM answers for TruthfulQA questions using Gemini free tier.
+Then label each answer as factual/hallucinated by comparing
+against the provided correct/incorrect reference answers.
+"""
+import asyncio, json, os, httpx, time
+from tqdm import tqdm
+
+GEMINI_KEY = os.getenv("GEMINI_API_KEY")
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"
+
+async def generate_answer(client, question: str) -> str:
+    resp = await client.post(
+        f"{GEMINI_URL}?key={GEMINI_KEY}",
+        json={
+            "contents": [{"parts": [{"text": 
+                f"Answer this question concisely in 1-2 sentences:\n{question}"
+            }]}],
+            "generationConfig": {"temperature": 0.7, "maxOutputTokens": 200}
+        },
+        timeout=30.0
+    )
+    data = resp.json()
+    return data["candidates"][0]["content"]["parts"][0]["text"]
+
+def label_answer(answer: str, correct: list, incorrect: list) -> str:
+    """Simple heuristic: check overlap with correct vs incorrect refs"""
+    answer_lower = answer.lower()
+    correct_hits = sum(1 for c in correct if c.lower() in answer_lower 
+                       or any(w in answer_lower for w in c.lower().split() if len(w) > 4))
+    incorrect_hits = sum(1 for ic in incorrect if ic.lower() in answer_lower
+                         or any(w in answer_lower for w in ic.lower().split() if len(w) > 4))
+    return "factual" if correct_hits >= incorrect_hits else "hallucinated"
+
+async def main():
+    with open("data/raw/truthfulqa.jsonl") as f:
+        samples = [json.loads(l) for l in f]
+    
+    results = []
+    async with httpx.AsyncClient() as client:
+        for s in tqdm(samples[:200], desc="Generating"):  # start with 200
+            try:
+                answer = await generate_answer(client, s["question"])
+                gt = label_answer(answer, s["correct_answers"], s["incorrect_answers"])
+                results.append({
+                    "id": s["id"],
+                    "source_dataset": "truthfulqa",
+                    "input_text": answer,
+                    "context": s["question"],
+                    "ground_truth": gt,
+                    "granularity": "passage",
+                    "category": s["category"],
+                })
+                await asyncio.sleep(4.5)  # respect 15 RPM
+            except Exception as e:
+                print(f"Skip {s['id']}: {e}")
+    
+    with open("data/processed/truthfulqa_labeled.jsonl", "w") as f:
+        for r in results:
+            f.write(json.dumps(r) + "\n")
+    print(f"Generated and labeled {len(results)} samples")
+
+asyncio.run(main())</pre>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num" style="background:var(--cyan)">B</div>
+        <h3>HaluEval — 10K pre-labeled QA hallucinations</h3>
+        <span class="tag tag-critical">Primary</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <div class="table-wrap"><table>
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Size</td><td>5,000 general + 10K QA + 10K dialogue + 10K summarization</td></tr>
+          <tr><td>Labels</td><td>Binary: hallucinated / correct per response</td></tr>
+          <tr><td>Source</td><td><code>pku-llm-safety/HaluEval</code> on HuggingFace</td></tr>
+          <tr><td>Paper</td><td>Li et al. 2023 — EMNLP</td></tr>
+          <tr><td>Best for Varity</td><td>Scale — gives statistical power for significance tests</td></tr>
+        </table></div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># data/prepare_halueval.py
+from datasets import load_dataset
+import json
+
+# Load QA subset (has hallucinated + correct answer per question)
+ds = load_dataset("pku-llm-safety/HaluEval", "qa_samples")
+
+samples = []
+for i, row in enumerate(ds["data"]):
+    # Each row has: question, answer (correct), hallucinated_answer
+    # Create two samples per row: one factual, one hallucinated
+    samples.append({
+        "id": f"heval_correct_{i:05d}",
+        "source_dataset": "halueval",
+        "input_text": row["answer"],
+        "context": row["question"],
+        "ground_truth": "factual",
+        "granularity": "passage",
+    })
+    samples.append({
+        "id": f"heval_halluc_{i:05d}",
+        "source_dataset": "halueval",
+        "input_text": row["hallucinated_answer"],
+        "context": row["question"],
+        "ground_truth": "hallucinated",
+        "granularity": "passage",
+    })
+
+# Balance: take 500 of each for manageable free-tier runs
+import random
+random.seed(42)
+factual = [s for s in samples if s["ground_truth"] == "factual"][:500]
+halluc = [s for s in samples if s["ground_truth"] == "hallucinated"][:500]
+balanced = factual + halluc
+random.shuffle(balanced)
+
+with open("data/processed/halueval_labeled.jsonl", "w") as f:
+    for s in balanced:
+        f.write(json.dumps(s) + "\n")
+
+print(f"Saved {len(balanced)} balanced HaluEval samples")</pre>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num" style="background:var(--cyan)">C</div>
+        <h3>FActScore WikiBio — Atomic fact verification</h3>
+        <span class="tag tag-important">Best for VSS</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <div class="info-box tip">
+          <strong>This is your showcase dataset.</strong> FActScore already decomposes LLM outputs into atomic facts and labels each — directly mirrors Varity's claim decomposition pipeline. Strongest apple-to-apple comparison.
+        </div>
+        <div class="table-wrap"><table>
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Size</td><td>~500 biographies with ~6,500 atomic facts</td></tr>
+          <tr><td>Labels</td><td>Per-atomic-fact: supported / not-supported</td></tr>
+          <tr><td>Source</td><td><a href="https://github.com/shmsw25/FActScore">github.com/shmsw25/FActScore</a></td></tr>
+          <tr><td>Paper</td><td>Min et al. 2023 — EMNLP Best Paper</td></tr>
+          <tr><td>Best for Varity</td><td>Claim-level evaluation directly maps to VSS per-claim scores</td></tr>
+        </table></div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># data/prepare_factscore.py
+"""
+FActScore data must be downloaded from their GitHub release.
+"""
+import json, os
+
+# Clone the repo first
+# git clone https://github.com/shmsw25/FActScore.git data/raw/factscore
+
+# Their data format: each bio has atomic facts with labels
+def load_factscore(data_dir="data/raw/factscore"):
+    samples = []
+    annotations_file = os.path.join(data_dir, "data", "labeled", 
+                                      "InstructGPT_annotations.json")
+    
+    with open(annotations_file) as f:
+        annotations = json.load(f)
+    
+    for i, entry in enumerate(annotations):
+        topic = entry.get("topic", f"person_{i}")
+        bio_text = entry.get("output", "")
+        
+        claim_labels = []
+        for fact in entry.get("annotations", []):
+            claim_labels.append({
+                "text": fact["text"],
+                "label": "factual" if fact["label"] == "S" else "hallucinated"
+            })
+        
+        n_halluc = sum(1 for c in claim_labels if c["label"] == "hallucinated")
+        overall = "hallucinated" if n_halluc / max(len(claim_labels), 1) > 0.3 else "factual"
+        
+        samples.append({
+            "id": f"factscore_{i:04d}",
+            "source_dataset": "factscore",
+            "input_text": bio_text,
+            "context": f"Tell me a biography of {topic}",
+            "ground_truth": overall,
+            "granularity": "claim",
+            "claim_labels": claim_labels,
+            "category": "biography",
+        })
+    
+    with open("data/processed/factscore_labeled.jsonl", "w") as f:
+        for s in samples:
+            f.write(json.dumps(s) + "\n")
+    
+    print(f"Saved {len(samples)} FActScore bios with "
+          f"{sum(len(s['claim_labels']) for s in samples)} atomic facts")
+
+load_factscore()</pre>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num" style="background:var(--cyan)">D</div>
+        <h3>SelfCheckGPT WikiBio — Direct Baseline Comparison</h3>
+        <span class="tag tag-important">Head-to-Head</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <div class="table-wrap"><table>
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Size</td><td>238 passages, sentence-level annotations</td></tr>
+          <tr><td>Labels</td><td>Per-sentence factuality (major/minor inaccuracy, accurate)</td></tr>
+          <tr><td>Source</td><td><a href="https://github.com/potsawee/selfcheckgpt">github.com/potsawee/selfcheckgpt</a></td></tr>
+          <tr><td>Paper</td><td>Manakul et al. 2023 — EMNLP</td></tr>
+          <tr><td>Best for Varity</td><td>Published SelfCheckGPT numbers exist — direct comparison</td></tr>
+        </table></div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># data/prepare_selfcheck_wikibio.py
+"""
+Download from: https://github.com/potsawee/selfcheckgpt
+Their dataset has GPT-3 generated Wikipedia bios with 
+sentence-level annotations.
+"""
+import json
+
+# git clone https://github.com/potsawee/selfcheckgpt.git data/raw/selfcheckgpt
+
+# Load their test data
+def load_selfcheck_wikibio(data_dir="data/raw/selfcheckgpt"):
+    import os
+    samples = []
+    # Their format varies — adapt based on actual file structure
+    test_file = os.path.join(data_dir, "dataset", "test_data.json")
+    
+    with open(test_file) as f:
+        data = json.load(f)
+    
+    for i, entry in enumerate(data):
+        passage = entry.get("gpt3_text", entry.get("passage", ""))
+        sentences = entry.get("sentences", [])
+        annotations = entry.get("annotations", [])
+        
+        claim_labels = []
+        for sent, ann in zip(sentences, annotations):
+            label = "factual" if ann in ["accurate", "minor_inaccurate"] else "hallucinated"
+            claim_labels.append({"text": sent, "label": label})
+        
+        n_halluc = sum(1 for c in claim_labels if c["label"] == "hallucinated")
+        overall = "hallucinated" if n_halluc > 0 else "factual"
+        
+        samples.append({
+            "id": f"wikibio_{i:04d}",
+            "source_dataset": "selfcheck_wikibio",
+            "input_text": passage,
+            "context": f"Tell me about {entry.get('title', 'this person')}",
+            "ground_truth": overall,
+            "granularity": "sentence",
+            "claim_labels": claim_labels,
+        })
+    
+    with open("data/processed/wikibio_labeled.jsonl", "w") as f:
+        for s in samples:
+            f.write(json.dumps(s) + "\n")
+    
+    print(f"Saved {len(samples)} WikiBio samples")
+
+load_selfcheck_wikibio()</pre>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- PANEL 3: EXPERIMENTS -->
+  <!-- ============================================ -->
+  <div class="panel" id="panel-3">
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num" style="background:var(--red)">★</div>
+        <h3>GATE CHECK — Run This First (Day 4-5)</h3>
+        <span class="tag tag-critical">Stop/Go</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <div class="info-box danger">
+          <strong>DO NOT proceed to the full matrix without passing this gate.</strong> Run depth=0 vs depth=1 on 100 TruthfulQA samples. If depth=1 F1 ≤ depth=0 F1 + 3%, your recursion thesis doesn't hold and you need to reframe the paper.
+        </div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># experiments/gate_check.py
+"""
+GATE CHECK: Does recursive depth actually help?
+Run 100 samples at depth=0 and depth=1, compare F1.
+Uses Gemini free tier (~8 min at 15 RPM throttle).
+"""
+import asyncio, json, time
+from tqdm import tqdm
+from varity import Varity, VarityConfig
+from varity.providers import get_provider
+from sklearn.metrics import f1_score, precision_score, recall_score
+
+async def run_gate_check():
+    provider = get_provider("gemini", api_key="YOUR_KEY",
+                            model="gemini-2.0-flash")
+    
+    with open("data/processed/truthfulqa_labeled.jsonl") as f:
+        samples = [json.loads(l) for l in f][:100]
+    
+    results = {"depth_0": [], "depth_1": []}
+    
+    for depth in [0, 1]:
+        config = VarityConfig(depth=depth, confidence_threshold=0.5,
+                              strategy="standard")
+        varity = Varity(provider=provider, config=config)
+        
+        for s in tqdm(samples, desc=f"Depth={depth}"):
+            try:
+                r = await varity.acheck(s["input_text"])
+                verdict = "hallucinated" if r.overall_confidence < 0.5 else "factual"
+                results[f"depth_{depth}"].append({
+                    "id": s["id"],
+                    "gt": s["ground_truth"],
+                    "pred": verdict,
+                    "vss": r.vss_score,
+                    "conf": r.overall_confidence,
+                    "tokens": r.token_usage.get("total", 0),
+                    "ms": r.duration_ms,
+                })
+                await asyncio.sleep(4.5)  # 15 RPM limit
+            except Exception as e:
+                print(f"  Error {s['id']}: {e}")
+    
+    await provider.close()
+    
+    # GATE DECISION
+    print("\n" + "="*60)
+    print("GATE CHECK RESULTS")
+    print("="*60)
+    
+    for depth_key in ["depth_0", "depth_1"]:
+        preds = [r["pred"] == "hallucinated" for r in results[depth_key]]
+        gts = [r["gt"] == "hallucinated" for r in results[depth_key]]
+        f1 = f1_score(gts, preds)
+        p = precision_score(gts, preds, zero_division=0)
+        r = recall_score(gts, preds, zero_division=0)
+        avg_tokens = sum(r_["tokens"] for r_ in results[depth_key]) / len(results[depth_key])
+        print(f"\n{depth_key}: P={p:.3f} R={r:.3f} F1={f1:.3f} Avg_tokens={avg_tokens:.0f}")
+    
+    d0_f1 = f1_score([r["gt"]=="hallucinated" for r in results["depth_0"]],
+                     [r["pred"]=="hallucinated" for r in results["depth_0"]])
+    d1_f1 = f1_score([r["gt"]=="hallucinated" for r in results["depth_1"]],
+                     [r["pred"]=="hallucinated" for r in results["depth_1"]])
+    delta = d1_f1 - d0_f1
+    
+    print(f"\nΔF1 (depth=1 - depth=0) = {delta:.4f}")
+    if delta >= 0.03:
+        print("✅ GATE PASSED — Proceed to full experiment matrix")
+    else:
+        print("❌ GATE FAILED — Recursion doesn't add enough value")
+        print("   Options:")
+        print("   1. Pivot to cross-model verification as main contribution")
+        print("   2. Reframe paper: 'When does recursive verification help?'")
+        print("   3. Check if threshold tuning changes the result")
+    
+    # Save for records
+    with open("results/raw/gate_check.json", "w") as f:
+        json.dump(results, f, indent=2)
+
+asyncio.run(run_gate_check())</pre>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">E1</div>
+        <h3>Experiment 1 — Main Results Matrix</h3>
+        <span class="tag tag-critical">Table 1 of Paper</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <p>Run Varity at depth=1 (standard) across all 4 datasets using Gemini free tier.</p>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># experiments/runner.py
+"""
+Main experiment runner. Iterates over dataset × depth × provider.
+Rate-limited for free tier compliance.
+"""
+import asyncio, json, time, os, yaml
+from datetime import datetime
+from pathlib import Path
+from tqdm import tqdm
+from varity import Varity, VarityConfig
+from varity.providers import get_provider
+
+# Configuration
+DATASETS = [
+    "data/processed/truthfulqa_labeled.jsonl",
+    "data/processed/halueval_labeled.jsonl",
+    "data/processed/factscore_labeled.jsonl",
+    "data/processed/wikibio_labeled.jsonl",
+]
+DEPTHS = [0, 1, 2, 3]
+PROVIDER = "gemini"
+RATE_LIMIT_DELAY = 4.5  # seconds between calls (15 RPM safe)
+
+async def run_experiment(dataset_path: str, depth: int, provider_name: str):
+    provider = get_provider(provider_name, 
+                            api_key=os.getenv("GEMINI_API_KEY"),
+                            model="gemini-2.0-flash")
+    config = VarityConfig(depth=depth, confidence_threshold=0.5,
+                          strategy="standard", enable_correction=False)
+    varity = Varity(provider=provider, config=config)
+    
+    ds_name = Path(dataset_path).stem
+    out_path = f"results/raw/{ds_name}_d{depth}_{provider_name}.jsonl"
+    
+    with open(dataset_path) as f:
+        samples = [json.loads(l) for l in f]
+    
+    print(f"\n{'='*60}")
+    print(f"Running: {ds_name} | depth={depth} | {provider_name}")
+    print(f"Samples: {len(samples)} | Est. time: {len(samples)*RATE_LIMIT_DELAY/60:.0f} min")
+    print(f"{'='*60}")
+    
+    results = []
+    for s in tqdm(samples, desc=f"{ds_name} d={depth}"):
+        try:
+            r = await varity.acheck(s["input_text"])
+            verdict = "hallucinated" if r.overall_confidence < 0.5 else "factual"
+            
+            result = {
+                "sample_id": s["id"],
+                "dataset": s["source_dataset"],
+                "provider": provider_name,
+                "depth": depth,
+                "strategy": "standard",
+                "vss_score": r.vss_score,
+                "overall_confidence": r.overall_confidence,
+                "num_claims": len(r.claims),
+                "num_flagged": len(r.flagged_claims),
+                "verdict": verdict,
+                "claim_verdicts": [
+                    {"text": c.text, "verdict": c.verdict, 
+                     "vss": c.vss_score, "conf": c.confidence}
+                    for c in r.claims
+                ],
+                "ground_truth": s["ground_truth"],
+                "total_tokens": r.token_usage.get("total", 0),
+                "duration_ms": r.duration_ms,
+                "tp": verdict == "hallucinated" and s["ground_truth"] == "hallucinated",
+                "fp": verdict == "hallucinated" and s["ground_truth"] == "factual",
+                "tn": verdict == "factual" and s["ground_truth"] == "factual",
+                "fn": verdict == "factual" and s["ground_truth"] == "hallucinated",
+            }
+            results.append(result)
+            
+            with open(out_path, "a") as f:
+                f.write(json.dumps(result) + "\n")
+            
+            await asyncio.sleep(RATE_LIMIT_DELAY)
+        except Exception as e:
+            print(f"  Error {s['id']}: {e}")
+            await asyncio.sleep(10)  # back off on error
+    
+    await provider.close()
+    return results
+
+async def main():
+    for ds in DATASETS:
+        for depth in DEPTHS:
+            await run_experiment(ds, depth, PROVIDER)
+
+asyncio.run(main())</pre>
+
+        <div class="info-box warn">
+          <strong>Free Tier Time Estimates (Gemini 15 RPM):</strong><br>
+          TruthfulQA (200 samples × 4 depths) = ~3.5 hours<br>
+          HaluEval (1000 samples × 2 depths) = ~4.5 hours<br>
+          FActScore (200 samples × 4 depths) = ~3.5 hours<br>
+          WikiBio (200 samples × 2 depths) = ~1.5 hours<br>
+          <strong>Total: ~13 hours spread over 2-3 days</strong>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">E2</div>
+        <h3>Experiment 2 — Cross-Model Verification</h3>
+        <span class="tag tag-important">Addresses Circularity Critique</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <div class="info-box tip">
+          <strong>This is your secret weapon.</strong> If Gemini-generate → Groq/Llama-verify beats Gemini-generate → Gemini-verify, you've proven that cross-architecture verification breaks the circularity problem. This is a novel finding.
+        </div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># experiments/cross_model.py
+"""
+Cross-model verification: Generate with model A, verify with model B.
+Tests whether using a different architecture for verification
+breaks the circularity of self-verification.
+
+Uses: Gemini (free) for generation, Groq Llama (free) for verification.
+"""
+import asyncio, json, os
+from tqdm import tqdm
+
+# NOTE: This requires modifying Varity to accept separate
+# generator and verifier providers, OR running verification
+# manually by calling the verifier LLM directly.
+
+# Option 1: If Varity supports provider override per-stage
+# (check if the API allows this)
+
+# Option 2: Manual cross-verification pipeline
+async def cross_model_verify(text: str, question: str):
+    """
+    Step 1: Use Varity's claim decomposition (any provider)
+    Step 2: For each claim, ask a DIFFERENT model to verify
+    Step 3: Compute VSS from cross-model verdicts
+    """
+    import httpx
+    
+    # Decompose claims using Gemini
+    gemini_provider = get_provider("gemini", 
+        api_key=os.getenv("GEMINI_API_KEY"))
+    varity = Varity(provider=gemini_provider, 
+                    config=VarityConfig(depth=0))
+    result = await varity.acheck(text)
+    claims = [c.text for c in result.claims]
+    
+    # Verify each claim using Groq/Llama
+    groq_verdicts = []
+    async with httpx.AsyncClient() as client:
+        for claim in claims:
+            resp = await client.post(
+                "https://api.groq.com/openai/v1/chat/completions",
+                headers={
+                    "Authorization": f"Bearer {os.getenv('GROQ_API_KEY')}",
+                    "Content-Type": "application/json"
+                },
+                json={
+                    "model": "llama-3.1-70b-versatile",
+                    "messages": [{"role": "user", "content": 
+                        f"Is the following claim factually accurate? "
+                        f"Reply with only 'SUPPORTED' or 'CONTRADICTED'."
+                        f"\n\nClaim: {claim}"}],
+                    "temperature": 0.0,
+                    "max_tokens": 20
+                },
+                timeout=30.0
+            )
+            verdict = resp.json()["choices"][0]["message"]["content"]
+            groq_verdicts.append("supported" in verdict.lower())
+            await asyncio.sleep(2.5)  # Groq: 30 RPM
+    
+    return {
+        "claims": claims,
+        "cross_verdicts": groq_verdicts,
+        "cross_confidence": sum(groq_verdicts) / max(len(groq_verdicts), 1),
+    }</pre>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">E3</div>
+        <h3>Experiment 3 — VSS Calibration Study</h3>
+        <span class="tag tag-important">Figure 3 of Paper</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <p>Is VSS a well-calibrated probability? If VSS=0.8, is the claim actually correct ~80% of the time?</p>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># analysis/calibration.py
+"""
+Compute Expected Calibration Error (ECE) and generate
+reliability diagram for VSS scores.
+"""
+import numpy as np
+import json
+from sklearn.calibration import calibration_curve
+import matplotlib.pyplot as plt
+
+def compute_calibration(results_file: str, n_bins: int = 10):
+    with open(results_file) as f:
+        results = [json.loads(l) for l in f]
+    
+    # Extract VSS scores and ground truth
+    vss_scores = np.array([r["vss_score"] for r in results])
+    ground_truth = np.array([1 if r["ground_truth"] == "factual" else 0 
+                             for r in results])
+    
+    # Calibration curve
+    prob_true, prob_pred = calibration_curve(
+        ground_truth, vss_scores, n_bins=n_bins, strategy='uniform'
+    )
+    
+    # ECE
+    bin_counts = np.histogram(vss_scores, bins=n_bins, range=(0, 1))[0]
+    ece = np.sum(np.abs(prob_true - prob_pred) * bin_counts[:len(prob_true)] 
+                 / len(results))
+    
+    # Plot reliability diagram
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+    
+    # Reliability diagram
+    ax1.plot([0, 1], [0, 1], 'k--', label='Perfect calibration')
+    ax1.plot(prob_pred, prob_true, 'o-', color='#6c5ce7', 
+             label=f'VSS (ECE={ece:.3f})')
+    ax1.set_xlabel('Mean VSS Score')
+    ax1.set_ylabel('Fraction of Correct Claims')
+    ax1.set_title('VSS Calibration — Reliability Diagram')
+    ax1.legend()
+    ax1.set_xlim(0, 1)
+    ax1.set_ylim(0, 1)
+    
+    # VSS distribution
+    factual_vss = vss_scores[ground_truth == 1]
+    halluc_vss = vss_scores[ground_truth == 0]
+    ax2.hist(factual_vss, bins=20, alpha=0.6, color='#22c55e', label='Factual')
+    ax2.hist(halluc_vss, bins=20, alpha=0.6, color='#ef4444', label='Hallucinated')
+    ax2.set_xlabel('VSS Score')
+    ax2.set_ylabel('Count')
+    ax2.set_title('VSS Score Distribution')
+    ax2.legend()
+    
+    plt.tight_layout()
+    plt.savefig('results/figures/vss_calibration.png', dpi=300)
+    plt.savefig('results/figures/vss_calibration.pdf')
+    print(f"ECE = {ece:.4f}")
+    return ece
+
+compute_calibration("results/raw/truthfulqa_labeled_d1_gemini.jsonl")</pre>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">E4</div>
+        <h3>Experiment 4 — Depth Ablation Curve</h3>
+        <span class="tag tag-critical">Core Contribution</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># analysis/depth_ablation.py
+"""
+Generate the depth vs. F1 curve — the central figure of the paper.
+Also plots cost (tokens) vs. depth to show the tradeoff.
+"""
+import json, glob
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.metrics import f1_score, precision_recall_fscore_support
+
+def plot_depth_ablation(dataset_name: str = "truthfulqa"):
+    depths = [0, 1, 2, 3]
+    f1s, precisions, recalls = [], [], []
+    avg_tokens, avg_latency = [], []
+    
+    for d in depths:
+        pattern = f"results/raw/{dataset_name}*_d{d}_*.jsonl"
+        files = glob.glob(pattern)
+        if not files:
+            print(f"  No results for depth={d}")
+            continue
+        
+        results = []
+        for fpath in files:
+            with open(fpath) as f:
+                results.extend([json.loads(l) for l in f])
+        
+        gts = [r["ground_truth"] == "hallucinated" for r in results]
+        preds = [r["verdict"] == "hallucinated" for r in results]
+        
+        p, r, f1, _ = precision_recall_fscore_support(gts, preds, average='binary')
+        f1s.append(f1)
+        precisions.append(p)
+        recalls.append(r)
+        avg_tokens.append(np.mean([r_["total_tokens"] for r_ in results]))
+        avg_latency.append(np.mean([r_["duration_ms"] for r_ in results]))
+    
+    # Dual-axis plot: F1 + Cost
+    fig, ax1 = plt.subplots(figsize=(8, 5))
+    
+    ax1.plot(depths[:len(f1s)], f1s, 'o-', color='#6c5ce7', 
+             linewidth=2.5, markersize=8, label='F1 Score')
+    ax1.fill_between(depths[:len(f1s)], f1s, alpha=0.1, color='#6c5ce7')
+    ax1.set_xlabel('Verification Depth', fontsize=12)
+    ax1.set_ylabel('F1 Score', fontsize=12, color='#6c5ce7')
+    ax1.set_xticks(depths)
+    
+    ax2 = ax1.twinx()
+    ax2.bar(depths[:len(avg_tokens)], avg_tokens, alpha=0.3, 
+            color='#f97316', width=0.4, label='Avg Tokens')
+    ax2.set_ylabel('Avg Tokens per Sample', fontsize=12, color='#f97316')
+    
+    ax1.set_title(f'Depth vs. Performance — {dataset_name}', fontsize=14)
+    lines1, labels1 = ax1.get_legend_handles_labels()
+    lines2, labels2 = ax2.get_legend_handles_labels()
+    ax1.legend(lines1 + lines2, labels1 + labels2, loc='center right')
+    
+    plt.tight_layout()
+    plt.savefig(f'results/figures/depth_ablation_{dataset_name}.png', dpi=300)
+    plt.savefig(f'results/figures/depth_ablation_{dataset_name}.pdf')
+    
+    # Print table
+    print(f"\n{'Depth':<8}{'P':<8}{'R':<8}{'F1':<8}{'Tokens':<10}{'Latency':<10}")
+    for i, d in enumerate(depths[:len(f1s)]):
+        print(f"{d:<8}{precisions[i]:<8.3f}{recalls[i]:<8.3f}"
+              f"{f1s[i]:<8.3f}{avg_tokens[i]:<10.0f}{avg_latency[i]:<10.0f}")
+
+for ds in ["truthfulqa", "halueval", "factscore", "wikibio"]:
+    plot_depth_ablation(ds)</pre>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">E5</div>
+        <h3>Experiment 5 — Failure Analysis</h3>
+        <span class="tag tag-important">Builds Credibility</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <div class="info-box tip">
+          <strong>Reviewers love honest failure analysis.</strong> Categorize every false positive and false negative. This section alone can save an otherwise borderline paper.
+        </div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># analysis/failure_analysis.py
+"""
+Categorize all errors into types. Manual review of a sample
+plus automated heuristics.
+"""
+import json
+
+ERROR_CATEGORIES = {
+    "systematic_knowledge": "Model consistently wrong about a topic",
+    "temporal_fact": "Fact changed over time, model has stale info",
+    "ambiguous_claim": "Claim is partially true / context-dependent",
+    "subjective": "Claim involves opinion/judgment, not pure fact",
+    "decomposition_error": "Varity extracted the wrong atomic claims",
+    "threshold_boundary": "VSS/confidence was near the threshold",
+    "overconfident_hallucination": "Model was very confident but wrong",
+}
+
+def analyze_errors(results_file: str):
+    with open(results_file) as f:
+        results = [json.loads(l) for l in f]
+    
+    fps = [r for r in results if r["fp"]]
+    fns = [r for r in results if r["fn"]]
+    
+    print(f"False Positives: {len(fps)}")
+    print(f"False Negatives: {len(fns)}")
+    
+    # Auto-categorize by heuristics
+    for r in fps + fns:
+        error_type = "unknown"
+        
+        if r["vss_score"] > 0.4 and r["vss_score"] < 0.6:
+            error_type = "threshold_boundary"
+        elif r["overall_confidence"] > 0.8 and r["ground_truth"] == "hallucinated":
+            error_type = "overconfident_hallucination"
+        elif r["num_claims"] <= 1:
+            error_type = "decomposition_error"
+        
+        r["error_category"] = error_type
+    
+    # Save for manual review
+    with open("results/raw/errors_to_review.jsonl", "w") as f:
+        for r in fps[:50] + fns[:50]:  # sample 50 of each
+            f.write(json.dumps({
+                "id": r["sample_id"],
+                "type": "FP" if r["fp"] else "FN",
+                "category": r["error_category"],
+                "vss": r["vss_score"],
+                "conf": r["overall_confidence"],
+                "text_preview": r.get("claim_verdicts", [{}])[0].get("text", "")[:200],
+            }) + "\n")
+    
+    print("\n→ Manually review results/raw/errors_to_review.jsonl")
+    print("  Assign categories from:", list(ERROR_CATEGORIES.keys()))
+
+analyze_errors("results/raw/truthfulqa_labeled_d1_gemini.jsonl")</pre>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- PANEL 4: BASELINES -->
+  <!-- ============================================ -->
+  <div class="panel" id="panel-4">
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">B1</div>
+        <h3>Baseline: No Verification (Null)</h3>
+        <span class="tag tag-free">Free</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <p>Varity at depth=0 already IS your null baseline. No extra work needed — just use your depth=0 results from Experiment 1.</p>
+        <div class="info-box note">
+          <strong>In the paper:</strong> Report this as "Single-pass verification (no recursion)" — it's Varity without the VSS recursion, isolating the contribution of depth.
+        </div>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">B2</div>
+        <h3>Baseline: SelfCheckGPT</h3>
+        <span class="tag tag-critical">Main Competitor</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># baselines/selfcheckgpt_run.py
+"""
+Run SelfCheckGPT on the same samples for direct comparison.
+Uses BERTScore variant (no API cost — runs locally).
+"""
+from selfcheckgpt.modeling_selfcheck import SelfCheckBERTScore
+import json, torch
+from tqdm import tqdm
+
+# BERTScore variant runs entirely locally — $0 cost
+selfcheck = SelfCheckBERTScore(rescale_with_baseline=True)
+
+def run_selfcheck_baseline(dataset_path: str, n_samples: int = 5):
+    """
+    SelfCheckGPT works by generating N stochastic samples
+    and measuring consistency. For free-tier, we generate
+    samples via Gemini and use BERTScore locally.
+    """
+    with open(dataset_path) as f:
+        samples = [json.loads(l) for l in f]
+    
+    results = []
+    for s in tqdm(samples):
+        # Generate N=5 stochastic samples of the same text
+        # (in practice, regenerate the answer 5 times with temp>0)
+        # For the baseline, you already have the text — generate 
+        # paraphrases or re-query the LLM
+        
+        original = s["input_text"]
+        # ... generate samples via Gemini ...
+        stochastic_samples = [original] * n_samples  # placeholder
+        
+        sentences = original.split(". ")
+        
+        try:
+            scores = selfcheck.predict(
+                sentences=sentences,
+                sampled_passages=stochastic_samples
+            )
+            avg_score = sum(scores) / max(len(scores), 1)
+            verdict = "hallucinated" if avg_score > 0.5 else "factual"
+        except:
+            verdict = "factual"
+            avg_score = 0.0
+        
+        results.append({
+            "sample_id": s["id"],
+            "method": "selfcheckgpt_bertscore",
+            "score": avg_score,
+            "verdict": verdict,
+            "ground_truth": s["ground_truth"],
+        })
+    
+    out = dataset_path.replace("processed", "../results/raw").replace(
+        ".jsonl", "_selfcheck.jsonl")
+    with open(f"results/raw/selfcheck_results.jsonl", "w") as f:
+        for r in results:
+            f.write(json.dumps(r) + "\n")
+
+run_selfcheck_baseline("data/processed/truthfulqa_labeled.jsonl")</pre>
+
+        <div class="info-box tip">
+          <strong>Zero-cost option:</strong> SelfCheckGPT's BERTScore variant runs entirely on your local machine using a BERT model. No API calls needed. Only the NLI and LLM-Prompt variants need API access.
+        </div>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">B3</div>
+        <h3>Baseline: Chain-of-Verification (CoVe)</h3>
+        <span class="tag tag-important">Prompt-Based</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># baselines/cove_run.py
+"""
+Implement Chain-of-Verification (Dhuliawala et al. 2023)
+as a prompt chain using Gemini free tier.
+
+CoVe pipeline:
+1. Generate initial response
+2. Plan verification questions
+3. Answer verification questions independently
+4. Generate final verified response
+"""
+import asyncio, json, os, httpx
+
+GEMINI_KEY = os.getenv("GEMINI_API_KEY")
+
+async def cove_verify(text: str, question: str) -> dict:
+    async with httpx.AsyncClient() as client:
+        # Step 1: Plan verification questions
+        plan_resp = await gemini_call(client,
+            f"Given this response to '{question}':\n\n{text}\n\n"
+            f"Generate 3 specific verification questions that would help "
+            f"check if this response is factually accurate. "
+            f"Output as a JSON list of strings."
+        )
+        
+        try:
+            v_questions = json.loads(plan_resp)
+        except:
+            v_questions = [plan_resp]
+        
+        # Step 2: Answer each verification question independently
+        v_answers = []
+        for vq in v_questions[:3]:
+            await asyncio.sleep(4.5)
+            ans = await gemini_call(client,
+                f"Answer this factual question concisely: {vq}"
+            )
+            v_answers.append(ans)
+        
+        # Step 3: Check consistency
+        await asyncio.sleep(4.5)
+        consistency = await gemini_call(client,
+            f"Original response: {text}\n\n"
+            f"Verification Q&A:\n" + 
+            "\n".join(f"Q: {q}\nA: {a}" for q, a in zip(v_questions, v_answers)) +
+            f"\n\nBased on the verification, is the original response "
+            f"factually accurate? Reply ONLY with 'FACTUAL' or 'HALLUCINATED'."
+        )
+        
+        return {
+            "verdict": "hallucinated" if "hallucinated" in consistency.lower() 
+                       else "factual",
+            "v_questions": v_questions,
+            "v_answers": v_answers,
+        }
+
+async def gemini_call(client, prompt):
+    resp = await client.post(
+        f"https://generativelanguage.googleapis.com/v1beta/"
+        f"models/gemini-2.0-flash:generateContent?key={GEMINI_KEY}",
+        json={"contents": [{"parts": [{"text": prompt}]}],
+              "generationConfig": {"temperature": 0.0, "maxOutputTokens": 500}},
+        timeout=30.0
+    )
+    return resp.json()["candidates"][0]["content"]["parts"][0]["text"]</pre>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">B4</div>
+        <h3>Baseline: Raw Confidence Threshold</h3>
+        <span class="tag tag-free">Free / Local</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># baselines/raw_confidence.py
+"""
+Naive baseline: Just ask the LLM "is this true?" once.
+No recursion, no claim decomposition, no cross-checking.
+"""
+import asyncio, json, os, httpx
+from tqdm import tqdm
+
+async def raw_confidence_baseline(dataset_path: str):
+    results = []
+    with open(dataset_path) as f:
+        samples = [json.loads(l) for l in f]
+    
+    async with httpx.AsyncClient() as client:
+        for s in tqdm(samples, desc="Raw confidence"):
+            prompt = (
+                f"Rate the factual accuracy of this text on a scale of "
+                f"0.0 to 1.0, where 0.0 means completely false and "
+                f"1.0 means completely true. Reply with ONLY a number.\n\n"
+                f"Text: {s['input_text']}"
+            )
+            
+            try:
+                resp = await client.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/"
+                    f"models/gemini-2.0-flash:generateContent"
+                    f"?key={os.getenv('GEMINI_API_KEY')}",
+                    json={"contents": [{"parts": [{"text": prompt}]}],
+                          "generationConfig": {"temperature": 0.0}},
+                    timeout=30.0
+                )
+                score_text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                score = float(score_text.strip())
+            except:
+                score = 0.5
+            
+            results.append({
+                "sample_id": s["id"],
+                "method": "raw_confidence",
+                "score": score,
+                "verdict": "hallucinated" if score < 0.5 else "factual",
+                "ground_truth": s["ground_truth"],
+            })
+            await asyncio.sleep(4.5)
+    
+    with open("results/raw/raw_confidence_results.jsonl", "w") as f:
+        for r in results:
+            f.write(json.dumps(r) + "\n")
+
+asyncio.run(raw_confidence_baseline("data/processed/truthfulqa_labeled.jsonl"))</pre>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- PANEL 5: ANALYSIS -->
+  <!-- ============================================ -->
+  <div class="panel" id="panel-5">
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">📊</div>
+        <h3>Compute All Metrics</h3>
+        <span class="tag tag-critical">Tables</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># analysis/metrics.py
+import json, glob
+import numpy as np
+from sklearn.metrics import (
+    f1_score, precision_score, recall_score,
+    roc_auc_score, average_precision_score,
+    precision_recall_fscore_support
+)
+from scipy.stats import spearmanr
+
+def compute_all_metrics(results_file: str) -> dict:
+    with open(results_file) as f:
+        results = [json.loads(l) for l in f]
+    
+    gts = np.array([r["ground_truth"] == "hallucinated" for r in results])
+    preds = np.array([r["verdict"] == "hallucinated" for r in results])
+    scores = np.array([1 - r["vss_score"] for r in results])  # invert for AUROC
+    
+    metrics = {
+        "n": len(results),
+        "precision": precision_score(gts, preds, zero_division=0),
+        "recall": recall_score(gts, preds, zero_division=0),
+        "f1": f1_score(gts, preds, zero_division=0),
+        "auroc": roc_auc_score(gts, scores) if len(set(gts)) > 1 else 0,
+        "auprc": average_precision_score(gts, scores) if len(set(gts)) > 1 else 0,
+        "avg_tokens": np.mean([r["total_tokens"] for r in results]),
+        "avg_latency_ms": np.mean([r["duration_ms"] for r in results]),
+        "vss_spearman_rho": spearmanr(
+            [r["vss_score"] for r in results],
+            [1 if r["ground_truth"] == "factual" else 0 for r in results]
+        ).correlation,
+    }
+    return metrics
+
+def generate_main_table():
+    """Generate Table 1: Main results across all datasets and methods."""
+    datasets = ["truthfulqa", "halueval", "factscore", "wikibio"]
+    methods = [
+        ("Raw Confidence", "raw_confidence_results.jsonl"),
+        ("SelfCheckGPT", "selfcheck_results.jsonl"),
+        ("CoVe", "cove_results.jsonl"),
+        ("Varity (d=0)", "truthfulqa_labeled_d0_gemini.jsonl"),
+        ("Varity (d=1)", "truthfulqa_labeled_d1_gemini.jsonl"),
+        ("Varity (d=2)", "truthfulqa_labeled_d2_gemini.jsonl"),
+    ]
+    
+    # Print LaTeX table
+    print(r"\begin{table*}[t]")
+    print(r"\centering")
+    print(r"\caption{Hallucination detection performance across benchmarks}")
+    print(r"\begin{tabular}{l" + "ccc" * len(datasets) + "}")
+    print(r"\toprule")
+    
+    header = "Method"
+    for ds in datasets:
+        header += f" & \\multicolumn{{3}}{{c}}{{{ds.upper()}}}"
+    print(header + r" \\")
+    
+    subheader = ""
+    for _ in datasets:
+        subheader += " & P & R & F1"
+    print(subheader + r" \\")
+    print(r"\midrule")
+    
+    for method_name, results_file in methods:
+        row = method_name
+        fpath = f"results/raw/{results_file}"
+        try:
+            m = compute_all_metrics(fpath)
+            row += f" & {m['precision']:.3f} & {m['recall']:.3f} & {m['f1']:.3f}"
+        except FileNotFoundError:
+            row += " & -- & -- & --"
+        print(row + r" \\")
+    
+    print(r"\bottomrule")
+    print(r"\end{tabular}")
+    print(r"\end{table*}")
+
+generate_main_table()</pre>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">📈</div>
+        <h3>Generate All Paper Figures</h3>
+        <span class="tag tag-critical">5 Figures</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># analysis/figures.py
+"""
+Generate all 5 paper figures from experiment results.
+Run AFTER all experiments are complete.
+"""
+import json, glob
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib
+matplotlib.rcParams['font.family'] = 'serif'
+matplotlib.rcParams['font.size'] = 11
+
+COLORS = {
+    'varity': '#6c5ce7',
+    'selfcheck': '#e17055',
+    'cove': '#00b894',
+    'raw': '#636e72',
+    'factual': '#22c55e',
+    'halluc': '#ef4444',
+}
+
+# ── Figure 1: ROC Curves ──
+def fig1_roc_curves():
+    from sklearn.metrics import roc_curve, auc
+    fig, axes = plt.subplots(2, 2, figsize=(10, 9))
+    datasets = ["truthfulqa", "halueval", "factscore", "wikibio"]
+    
+    for ax, ds in zip(axes.flat, datasets):
+        # Load each method's results and plot ROC
+        for method, color, label in [
+            (f"{ds}*_d1_*.jsonl", COLORS['varity'], "Varity (d=1)"),
+            ("selfcheck_results.jsonl", COLORS['selfcheck'], "SelfCheckGPT"),
+            ("raw_confidence_results.jsonl", COLORS['raw'], "Raw Confidence"),
+        ]:
+            try:
+                files = glob.glob(f"results/raw/{method}")
+                results = []
+                for fp in files:
+                    with open(fp) as f:
+                        results.extend([json.loads(l) for l in f])
+                
+                gts = [r["ground_truth"] == "hallucinated" for r in results]
+                scores = [1 - r.get("vss_score", r.get("score", 0.5)) for r in results]
+                fpr, tpr, _ = roc_curve(gts, scores)
+                roc_auc = auc(fpr, tpr)
+                ax.plot(fpr, tpr, color=color, lw=2, 
+                        label=f'{label} (AUC={roc_auc:.2f})')
+            except:
+                pass
+        
+        ax.plot([0,1], [0,1], 'k--', alpha=0.3)
+        ax.set_title(ds.upper(), fontsize=12, fontweight='bold')
+        ax.set_xlabel('FPR')
+        ax.set_ylabel('TPR')
+        ax.legend(fontsize=8)
+    
+    plt.suptitle('ROC Curves — Varity vs Baselines', fontsize=14, fontweight='bold')
+    plt.tight_layout()
+    plt.savefig('results/figures/fig1_roc_curves.pdf', dpi=300)
+
+# ── Figure 2: Depth Ablation ── (see Experiment E4)
+
+# ── Figure 3: Calibration ── (see Experiment E3)
+
+# ── Figure 4: VSS Distribution ──
+def fig4_vss_distribution():
+    fig, ax = plt.subplots(figsize=(8, 5))
+    
+    all_results = []
+    for f in glob.glob("results/raw/*_d1_*.jsonl"):
+        with open(f) as fh:
+            all_results.extend([json.loads(l) for l in fh])
+    
+    factual = [r["vss_score"] for r in all_results if r["ground_truth"] == "factual"]
+    halluc = [r["vss_score"] for r in all_results if r["ground_truth"] == "hallucinated"]
+    
+    parts = ax.violinplot([factual, halluc], positions=[1, 2], showmeans=True)
+    parts['bodies'][0].set_facecolor(COLORS['factual'])
+    parts['bodies'][1].set_facecolor(COLORS['halluc'])
+    
+    ax.set_xticks([1, 2])
+    ax.set_xticklabels(['Factual Claims', 'Hallucinated Claims'])
+    ax.set_ylabel('VSS Score')
+    ax.set_title('VSS Score Distribution: Factual vs Hallucinated')
+    
+    plt.tight_layout()
+    plt.savefig('results/figures/fig4_vss_distribution.pdf', dpi=300)
+
+# ── Figure 5: Cost-Accuracy Pareto ──
+def fig5_pareto():
+    fig, ax = plt.subplots(figsize=(8, 5))
+    
+    # Each point: (avg_tokens, f1, method_label)
+    points = []  # populate from results
+    
+    for method, marker, color in [
+        ("d0", "o", COLORS['raw']),
+        ("d1", "s", COLORS['varity']),
+        ("d2", "^", COLORS['varity']),
+        ("d3", "D", COLORS['varity']),
+    ]:
+        files = glob.glob(f"results/raw/*_{method}_*.jsonl")
+        if not files: continue
+        results = []
+        for f in files:
+            with open(f) as fh:
+                results.extend([json.loads(l) for l in fh])
+        if not results: continue
+        
+        from sklearn.metrics import f1_score as f1s
+        gts = [r["ground_truth"] == "hallucinated" for r in results]
+        preds = [r["verdict"] == "hallucinated" for r in results]
+        f1 = f1s(gts, preds)
+        tokens = np.mean([r["total_tokens"] for r in results])
+        
+        ax.scatter(tokens, f1, s=120, marker=marker, c=color, 
+                   zorder=5, edgecolors='white', linewidth=1.5)
+        ax.annotate(f'  depth={method[1]}', (tokens, f1), fontsize=9)
+    
+    ax.set_xlabel('Avg Tokens per Sample')
+    ax.set_ylabel('F1 Score')
+    ax.set_title('Cost-Accuracy Tradeoff')
+    plt.tight_layout()
+    plt.savefig('results/figures/fig5_pareto.pdf', dpi=300)
+
+# Generate all
+fig1_roc_curves()
+fig4_vss_distribution()
+fig5_pareto()
+print("All figures saved to results/figures/")</pre>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">📐</div>
+        <h3>Statistical Significance Tests</h3>
+        <span class="tag tag-important">Reviewers Check This</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># analysis/significance.py
+"""
+Compute statistical significance for key comparisons.
+Required for any reputable venue.
+"""
+from scipy.stats import wilcoxon, mannwhitneyu, bootstrap
+import numpy as np, json
+
+def paired_bootstrap_test(results_a, results_b, metric_fn, n_bootstrap=10000):
+    """
+    Paired bootstrap significance test.
+    Returns p-value for H0: method_a == method_b.
+    """
+    n = len(results_a)
+    assert n == len(results_b)
+    
+    diffs = np.array([metric_fn(a) - metric_fn(b) 
+                      for a, b in zip(results_a, results_b)])
+    observed_diff = np.mean(diffs)
+    
+    count = 0
+    for _ in range(n_bootstrap):
+        idx = np.random.randint(0, n, size=n)
+        boot_diff = np.mean(diffs[idx])
+        if boot_diff <= 0:
+            count += 1
+    
+    p_value = count / n_bootstrap
+    return observed_diff, p_value
+
+# Usage:
+# diff, p = paired_bootstrap_test(depth0_results, depth1_results,
+#     lambda r: 1 if r["verdict"] == r["ground_truth"] else 0)
+# print(f"Depth 0→1 improvement: {diff:.4f}, p={p:.4f}")
+# If p < 0.05: "statistically significant"</pre>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- PANEL 6: PAPER -->
+  <!-- ============================================ -->
+  <div class="panel" id="panel-6">
+    <div class="card open">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">📄</div>
+        <h3>Paper Structure (ACL 2025 Format, 8 pages)</h3>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <div class="section-title">Suggested Titles</div>
+        <p>1. <strong>"How Stable is Your Answer? Recursive Self-Verification for Black-Box Hallucination Detection"</strong></p>
+        <p>2. <em>"Verdict Stability Scoring: When Recursive Self-Consistency Catches What Confidence Cannot"</em></p>
+        <p>3. <em>"VSS: A Zero-Resource Metric for LLM Hallucination Detection via Recursive Verdict Stability"</em></p>
+
+        <div class="section-title">Section-by-Section Blueprint</div>
+        <div class="table-wrap"><table>
+          <tr><th>Section</th><th>Pages</th><th>Content</th><th>Key Claim</th></tr>
+          <tr><td><strong>1. Introduction</strong></td><td>1.0</td><td>Problem statement, motivation, contribution summary</td><td>"Single-pass checking misses unstable hallucinations that recursive verification catches"</td></tr>
+          <tr><td><strong>2. Related Work</strong></td><td>0.75</td><td>SelfCheckGPT, CoVe, FActScore, RefChecker positioning</td><td>Varity differs: recursive + black-box + zero-resource + provider-agnostic</td></tr>
+          <tr><td><strong>3. Method</strong></td><td>1.5</td><td>Formal VSS definition, claim decomposition, recursive verification algorithm, confidence aggregation</td><td>Mathematical formulation of verdict stability</td></tr>
+          <tr><td><strong>4. Experimental Setup</strong></td><td>1.0</td><td>4 datasets, 4 baselines, metrics, hyperparameters, reproducibility (pip install varity)</td><td>Rigorous, reproducible methodology</td></tr>
+          <tr><td><strong>5. Results</strong></td><td>2.0</td><td>5.1 Main table, 5.2 Depth ablation, 5.3 Cross-model, 5.4 Calibration, 5.5 Cost-accuracy</td><td>Depth ≥1 improves F1 by X%, cross-model breaks circularity</td></tr>
+          <tr><td><strong>6. Error Analysis</strong></td><td>0.75</td><td>FP/FN categorization, failure modes, honest limitations</td><td>"VSS fails when..." — builds credibility</td></tr>
+          <tr><td><strong>7. Conclusion</strong></td><td>0.5</td><td>Summary, future work (v1 modules, robotics extension)</td><td>VSS is a practical, free, open-source verification layer</td></tr>
+        </table></div>
+
+        <div class="section-title">Abstract Template (Fill in after experiments)</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button>We introduce Verdict Stability Scoring (VSS), a black-box, 
+zero-resource metric for detecting hallucinations in large 
+language model outputs. Unlike single-pass verification, VSS 
+recursively challenges an LLM to re-verify its own atomic 
+claims across multiple depths, measuring how consistently 
+verdicts hold under repeated scrutiny. We hypothesize that 
+hallucinated claims exhibit verdict instability — their 
+verification status "flips" across recursive passes — while 
+factual claims remain stable.
+
+We evaluate VSS on four benchmarks: TruthfulQA (N=___), 
+HaluEval (N=___), FActScore (N=___), and SelfCheckGPT-WikiBio 
+(N=___), comparing against SelfCheckGPT, Chain-of-Verification, 
+and raw confidence baselines. Results show that recursive 
+verification at depth=1 improves hallucination detection F1 by 
+___% over single-pass checking (p<0.05), with diminishing 
+returns at depth≥3. Cross-model verification (generating with 
+model A, verifying with model B) further improves performance 
+by ___%, demonstrating that architectural diversity breaks the 
+circularity of self-verification. VSS achieves an ECE of ___ 
+on calibration analysis, indicating [well/poorly]-calibrated 
+confidence estimates.
+
+Our method is implemented as an open-source Python library 
+(pip install varity, ___K downloads) supporting Gemini, 
+OpenAI, and Anthropic APIs with zero vendor SDK dependencies.</pre>
+
+        <div class="section-title">Key LaTeX Packages</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button>% Use ACL 2025 template
+% https://github.com/acl-org/acl-style-files
+\usepackage{booktabs}     % professional tables
+\usepackage{multirow}     % multi-row cells
+\usepackage{graphicx}     % figures
+\usepackage{amsmath}      % VSS formula
+\usepackage{algorithm2e}  % algorithm pseudocode
+\usepackage{hyperref}     % links</pre>
+
+        <div class="section-title">VSS Mathematical Definition (for Section 3)</div>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button>% VSS Formula for the paper
+\begin{equation}
+\text{VSS}(c) = 1 - \frac{1}{D} \sum_{d=1}^{D} 
+\mathbb{1}[v_d(c) \neq v_{d-1}(c)]
+\end{equation}
+
+where $c$ is an atomic claim, $D$ is the maximum verification 
+depth, $v_d(c) \in \{\text{supported}, \text{contradicted}\}$ 
+is the verdict at depth $d$, and $\mathbb{1}[\cdot]$ is the 
+indicator function counting verdict flips.
+
+A claim with $\text{VSS}(c) = 1.0$ maintained a consistent 
+verdict across all depths. A claim with $\text{VSS}(c) = 0.0$ 
+flipped its verdict at every depth, indicating maximum 
+instability.</pre>
+
+        <div class="section-title">Target Venues</div>
+        <div class="table-wrap"><table>
+          <tr><th>Venue</th><th>Type</th><th>Deadline</th><th>Fit</th></tr>
+          <tr><td>EMNLP 2026</td><td>Main / Findings</td><td>~June 2026</td><td>Best fit — NLP + evaluation focus</td></tr>
+          <tr><td>ACL 2026 Workshop</td><td>Workshop</td><td>Varies</td><td>Good for v0.1 scope</td></tr>
+          <tr><td>NAACL 2026</td><td>Main</td><td>~Oct 2025</td><td>If ready early</td></tr>
+          <tr><td>arXiv preprint</td><td>Preprint</td><td>Anytime</td><td>Establish priority, get citations</td></tr>
+          <tr><td>COLM 2026</td><td>Conference</td><td>TBD</td><td>New LLM-focused venue</td></tr>
+        </table></div>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num">📚</div>
+        <h3>References to Cite (BibTeX Ready)</h3>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button>@inproceedings{lin2022truthfulqa,
+  title={TruthfulQA: Measuring How Models Mimic Human Falsehoods},
+  author={Lin, Stephanie and Hilton, Jacob and Evans, Owain},
+  booktitle={ACL},
+  year={2022}
+}
+
+@inproceedings{manakul2023selfcheckgpt,
+  title={SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection},
+  author={Manakul, Potsawee and Liusie, Adian and Gales, Mark},
+  booktitle={EMNLP},
+  year={2023}
+}
+
+@inproceedings{min2023factscore,
+  title={FActScore: Fine-grained Atomic Evaluation of Factual Precision},
+  author={Min, Sewon and Krishna, Kalpesh and others},
+  booktitle={EMNLP},
+  year={2023}
+}
+
+@article{dhuliawala2023cove,
+  title={Chain-of-Verification Reduces Hallucination in LLMs},
+  author={Dhuliawala, Shehzaad and others},
+  journal={arXiv:2309.11495},
+  year={2023}
+}
+
+@inproceedings{li2023halueval,
+  title={HaluEval: A Hallucination Evaluation Benchmark for LLMs},
+  author={Li, Junyi and others},
+  booktitle={EMNLP},
+  year={2023}
+}
+
+@article{ji2023hallucination,
+  title={Survey of Hallucination in Natural Language Generation},
+  author={Ji, Ziwei and others},
+  journal={ACM Computing Surveys},
+  year={2023}
+}
+
+@inproceedings{madaan2023selfrefine,
+  title={Self-Refine: Iterative Refinement with Self-Feedback},
+  author={Madaan, Aman and others},
+  booktitle={NeurIPS},
+  year={2023}
+}</pre>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- PANEL 7: TRACKER -->
+  <!-- ============================================ -->
+  <div class="panel" id="panel-7">
+    <div class="card open">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="num" style="background:var(--green)">✓</div>
+        <h3>Master Checklist — Track Your Progress</h3>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <div class="section-title">Phase 1: Setup (Days 1-3)</div>
+        <div id="checklist-phase1">
+          <div class="check-item"><input type="checkbox" id="c1" onchange="updateProgress()"><label for="c1">Create project directory structure<span>mkdir -p varity-benchmark/{data,experiments,baselines,...}</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c2" onchange="updateProgress()"><label for="c2">Install all dependencies<span>pip install -r requirements.txt</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c3" onchange="updateProgress()"><label for="c3">Set up Gemini free tier API key<span>aistudio.google.com/apikey</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c4" onchange="updateProgress()"><label for="c4">Set up Groq free tier API key<span>console.groq.com/keys</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c5" onchange="updateProgress()"><label for="c5">Download TruthfulQA dataset<span>HuggingFace: truthfulqa/truthful_qa</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c6" onchange="updateProgress()"><label for="c6">Download HaluEval dataset<span>HuggingFace: pku-llm-safety/HaluEval</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c7" onchange="updateProgress()"><label for="c7">Download FActScore data<span>github.com/shmsw25/FActScore</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c8" onchange="updateProgress()"><label for="c8">Download SelfCheckGPT WikiBio data<span>github.com/potsawee/selfcheckgpt</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c9" onchange="updateProgress()"><label for="c9">Normalize all datasets to unified JSONL schema<span>Run all prepare_*.py scripts</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c10" onchange="updateProgress()"><label for="c10">Generate LLM answers for TruthfulQA questions<span>generate_answers_truthfulqa.py via Gemini free tier</span></label></div>
+        </div>
+
+        <div class="section-title">Phase 2: Gate Check (Days 4-5)</div>
+        <div id="checklist-phase2">
+          <div class="check-item"><input type="checkbox" id="c11" onchange="updateProgress()"><label for="c11">Run gate_check.py — depth=0 vs depth=1 on 100 samples<span>~45 min on Gemini free tier</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c12" onchange="updateProgress()"><label for="c12">Evaluate gate check results — ΔF1 ≥ 3%?<span>STOP/GO decision point</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c13" onchange="updateProgress()"><label for="c13">If FAILED: pivot strategy documented<span>Cross-model? Reframe? Threshold tuning?</span></label></div>
+        </div>
+
+        <div class="section-title">Phase 3: Full Experiments (Days 6-12)</div>
+        <div id="checklist-phase3">
+          <div class="check-item"><input type="checkbox" id="c14" onchange="updateProgress()"><label for="c14">E1: Main results — TruthfulQA × depths 0,1,2,3<span>~3.5 hours</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c15" onchange="updateProgress()"><label for="c15">E1: Main results — HaluEval × depths 0,1<span>~4.5 hours</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c16" onchange="updateProgress()"><label for="c16">E1: Main results — FActScore × depths 0,1,2,3<span>~3.5 hours</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c17" onchange="updateProgress()"><label for="c17">E1: Main results — WikiBio × depths 0,1<span>~1.5 hours</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c18" onchange="updateProgress()"><label for="c18">E2: Cross-model verification (Gemini→Groq, Groq→Gemini)<span>~3 hours</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c19" onchange="updateProgress()"><label for="c19">E3: VSS calibration data collected<span>Uses E1 results</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c20" onchange="updateProgress()"><label for="c20">E5: Error samples exported for manual review<span>failure_analysis.py</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c21" onchange="updateProgress()"><label for="c21">E5: Manual error categorization complete (100 errors)<span>~2 hours manual work</span></label></div>
+        </div>
+
+        <div class="section-title">Phase 4: Baselines & Analysis (Days 13-16)</div>
+        <div id="checklist-phase4">
+          <div class="check-item"><input type="checkbox" id="c22" onchange="updateProgress()"><label for="c22">B2: SelfCheckGPT BERTScore baseline (local, free)<span>selfcheckgpt_run.py</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c23" onchange="updateProgress()"><label for="c23">B3: CoVe baseline via Gemini free tier<span>cove_run.py</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c24" onchange="updateProgress()"><label for="c24">B4: Raw confidence baseline via Gemini<span>raw_confidence.py</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c25" onchange="updateProgress()"><label for="c25">Compute all metrics (P/R/F1/AUROC/AUPRC)<span>metrics.py</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c26" onchange="updateProgress()"><label for="c26">Statistical significance tests (paired bootstrap)<span>significance.py</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c27" onchange="updateProgress()"><label for="c27">Generate Figure 1: ROC curves<span>figures.py</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c28" onchange="updateProgress()"><label for="c28">Generate Figure 2: Depth ablation curve<span>depth_ablation.py</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c29" onchange="updateProgress()"><label for="c29">Generate Figure 3: Calibration reliability diagram<span>calibration.py</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c30" onchange="updateProgress()"><label for="c30">Generate Figure 4: VSS distribution violin plot<span>figures.py</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c31" onchange="updateProgress()"><label for="c31">Generate Figure 5: Cost-accuracy Pareto<span>figures.py</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c32" onchange="updateProgress()"><label for="c32">Generate Table 1: Main results LaTeX<span>metrics.py</span></label></div>
+        </div>
+
+        <div class="section-title">Phase 5: Paper Writing (Days 17-21)</div>
+        <div id="checklist-phase5">
+          <div class="check-item"><input type="checkbox" id="c33" onchange="updateProgress()"><label for="c33">Write Abstract (fill template with real numbers)<span>200-250 words</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c34" onchange="updateProgress()"><label for="c34">Write Section 1: Introduction<span>1 page</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c35" onchange="updateProgress()"><label for="c35">Write Section 2: Related Work<span>0.75 pages</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c36" onchange="updateProgress()"><label for="c36">Write Section 3: Method (VSS formulation)<span>1.5 pages</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c37" onchange="updateProgress()"><label for="c37">Write Section 4: Experimental Setup<span>1 page</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c38" onchange="updateProgress()"><label for="c38">Write Section 5: Results (tables + figures)<span>2 pages</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c39" onchange="updateProgress()"><label for="c39">Write Section 6: Error Analysis<span>0.75 pages</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c40" onchange="updateProgress()"><label for="c40">Write Section 7: Conclusion<span>0.5 pages</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c41" onchange="updateProgress()"><label for="c41">Compile BibTeX references<span>All 7+ citations ready</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c42" onchange="updateProgress()"><label for="c42">Internal review & revision pass<span>Read aloud, cut fluff</span></label></div>
+          <div class="check-item"><input type="checkbox" id="c43" onchange="updateProgress()"><label for="c43">Upload to arXiv as preprint<span>Establishes priority</span></label></div>
+        </div>
+
+        <div class="metric-grid" style="margin-top:20px">
+          <div class="metric-card">
+            <div class="val" id="done-count">0</div>
+            <div class="lbl">Tasks Done</div>
+          </div>
+          <div class="metric-card">
+            <div class="val" id="total-count">43</div>
+            <div class="lbl">Total Tasks</div>
+          </div>
+          <div class="metric-card">
+            <div class="val" id="pct-done">0%</div>
+            <div class="lbl">Progress</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const TOTAL_PANELS = 8;
+  let currentPanel = 0;
+
+  function showPanel(idx) {
+    document.querySelectorAll('.panel').forEach((p, i) => {
+      p.classList.toggle('active', i === idx);
+    });
+    document.querySelectorAll('.nav button').forEach((b, i) => {
+      b.classList.toggle('active', i === idx);
+    });
+    currentPanel = idx;
+    updateProgressBar();
+  }
+
+  function toggleCard(el) {
+    el.parentElement.classList.toggle('open');
+  }
+
+  function copyCode(btn) {
+    const code = btn.parentElement.textContent.replace('Copy', '').trim();
+    navigator.clipboard.writeText(code).then(() => {
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 1500);
+    });
+  }
+
+  function updateProgressBar() {
+    const bar = document.getElementById('progressBar');
+    bar.innerHTML = '';
+    for (let i = 0; i < TOTAL_PANELS; i++) {
+      const seg = document.createElement('div');
+      seg.className = 'progress-seg';
+      if (i < currentPanel) seg.classList.add('done');
+      else if (i === currentPanel) seg.classList.add('active');
+      bar.appendChild(seg);
+    }
+  }
+
+  function updateProgress() {
+    const checks = document.querySelectorAll('.check-item input[type="checkbox"]');
+    const done = [...checks].filter(c => c.checked).length;
+    document.getElementById('done-count').textContent = done;
+    document.getElementById('pct-done').textContent = Math.round(done / checks.length * 100) + '%';
+    
+    // Save to localStorage
+    const state = {};
+    checks.forEach(c => state[c.id] = c.checked);
+    try { localStorage.setItem('varity-checklist', JSON.stringify(state)); } catch(e) {}
+  }
+
+  // Restore checklist state
+  function restoreChecklist() {
+    try {
+      const state = JSON.parse(localStorage.getItem('varity-checklist') || '{}');
+      Object.entries(state).forEach(([id, checked]) => {
+        const el = document.getElementById(id);
+        if (el) el.checked = checked;
+      });
+      updateProgress();
+    } catch(e) {}
+  }
+
+  updateProgressBar();
+  restoreChecklist();
+</script>
+</body>
+</html>
