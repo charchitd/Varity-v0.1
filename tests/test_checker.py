@@ -195,6 +195,48 @@ async def test_token_usage_populated() -> None:
     )
 
 
+# ===========================================================================
+# Long-document chunking (v0.3.0)
+# ===========================================================================
+
+@pytest.mark.asyncio
+async def test_long_document_is_chunked_and_not_capped_at_max_claims() -> None:
+    """A long response with a low chunk threshold decomposes per-chunk, not globally."""
+    text = "\n\n".join(f"Paragraph {i} states fact {i} about the topic." for i in range(40))
+    # Force chunking on this input: threshold well below its real token count.
+    config = VarityConfig(
+        depth=0,
+        strategy="quick",
+        max_claims=1,  # per-chunk cap — would cap the whole doc at 1 claim pre-v0.3
+        chunk_threshold_tokens=100,
+        chunk_size_tokens=50,
+        chunk_overlap_tokens=5,
+    )
+
+    # One decompose-shaped response per chunk (max_claims=1 each), then plenty
+    # of verify-shaped responses for whatever claims result.
+    responses = [_decompose_payload(1) for _ in range(20)]
+    responses += [_verify_payload("supported") for _ in range(100)]
+    provider = _MultiResponseProvider(responses)
+
+    checker = RecursiveChecker(provider, config)
+    result = await checker.run(text)
+
+    # With max_claims=1 applied per chunk instead of globally, a multi-chunk
+    # document must be able to exceed the old global cap.
+    assert len(result.claims) > 1
+    assert len(result.section_risks) > 0
+
+
+@pytest.mark.asyncio
+async def test_short_response_has_no_section_risks() -> None:
+    """Short text never triggers chunking; section_risks stays empty (no behavior change)."""
+    provider = _make_provider(n_claims=2)
+    checker = RecursiveChecker(provider, VarityConfig(depth=1, strategy="quick"))
+    result = await checker.run("Some short response text.")
+    assert result.section_risks == []
+
+
 @pytest.mark.asyncio
 async def test_empty_response_token_usage_zero() -> None:
     """Empty response produces zero token_usage."""

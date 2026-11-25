@@ -23,25 +23,28 @@ def _claim(text: str, confidence: float = 0.5) -> Claim:
     return Claim(text=text, claim_type="factual", source_span=(0, 1), confidence=confidence)
 
 
-def _step(text: str, depth: int, verdict: str) -> VerificationStep:
-    return VerificationStep(depth=depth, claim_text=text, verdict=verdict, reasoning="")  # type: ignore[arg-type]
+def _step(claim: Claim, depth: int, verdict: str) -> VerificationStep:
+    return VerificationStep(
+        claim_id=claim.claim_id, depth=depth, claim_text=claim.text, verdict=verdict, reasoning=""  # type: ignore[arg-type]
+    )
 
 
 def test_version_bumped() -> None:
-    assert varity.__version__ == "0.2.1"
+    assert varity.__version__ == "0.3.0"
 
 
 def test_claim_risk_uses_depth0_and_cross_only() -> None:
-    steps = [_step("a", 0, "supported"), _step("a", 1, "contradicted"), _step("a", 2, "contradicted")]
+    c = _claim("a")
+    steps = [_step(c, 0, "supported"), _step(c, 1, "contradicted"), _step(c, 2, "contradicted")]
     assert claim_risk(steps) == 0.0  # deeper steps are not independent votes
-    assert claim_risk(steps + [_step("a", -1, "uncertain")]) == 0.5
+    assert claim_risk(steps + [_step(c, -1, "uncertain")]) == 0.5
     assert claim_risk([]) is None
 
 
 def test_response_risk_is_fraction_and_length_stable() -> None:
     def build(n: int, bad: int) -> float:
         claims = [_claim(f"c{i}") for i in range(n)]
-        steps = [_step(f"c{i}", 0, "contradicted" if i < bad else "supported") for i in range(n)]
+        steps = [_step(claims[i], 0, "contradicted" if i < bad else "supported") for i in range(n)]
         return response_risk(claims, steps)[1]
 
     assert build(5, 1) == pytest.approx(build(20, 4))  # same 20% at any length
@@ -49,10 +52,24 @@ def test_response_risk_is_fraction_and_length_stable() -> None:
 
 
 def test_response_risk_skips_unscored_claims() -> None:
-    claims = [_claim("a"), _claim("b")]
-    scored, risk = response_risk(claims, [_step("a", 0, "contradicted")])
+    claim_a, claim_b = _claim("a"), _claim("b")
+    claims = [claim_a, claim_b]
+    scored, risk = response_risk(claims, [_step(claim_a, 0, "contradicted")])
     assert risk == 1.0 and scored[0].risk == 1.0 and scored[1].risk == 0.0
     assert response_risk(claims, [])[1] == 0.0
+
+
+def test_response_risk_distinguishes_claims_with_identical_text() -> None:
+    """Regression test: claims sharing text must not have their votes merged."""
+    claim_a = _claim("duplicate text")
+    claim_b = _claim("duplicate text")
+    assert claim_a.claim_id != claim_b.claim_id
+    steps = [_step(claim_a, 0, "contradicted"), _step(claim_b, 0, "supported")]
+    scored, risk = response_risk([claim_a, claim_b], steps)
+    by_id = {c.claim_id: c for c in scored}
+    assert by_id[claim_a.claim_id].risk == 1.0
+    assert by_id[claim_b.claim_id].risk == 0.0
+    assert risk == pytest.approx(0.5)
 
 
 def test_review_queue_orders_by_risk_then_confidence() -> None:

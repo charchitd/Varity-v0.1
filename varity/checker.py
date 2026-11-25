@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 
 from varity.exceptions import DecompositionError, QuotaExceededError
-from varity.models import CheckResult, Claim, VarityConfig, VerificationStep
+from varity.models import CheckResult, Claim, SectionRisk, VarityConfig, VerificationStep
 from varity.prompts import (
     CORRECT_SYSTEM,
     CORRECT_USER,
@@ -18,6 +19,7 @@ from varity.prompts import (
     VERIFY_USER,
 )
 from varity.providers.base import BaseLLMProvider
+from varity.strategies.chunking import Chunk, chunk_text, should_chunk
 from varity.strategies.claim_decompose import ClaimDecomposer
 from varity.strategies.confidence import ConfidenceAggregator
 from varity.strategies.cross_check import CrossChecker
@@ -37,6 +39,13 @@ class RecursiveChecker:
     3. :class:`~varity.strategies.cross_check.CrossChecker`
     4. :class:`~varity.strategies.confidence.ConfidenceAggregator`
     5. Correction generator (inline, uses the provider)
+
+    Responses at or below ``config.chunk_threshold_tokens`` run Stage 1 as a
+    single decomposition call, identically to pre-0.3.0 behavior. Longer
+    responses are split by :mod:`varity.strategies.chunking` and decomposed
+    per chunk instead, so ``max_claims`` caps coverage per chunk rather than
+    silently truncating the whole document. ``CheckResult.section_risks``
+    is populated only in the chunked case.
     """
 
     def __init__(
@@ -89,15 +98,27 @@ class RecursiveChecker:
         # ------------------------------------------------------------------
         # Stage 1 — Decompose
         # ------------------------------------------------------------------
+        chunks: list[Chunk] = []
         try:
-            claims = await self._decomposer.decompose(response)
+            if should_chunk(response, self._config.chunk_threshold_tokens, self._provider.model):
+                chunks = chunk_text(
+                    response,
+                    self._config.chunk_size_tokens,
+                    self._config.chunk_overlap_tokens,
+                    self._provider.model,
+                )
+                claims = await self._decompose_chunks(chunks)
+            else:
+                claims = await self._decomposer.decompose(response)
         except QuotaExceededError:
             raise
         except DecompositionError as exc:
             logger.error("Stage 1 (decompose) failed: %s", exc)
             claims = []
 
-        logger.debug("Stage 1 complete: %d claims", len(claims))
+        logger.debug(
+            "Stage 1 complete: %d claims across %d chunk(s)", len(claims), len(chunks) or 1
+        )
 
         if not claims:
             return self._empty_result(response, now_ms() - start_ms)
@@ -151,6 +172,8 @@ class RecursiveChecker:
         threshold = self._config.response_threshold
         resp_flagged = None if threshold is None else resp_risk >= threshold
         flagged = [c for c in claims if c.flagged]
+
+        section_risks = self._compute_section_risks(chunks, claims) if chunks else []
         logger.debug(
             "Stage 4 complete: overall_confidence=%.3f vss=%.3f flagged=%d",
             overall_confidence,
@@ -189,11 +212,67 @@ class RecursiveChecker:
             response_risk=round(resp_risk, 4),
             response_flagged=resp_flagged,
             review_queue=review_queue(claims),
+            section_risks=section_risks,
         )
 
     # ------------------------------------------------------------------
     # Private helpers
     # ------------------------------------------------------------------
+
+    async def _decompose_chunks(self, chunks: list[Chunk]) -> list[Claim]:
+        """Decompose each chunk of a long response in parallel and concatenate the results.
+
+        Unlike a single whole-document decomposition, ``max_claims`` applies
+        per chunk here, so a long document's claim coverage is no longer
+        silently capped at one global ceiling.
+
+        Args:
+            chunks: Chunks produced by :func:`~varity.strategies.chunking.chunk_text`.
+
+        Returns:
+            Flat list of :class:`~varity.models.Claim` across all chunks, with
+            ``source_span`` already shifted into document coordinates.
+        """
+        results = await asyncio.gather(
+            *(self._decomposer.decompose_chunk(c.text, c.start) for c in chunks),
+            return_exceptions=True,
+        )
+        claims: list[Claim] = []
+        for chunk, result in zip(chunks, results):
+            if isinstance(result, BaseException):
+                logger.warning("Chunk %d decomposition failed — %s", chunk.index, result)
+                continue
+            claims.extend(result)
+        return claims
+
+    @staticmethod
+    def _compute_section_risks(chunks: list[Chunk], claims: list[Claim]) -> list[SectionRisk]:
+        """Group already-scored claims by the chunk their source_span falls in.
+
+        Args:
+            chunks: Chunks the response was split into.
+            claims: Claims after Stage 4 scoring (``risk`` and ``flagged`` set).
+
+        Returns:
+            One :class:`~varity.models.SectionRisk` per chunk, mean claim risk
+            and OR-of-flags for that chunk. Chunks with no claims get risk 0.0.
+        """
+        sections: list[SectionRisk] = []
+        for chunk in chunks:
+            in_chunk = [
+                c for c in claims if chunk.start <= c.source_span[0] < chunk.end
+            ]
+            risk = sum(c.risk for c in in_chunk) / len(in_chunk) if in_chunk else 0.0
+            sections.append(
+                SectionRisk(
+                    chunk_index=chunk.index,
+                    char_range=(chunk.start, chunk.end),
+                    risk=round(risk, 4),
+                    claim_ids=[c.claim_id for c in in_chunk],
+                    flagged=any(c.flagged for c in in_chunk),
+                )
+            )
+        return sections
 
     async def _generate_correction(
         self, original_response: str, flagged_claims: list[Claim]

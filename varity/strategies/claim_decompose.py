@@ -128,4 +128,28 @@ class ClaimDecomposer:
             text=text.strip(),
             claim_type=claim_type,
             source_span=span,
-        )
+        )  # claim_id defaults to a fresh uuid4 — see varity.models.Claim
+
+    async def decompose_chunk(self, chunk_text: str, offset: int) -> list[Claim]:
+        """Decompose one chunk of a long document and shift source spans to document coordinates.
+
+        Used by :class:`~varity.checker.RecursiveChecker` when a response is
+        split by :mod:`varity.strategies.chunking`. Each chunk is decomposed
+        independently so ``max_claims`` caps claims per chunk rather than the
+        whole document.
+
+        Args:
+            chunk_text: Text of a single chunk.
+            offset: Character offset of this chunk within the original response.
+
+        Returns:
+            List of :class:`~varity.models.Claim` with ``source_span`` shifted
+            into the original document's coordinate space.
+        """
+        claims = await self.decompose(chunk_text)
+        if offset == 0:
+            return claims
+        return [
+            c.model_copy(update={"source_span": (c.source_span[0] + offset, c.source_span[1] + offset)})
+            for c in claims
+        ]

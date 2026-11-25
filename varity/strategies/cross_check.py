@@ -103,6 +103,7 @@ class CrossChecker:
                 delta = 0.0
 
             step = VerificationStep(
+                claim_id=claim.claim_id,
                 depth=-1,
                 claim_text=claim.text,
                 verdict=verdict,
@@ -123,6 +124,7 @@ class CrossChecker:
             logger.warning("CrossChecker: provider failed for '%s' — %s", claim.text[:40], exc)
 
             fallback_step = VerificationStep(
+                claim_id=claim.claim_id,
                 depth=-1,
                 claim_text=claim.text,
                 verdict="uncertain",

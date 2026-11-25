@@ -138,6 +138,7 @@ class SelfVerifier:
                 delta = 0.0
 
             return VerificationStep(
+                claim_id=claim.claim_id,
                 depth=depth,
                 claim_text=claim.text,
                 verdict=verdict,
@@ -153,6 +154,7 @@ class SelfVerifier:
 
 
         return VerificationStep(
+            claim_id=claim.claim_id,
             depth=depth,
             claim_text=claim.text,
             verdict="uncertain",
