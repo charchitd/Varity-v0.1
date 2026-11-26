@@ -68,3 +68,15 @@ def test_chunk_text_splits_single_long_paragraph_on_sentences() -> None:
 
 def test_chunk_text_empty_input_returns_no_chunks() -> None:
     assert chunk_text("", chunk_tokens=500, overlap_tokens=50) == []
+
+
+def test_chunk_text_splits_text_with_no_sentence_or_paragraph_boundaries() -> None:
+    """A long comma-separated list (no '.', '!', '?', no blank lines) must
+    still be subdivided — otherwise it silently defeats the per-chunk
+    max_claims ceiling chunking exists to enforce."""
+    text = ", ".join(f"item number {i}" for i in range(400))
+    chunks = chunk_text(text, chunk_tokens=100, overlap_tokens=10)
+    assert len(chunks) > 1
+    for c in chunks:
+        assert 0 <= c.start < c.end <= len(text)
+        assert text[c.start : c.end] == c.text

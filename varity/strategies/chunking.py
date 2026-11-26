@@ -73,7 +73,7 @@ def chunk_text(
         List of :class:`Chunk`, each with char offsets into *text*. A single
         chunk covering the whole text if it never exceeds *chunk_tokens*.
     """
-    units = _split_into_units(text)
+    units = _split_into_units(text, chunk_tokens, model)
     if not units:
         return []
 
@@ -109,8 +109,18 @@ def chunk_text(
 # ---------------------------------------------------------------------------
 
 
-def _split_into_units(text: str) -> list[tuple[int, int]]:
-    """Split *text* into (start, end) spans on paragraph, falling back to sentence, boundaries."""
+def _split_into_units(
+    text: str, chunk_tokens: int, model: str
+) -> list[tuple[int, int]]:
+    """Split *text* into (start, end) spans on paragraph, sentence, or raw-character boundaries.
+
+    Falls back progressively: paragraph breaks, then sentence breaks within a
+    single oversized paragraph, then fixed-size character windows for a span
+    that still has neither (e.g. a long comma-separated list, or text with no
+    ``.!?`` at all) — without this last resort, such a span would be returned
+    whole and silently defeat the per-chunk ``max_claims`` ceiling this module
+    exists to enforce.
+    """
     spans: list[tuple[int, int]] = []
     pos = 0
     for match in _PARAGRAPH_SPLIT.finditer(text):
@@ -135,6 +145,34 @@ def _split_into_units(text: str) -> list[tuple[int, int]]:
         if len(sentence_spans) > 1:
             return sentence_spans
 
+        # No sentence boundary either (no '.', '!', or '?' anywhere): carve
+        # fixed-size character windows so the span still gets subdivided.
+        if count_tokens(text[start:end], model) > chunk_tokens:
+            return _hard_split(text, start, end, chunk_tokens, model)
+
+    return spans
+
+
+def _hard_split(
+    text: str, start: int, end: int, chunk_tokens: int, model: str
+) -> list[tuple[int, int]]:
+    """Carve [start, end) into fixed-size character windows of ~chunk_tokens each.
+
+    Last-resort split for text with no paragraph or sentence boundaries at
+    all. Window size is estimated from the span's actual chars-per-token
+    ratio rather than a hardcoded constant, so it adapts to the text instead
+    of assuming English-prose token density.
+    """
+    total_tokens = count_tokens(text[start:end], model)
+    chars_per_token = (end - start) / total_tokens if total_tokens else 4.0
+    window_chars = max(1, int(chunk_tokens * chars_per_token))
+
+    spans: list[tuple[int, int]] = []
+    pos = start
+    while pos < end:
+        window_end = min(pos + window_chars, end)
+        spans.append((pos, window_end))
+        pos = window_end
     return spans
 
 

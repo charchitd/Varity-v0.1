@@ -8,8 +8,9 @@ import pytest
 
 from varity import Varity, VarityConfig
 from varity.checker import RecursiveChecker
-from varity.models import CheckResult
+from varity.models import CheckResult, Claim
 from varity.providers.base import BaseLLMProvider
+from varity.strategies.chunking import Chunk
 
 
 # ---------------------------------------------------------------------------
@@ -226,6 +227,49 @@ async def test_long_document_is_chunked_and_not_capped_at_max_claims() -> None:
     # document must be able to exceed the old global cap.
     assert len(result.claims) > 1
     assert len(result.section_risks) > 0
+
+
+def _claim_at(text: str, start: int, end: int, risk: float = 0.0, flagged: bool = False) -> Claim:
+    c = Claim(text=text, claim_type="factual", source_span=(start, end))
+    c.risk = risk
+    c.flagged = flagged
+    return c
+
+
+def test_dedupe_overlapping_claims_drops_near_identical_overlap_duplicate() -> None:
+    """A claim decomposed twice from a chunk-overlap region must be merged, not double-counted."""
+    kept = RecursiveChecker._dedupe_overlapping_claims(
+        [
+            _claim_at("Marie Curie discovered radium.", 100, 131),
+            _claim_at("Marie Curie discovered radium", 102, 132),  # same sentence, 2nd chunk's call
+            _claim_at("Marie Curie also discovered polonium.", 200, 238),  # distinct, no overlap
+        ]
+    )
+    assert len(kept) == 2
+    assert kept[0].text == "Marie Curie discovered radium."
+    assert kept[1].text == "Marie Curie also discovered polonium."
+
+
+def test_dedupe_overlapping_claims_keeps_distinct_non_overlapping_claims() -> None:
+    kept = RecursiveChecker._dedupe_overlapping_claims(
+        [_claim_at("Fact one.", 0, 9), _claim_at("Fact two.", 50, 59)]
+    )
+    assert len(kept) == 2
+
+
+def test_compute_section_risks_does_not_double_count_claim_in_overlap_region() -> None:
+    """A claim whose span starts inside the overlap between two chunks must
+    be assigned to exactly one section, not counted toward both."""
+    chunks = [
+        Chunk(index=0, text="a", start=0, end=120),
+        Chunk(index=1, text="b", start=100, end=220),  # overlaps chunk 0 by [100,120)
+    ]
+    # This claim's start (110) falls inside BOTH chunk ranges.
+    overlap_claim = _claim_at("Shared claim.", 110, 125, risk=1.0, flagged=True)
+    sections = RecursiveChecker._compute_section_risks(chunks, [overlap_claim])
+
+    total_claim_ids = sections[0].claim_ids + sections[1].claim_ids
+    assert total_claim_ids.count(overlap_claim.claim_id) == 1
 
 
 @pytest.mark.asyncio

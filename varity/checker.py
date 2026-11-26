@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import difflib
 import json
 import logging
 
@@ -243,7 +244,42 @@ class RecursiveChecker:
                 logger.warning("Chunk %d decomposition failed — %s", chunk.index, result)
                 continue
             claims.extend(result)
-        return claims
+        return self._dedupe_overlapping_claims(claims)
+
+    @staticmethod
+    def _dedupe_overlapping_claims(claims: list[Claim]) -> list[Claim]:
+        """Drop near-duplicate claims decomposed twice from chunk overlap regions.
+
+        Consecutive chunks deliberately overlap (``chunking.chunk_text``) so a
+        claim straddling a boundary is never cut in half. That means a claim
+        whose sentence sits inside the shared region gets decomposed once per
+        chunk that covers it — two ``Claim``s with distinct ``claim_id``s, near-
+        identical text, and overlapping ``source_span``s. Left unmerged, that
+        single real-world claim is double-counted in every downstream mean
+        (confidence, VSS, response_risk) and in two sections' risk at once.
+
+        Claims are kept in source order; among a group of overlapping,
+        near-identical claims, the first one encountered is kept.
+        """
+        kept: list[Claim] = []
+        for claim in sorted(claims, key=lambda c: c.source_span[0]):
+            normalized = " ".join(claim.text.lower().split())
+            is_duplicate = False
+            for existing in kept:
+                spans_overlap = (
+                    claim.source_span[0] < existing.source_span[1]
+                    and claim.source_span[1] > existing.source_span[0]
+                )
+                if not spans_overlap:
+                    continue
+                existing_normalized = " ".join(existing.text.lower().split())
+                similarity = difflib.SequenceMatcher(None, normalized, existing_normalized).ratio()
+                if similarity >= 0.85:
+                    is_duplicate = True
+                    break
+            if not is_duplicate:
+                kept.append(claim)
+        return kept
 
     @staticmethod
     def _compute_section_risks(chunks: list[Chunk], claims: list[Claim]) -> list[SectionRisk]:
@@ -256,12 +292,29 @@ class RecursiveChecker:
         Returns:
             One :class:`~varity.models.SectionRisk` per chunk, mean claim risk
             and OR-of-flags for that chunk. Chunks with no claims get risk 0.0.
+
+        Note:
+            Chunks overlap by design (``chunking.chunk_text``), so a claim's
+            start can fall inside two consecutive chunks' ranges. Each claim
+            is assigned to exactly one section — the latest chunk whose start
+            is at or before the claim's start — so it is never double-counted
+            across two sections' risk means.
         """
+        sorted_chunks = sorted(chunks, key=lambda c: c.start)
+        owner: dict[int, list[Claim]] = {chunk.index: [] for chunk in chunks}
+        for claim in claims:
+            pos = claim.source_span[0]
+            owning = sorted_chunks[0]
+            for chunk in sorted_chunks:
+                if chunk.start <= pos:
+                    owning = chunk
+                else:
+                    break
+            owner[owning.index].append(claim)
+
         sections: list[SectionRisk] = []
         for chunk in chunks:
-            in_chunk = [
-                c for c in claims if chunk.start <= c.source_span[0] < chunk.end
-            ]
+            in_chunk = owner[chunk.index]
             risk = sum(c.risk for c in in_chunk) / len(in_chunk) if in_chunk else 0.0
             sections.append(
                 SectionRisk(
