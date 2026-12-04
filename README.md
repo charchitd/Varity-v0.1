@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>Varity v0.1.12</h1>
+  <h1>Varity v0.3.0</h1>
   <p><em>Recursive Self-Checking for LLM Hallucination Reduction</em></p>
   
   [![PyPI - Version](https://img.shields.io/pypi/v/varity.svg)](https://pypi.org/project/varity/)
@@ -27,8 +27,51 @@
 
 Unlike traditional single-pass evaluation frameworks, Varity asserts that hallucinatory or uncertain generations are mathematically unstable. By challenging the LLM to verify its own sub-claims recursively, unstable claims will "flip" their verdicts under analytical pressure. Varity measures these algorithmic flips to calculate rigorous confidence bounds.
 
+## 🚀 What's New in v0.3.0 — Long-Document Architecture
+
+Earlier versions of Varity worked great on single paragraphs, but choked on
+anything longer — a report, a wiki page, a long AI-generated answer — because
+one LLM call can only reliably decompose so much text before claims start
+getting dropped. **v0.3.0 fixes that.**
+
+Varity now **chunks long documents automatically**, verifies each chunk in
+parallel, and stitches the results back together with stable claim IDs and
+section-aware risk scoring — so a 10-page document gets the same rigor as a
+one-line answer, without you writing a single line of chunking logic yourself.
+
+```text
+   Long document (any size)
+            │
+            ▼
+   ┌─────────────────────────────┐
+   │   Overlapping Chunk Splitter │   ← new in v0.3.0
+   └───────────┬─────────────────┘
+               │  parallel, asyncio.gather
+      ┌────────┼────────┬────────┐
+      ▼        ▼        ▼        ▼
+   ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐
+   │Chunk1│ │Chunk2│ │Chunk3│ │ChunkN│   ← each chunk runs the full
+   └───┬──┘ └───┬──┘ └───┬──┘ └───┬──┘     5-stage Varity pipeline
+       │        │        │        │
+       ▼        ▼        ▼        ▼
+   ┌─────────────────────────────────┐
+   │  Dedupe overlap + stable claim   │   ← no double-counted claims
+   │  IDs + exclusive section assign  │     at chunk boundaries
+   └───────────────┬─────────────────┘
+                    ▼
+        Unified CheckResult, with
+        section-level risk attribution
+```
+
+**Result: ~1.7x more claims caught (recall) with zero precision loss**,
+validated on real multi-domain documents at both n=40 and n=80 (see
+[`Benchmarking/PUBLISHABLE_RESULTS.md`](Benchmarking/PUBLISHABLE_RESULTS.md)).
+If you've been running Varity on anything longer than a tweet, this is the
+upgrade that makes it actually trustworthy at that length.
+
 ### Key Capabilities
 
+- **Long-Document Chunking (new):** Automatically splits large inputs into overlapping chunks, verifies them in parallel, and merges results with deduped, stable claim IDs.
 - **Recursive Verification (Depth N):** Stresses the model to re-evaluate claims repeatedly to track verdict stability.
 - **Verdict Stability Score (VSS):** A mathematical metric bounding the resilience of an LLM generation against self-contradiction.
 - **Provider Agnostic (BYOK):** Supports Anthropic, OpenAI, and Google Gemini via raw HTTP integrations, ensuring zero telemetry and guaranteeing Bring-Your-Own-Key data sovereignty.
@@ -55,7 +98,16 @@ Requires **Python 3.9+**. Core dependencies: `pydantic>=2.0`, `httpx>=0.25`, `ti
 Varity natively supports all major APIs via raw zero-dependency HTTP (no SDKs required).
 Supported providers include **OpenAI**, **Google Gemini**, and **Anthropic**. Also perfectly supports OpenAI-compatible routers like **OpenRouter**.
 
-### Recent Accuracy Test (v0.1.12)
+### Long-Document Benchmark (v0.3.0)
+Validated against a large-scale, multi-domain dataset of real documents (n=40 and n=80, 12,254 claim units total) comparing chunked vs. single-pass decomposition.
+
+* **Recall Improvement**: ~1.7x more claims detected with chunking enabled
+* **Precision**: No measurable loss — chunking doesn't trade accuracy for coverage
+* **Consistency**: Effect holds at both n=40 and n=80 document checkpoints
+
+Full writeup: [`Benchmarking/PUBLISHABLE_RESULTS.md`](Benchmarking/PUBLISHABLE_RESULTS.md)
+
+### Short-Claim Accuracy Test (v0.1.12)
 Tested against a rigorous dataset of common AI hallucinations, historical misconceptions, and scientific myths using `openai/gpt-4o-mini` (via OpenRouter).
 
 * **Detection Accuracy**: 100% (8/8 mixed facts and hallucinations correctly flagged)
@@ -131,7 +183,7 @@ asyncio.run(main())
   \ \  / /_ _ _ __ _| |_ _   _ 
    \ \/ / _` | '__| | __| | | |
     \  / (_| | |  | | |_| |_| |
-     \/ \__,_|_|  |_|\__|\__, |  v0.1
+     \/ \__,_|_|  |_|\__|\__, |  v0.3
                           __/ |
                          |___/ 
 ```
