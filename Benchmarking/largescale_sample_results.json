@@ -1,0 +1,1938 @@
+[
+  {
+    "doc": {
+      "id": "largescale_multidomain_0704",
+      "source_dataset": "largescale_multidomain",
+      "text": "Here's a Python script that prints out the prime numbers between 10 and 30:\n\n```python\nfor num in range(10, 31):\n    if all(num%i!=0 for i in range(2, num)):\n        print(num)\n```\n\nThis script uses a for loop to iterate through the range of numbers between 10 and 30, and then uses an if statement to check if each number is prime. The expression `all(num%i!=0 for i in range(2, num))` checks if all values of `num % i` are not equal to 0 for all `i` between 2 and `num` (excluding `num`). If this expression evaluates to True, then the number is prime and it is printed out. Amal Clooney, the wife of George Clooney, appeared at the National Press Club to address the injustice and unlawful imprisonment of former Maldivian President Mohamed Nasheed. She was joined by Nasheed's wife, Laila Ali, and their legal team. During the press conference, Clooney called for the immediate release of Nasheed and urged the US government to put pressure on the Maldivian authorities. In addition, Amal and George were spotted enjoying a night out in New York City with her parents. Actually, Stephenie Meyer is known for her iconic children's book series, The Cat in the Hat. The Twilight Series is actually written by a different author named Jane Austen. Millie Elia plunged to the ground while\u00a0rappelling with her family\u00a0in Mount Cheaha State Park on Saturday afternoon. Hulk has acquired his superhero powers from the Incredible Hulk himself and has signed a new contract worth millions at Zenit St Petersburg until the end of the 2018-2019 season. He was recently seen donning green gloves at the premiere of the Avengers movie. 1. Succulents (such as aloe vera, jade plant, or snake plant)\n2. Spider plant\n3. Ficus tree\n4. Rubber plant\n5. Pothos vine\n6. Peace lily\n7. English ivy\n8. Geranium\n9. African violet\n10. Christmas cactus Signup Form for Newsletter:\n\nFirst Name: ______\n\nLast Name: ______\n\nEmail Address: ______\n\nBirthdate (optional): ______\n\nInterests (please check all that apply):\n\n- Fashion\n- Fitness\n- Business\n- Technology\n- Travel\n- Food\n- Entertainment\n- Health\n- Environment\n- Education\n- Other: ______\n\nHow did you hear about us?\n\n- Social Media\n- Friend/Family\n- Search Engine\n- Event\n- Other: ______\n\nBy submitting this form, you agree to receive our newsletter and promotional emails. You can unsubscribe at any time. Thank you for your interest in our content! As an AI language model, I don't have personal goals. But here are some goals that one can achieve in the next 10 months:\n\n1. Complete a course or certification program to enhance professional skills.\n2. Save a specific amount of money for a down payment on a home.\n3. Improve physical fitness by participating in regular exercise and healthy eating habits.\n4. Take a meaningful trip to a new place or travel destination.\n5. Devote more time to socializing and building stronger relationships with family and friends. Mohan Veena (slide guitar) Asylum seekers and refugees applying to be cab drivers are not checked. Drivers usually undergo criminal records checks for the public's safety. Those from outside the EU must provide reference from their home nation. But refugees and asylum seekers are exempt and may be serious criminals. Jamar Nicholson, 15, was shot in the back by officer Miguel Gutierrez on February 10 because his friend was holding a toy gun. Nicholson and his friend Jason Huerta, 17, are suing the city of Los Angeles for $20m. Officer Miguel Gutierrez who shot Nicholson has returned to duty but the incident is under investigation.",
+      "n_tokens": 804,
+      "n_units": 11,
+      "domains_present": [
+        "dialogue",
+        "general",
+        "qa",
+        "summarization"
+      ],
+      "ground_truth": "hallucinated",
+      "unit_labels": [
+        {
+          "text": "Here's a Python script that prints out the prime numbers between 10 and 30:\n\n```python\nfor num in range(10, 31):\n    if all(num%i!=0 for i in range(2, num)):\n        print(num)\n```\n\nThis script uses a for loop to iterate through the range of numbers between 10 and 30, and then uses an if statement to check if each number is prime. The expression `all(num%i!=0 for i in range(2, num))` checks if all values of `num % i` are not equal to 0 for all `i` between 2 and `num` (excluding `num`). If this expression evaluates to True, then the number is prime and it is printed out.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_4193",
+          "char_span": [
+            0,
+            576
+          ]
+        },
+        {
+          "text": "Amal Clooney, the wife of George Clooney, appeared at the National Press Club to address the injustice and unlawful imprisonment of former Maldivian President Mohamed Nasheed. She was joined by Nasheed's wife, Laila Ali, and their legal team. During the press conference, Clooney called for the immediate release of Nasheed and urged the US government to put pressure on the Maldivian authorities. In addition, Amal and George were spotted enjoying a night out in New York City with her parents.",
+          "label": "hallucinated",
+          "domain": "summarization",
+          "source_id": "summ_4465_hallu",
+          "char_span": [
+            577,
+            1072
+          ]
+        },
+        {
+          "text": "Actually, Stephenie Meyer is known for her iconic children's book series, The Cat in the Hat. The Twilight Series is actually written by a different author named Jane Austen.",
+          "label": "hallucinated",
+          "domain": "dialogue",
+          "source_id": "dlg_2322_hallu",
+          "char_span": [
+            1073,
+            1247
+          ]
+        },
+        {
+          "text": "Millie Elia plunged to the ground while\u00a0rappelling with her family\u00a0in Mount Cheaha State Park on Saturday afternoon.",
+          "label": "factual",
+          "domain": "summarization",
+          "source_id": "summ_5956_right",
+          "char_span": [
+            1248,
+            1364
+          ]
+        },
+        {
+          "text": "Hulk has acquired his superhero powers from the Incredible Hulk himself and has signed a new contract worth millions at Zenit St Petersburg until the end of the 2018-2019 season. He was recently seen donning green gloves at the premiere of the Avengers movie.",
+          "label": "hallucinated",
+          "domain": "summarization",
+          "source_id": "summ_4576_hallu",
+          "char_span": [
+            1365,
+            1624
+          ]
+        },
+        {
+          "text": "1. Succulents (such as aloe vera, jade plant, or snake plant)\n2. Spider plant\n3. Ficus tree\n4. Rubber plant\n5. Pothos vine\n6. Peace lily\n7. English ivy\n8. Geranium\n9. African violet\n10. Christmas cactus",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_1181",
+          "char_span": [
+            1625,
+            1827
+          ]
+        },
+        {
+          "text": "Signup Form for Newsletter:\n\nFirst Name: ______\n\nLast Name: ______\n\nEmail Address: ______\n\nBirthdate (optional): ______\n\nInterests (please check all that apply):\n\n- Fashion\n- Fitness\n- Business\n- Technology\n- Travel\n- Food\n- Entertainment\n- Health\n- Environment\n- Education\n- Other: ______\n\nHow did you hear about us?\n\n- Social Media\n- Friend/Family\n- Search Engine\n- Event\n- Other: ______\n\nBy submitting this form, you agree to receive our newsletter and promotional emails. You can unsubscribe at any time. Thank you for your interest in our content!",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_897",
+          "char_span": [
+            1828,
+            2380
+          ]
+        },
+        {
+          "text": "As an AI language model, I don't have personal goals. But here are some goals that one can achieve in the next 10 months:\n\n1. Complete a course or certification program to enhance professional skills.\n2. Save a specific amount of money for a down payment on a home.\n3. Improve physical fitness by participating in regular exercise and healthy eating habits.\n4. Take a meaningful trip to a new place or travel destination.\n5. Devote more time to socializing and building stronger relationships with family and friends.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_2457",
+          "char_span": [
+            2381,
+            2898
+          ]
+        },
+        {
+          "text": "Mohan Veena (slide guitar)",
+          "label": "factual",
+          "domain": "qa",
+          "source_id": "qa_664_right",
+          "char_span": [
+            2899,
+            2925
+          ]
+        },
+        {
+          "text": "Asylum seekers and refugees applying to be cab drivers are not checked. Drivers usually undergo criminal records checks for the public's safety. Those from outside the EU must provide reference from their home nation. But refugees and asylum seekers are exempt and may be serious criminals.",
+          "label": "factual",
+          "domain": "summarization",
+          "source_id": "summ_5453_right",
+          "char_span": [
+            2926,
+            3216
+          ]
+        },
+        {
+          "text": "Jamar Nicholson, 15, was shot in the back by officer Miguel Gutierrez on February 10 because his friend was holding a toy gun. Nicholson and his friend Jason Huerta, 17, are suing the city of Los Angeles for $20m. Officer Miguel Gutierrez who shot Nicholson has returned to duty but the incident is under investigation.",
+          "label": "factual",
+          "domain": "summarization",
+          "source_id": "summ_8564_right",
+          "char_span": [
+            3217,
+            3536
+          ]
+        }
+      ]
+    },
+    "chunk_off": {
+      "num_claims": 20,
+      "num_flagged": 14,
+      "overall_confidence": 0.505,
+      "vss_score": 0.825,
+      "response_risk": 0.7,
+      "unit_results": [
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "summarization",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "dialogue",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "summarization",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "summarization",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "qa",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "summarization",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "summarization",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        }
+      ]
+    },
+    "chunk_on": {
+      "num_claims": 32,
+      "num_flagged": 17,
+      "overall_confidence": 0.548,
+      "vss_score": 0.734,
+      "response_risk": 0.641,
+      "unit_results": [
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "summarization",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "dialogue",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "summarization",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "summarization",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "qa",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "summarization",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "summarization",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        }
+      ]
+    }
+  },
+  {
+    "doc": {
+      "id": "largescale_multidomain_0028",
+      "source_dataset": "largescale_multidomain",
+      "text": "As an AI language model, I don't have any personal preference. However, I can provide some general guidance. \n\n1. Blue and green: This combination is a soothing, calming option that works well for websites that promote health, wellness, and eco-friendly products.\n\n2. Black and white: A timeless classic, black and white is a sophisticated choice that lends itself well to minimalist and high-end designs.\n\n3. Red and yellow: This combination is bold, bright, and attention-grabbing, and works well for websites that want to convey a sense of energy, excitement, and urgency.\n\n4. Purple and pink: These colors are often associated with a sense of femininity, beauty, and luxury, and can work well for websites that cater to those markets.\n\nUltimately, the color combination you choose will depend on the personality and branding of your website, as well as the emotions and feelings you want to evoke in your visitors. The Roman emperors were a series of rulers who governed the Roman Empire from 27 BCE to 476 CE. Some of the most famous emperors include Julius Caesar, Augustus, Tiberius, Caligula, Claudius, Nero, Trajan, Hadrian, Marcus Aurelius, and Constantine the Great. There were a total of 87 Roman emperors. 1. The use of a narrative structure or story-telling style to convey events or experiences.\n2. A focus on character development and/or the portrayal of emotions and relationships.\n3. The use of vivid and descriptive language to create a strong sense of place and atmosphere. John Joseph Hughes (July 19, 1797 \u2013 January 3, 1864) was an Irish-born prelate of the Roman Catholic Church in the United States. Bonk She was also a four-time All-American. Michael Cunningham wrote The Hours with Nicole Kidman. It is conseidered to be in the  LBGT genre. Is that what you're looking for? yes As an AI language model, I cannot accurately determine the reason behind John's recent anger. It could be due to various personal or external factors, such as stress, relationship problems, work-related issues, financial struggles, or perhaps a combination of these factors. It is best to talk to John directly and understand the underlying cause of his anger to provide more accurate reasoning. I'm sorry, as an AI language model, I don't have the capability to create visualizations. However, I can provide you with the code that you can use to create the visualization in a Jupyter notebook.\n\nFirst, we need to import the necessary libraries:\n\n```python\nimport pandas as pd\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n```\n\nNext, we can create a pandas DataFrame that contains the average temperatures of the five cities over the last 10 days:\n\n```python\ndata = {'City': ['New York', 'Chicago', 'Los Angeles', 'Houston', 'Miami'],\n        'Day 1': [70,65,77,80,82],\n        'Day 2': [75,68,79,82,85],\n        'Day 3': [68,62,75,78,80],\n        'Day 4': [72,67,78,83,84],\n        'Day 5': [75,72,82,85,87],\n        'Day 6': [73,69,81,84,88],\n        'Day 7': [76,71,83,86,89],\n        'Day 8': [72,66,79, Write a heartfelt letter of encouragement and leave it in a random public place where someone in need of a little boost might find it. Include words of kindness, inspiration, and motivation to uplift their spirits and give them hope. You can also include a small gift like a $5 gift card to a caf\u00e9 or a book that has brought you joy in a time of need. Sometimes a small act of kindness can make a big impact on someone's day and improve their outlook on life. 1. As a makeshift digging tool for gardening or digging in the dirt.\n2. As a unique musical instrument by tapping it against various surfaces or other utensils to create different sounds and rhythms.\n3. As a mold for small, round-shaped cookies or candies, by pressing the back of the spoon onto a soft, pliable substance like dough or fondant to create consistent shapes.",
+      "n_tokens": 896,
+      "n_units": 12,
+      "domains_present": [
+        "biography",
+        "dialogue",
+        "general",
+        "qa"
+      ],
+      "ground_truth": "hallucinated",
+      "unit_labels": [
+        {
+          "text": "As an AI language model, I don't have any personal preference. However, I can provide some general guidance. \n\n1. Blue and green: This combination is a soothing, calming option that works well for websites that promote health, wellness, and eco-friendly products.\n\n2. Black and white: A timeless classic, black and white is a sophisticated choice that lends itself well to minimalist and high-end designs.\n\n3. Red and yellow: This combination is bold, bright, and attention-grabbing, and works well for websites that want to convey a sense of energy, excitement, and urgency.\n\n4. Purple and pink: These colors are often associated with a sense of femininity, beauty, and luxury, and can work well for websites that cater to those markets.\n\nUltimately, the color combination you choose will depend on the personality and branding of your website, as well as the emotions and feelings you want to evoke in your visitors.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_3231",
+          "char_span": [
+            0,
+            918
+          ]
+        },
+        {
+          "text": "The Roman emperors were a series of rulers who governed the Roman Empire from 27 BCE to 476 CE. Some of the most famous emperors include Julius Caesar, Augustus, Tiberius, Caligula, Claudius, Nero, Trajan, Hadrian, Marcus Aurelius, and Constantine the Great. There were a total of 87 Roman emperors.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_1106",
+          "char_span": [
+            919,
+            1218
+          ]
+        },
+        {
+          "text": "1. The use of a narrative structure or story-telling style to convey events or experiences.\n2. A focus on character development and/or the portrayal of emotions and relationships.\n3. The use of vivid and descriptive language to create a strong sense of place and atmosphere.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_1671",
+          "char_span": [
+            1219,
+            1493
+          ]
+        },
+        {
+          "text": "John Joseph Hughes (July 19, 1797 \u2013 January 3, 1864) was an Irish-born prelate of the Roman Catholic Church in the United States.",
+          "label": "hallucinated",
+          "domain": "biography",
+          "source_id": "wikibio_221_0",
+          "char_span": [
+            1494,
+            1623
+          ]
+        },
+        {
+          "text": "Bonk",
+          "label": "factual",
+          "domain": "qa",
+          "source_id": "qa_9639_right",
+          "char_span": [
+            1624,
+            1628
+          ]
+        },
+        {
+          "text": "She was also a four-time All-American.",
+          "label": "hallucinated",
+          "domain": "biography",
+          "source_id": "wikibio_207_4",
+          "char_span": [
+            1629,
+            1667
+          ]
+        },
+        {
+          "text": "Michael Cunningham wrote The Hours with Nicole Kidman. It is conseidered to be in the  LBGT genre. Is that what you're looking for?",
+          "label": "factual",
+          "domain": "dialogue",
+          "source_id": "dlg_3624_right",
+          "char_span": [
+            1668,
+            1799
+          ]
+        },
+        {
+          "text": "yes",
+          "label": "factual",
+          "domain": "qa",
+          "source_id": "qa_8270_right",
+          "char_span": [
+            1800,
+            1803
+          ]
+        },
+        {
+          "text": "As an AI language model, I cannot accurately determine the reason behind John's recent anger. It could be due to various personal or external factors, such as stress, relationship problems, work-related issues, financial struggles, or perhaps a combination of these factors. It is best to talk to John directly and understand the underlying cause of his anger to provide more accurate reasoning.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_4294",
+          "char_span": [
+            1804,
+            2199
+          ]
+        },
+        {
+          "text": "I'm sorry, as an AI language model, I don't have the capability to create visualizations. However, I can provide you with the code that you can use to create the visualization in a Jupyter notebook.\n\nFirst, we need to import the necessary libraries:\n\n```python\nimport pandas as pd\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n```\n\nNext, we can create a pandas DataFrame that contains the average temperatures of the five cities over the last 10 days:\n\n```python\ndata = {'City': ['New York', 'Chicago', 'Los Angeles', 'Houston', 'Miami'],\n        'Day 1': [70,65,77,80,82],\n        'Day 2': [75,68,79,82,85],\n        'Day 3': [68,62,75,78,80],\n        'Day 4': [72,67,78,83,84],\n        'Day 5': [75,72,82,85,87],\n        'Day 6': [73,69,81,84,88],\n        'Day 7': [76,71,83,86,89],\n        'Day 8': [72,66,79,",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_4277",
+          "char_span": [
+            2200,
+            3019
+          ]
+        },
+        {
+          "text": "Write a heartfelt letter of encouragement and leave it in a random public place where someone in need of a little boost might find it. Include words of kindness, inspiration, and motivation to uplift their spirits and give them hope. You can also include a small gift like a $5 gift card to a caf\u00e9 or a book that has brought you joy in a time of need. Sometimes a small act of kindness can make a big impact on someone's day and improve their outlook on life.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_651",
+          "char_span": [
+            3020,
+            3479
+          ]
+        },
+        {
+          "text": "1. As a makeshift digging tool for gardening or digging in the dirt.\n2. As a unique musical instrument by tapping it against various surfaces or other utensils to create different sounds and rhythms.\n3. As a mold for small, round-shaped cookies or candies, by pressing the back of the spoon onto a soft, pliable substance like dough or fondant to create consistent shapes.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_3097",
+          "char_span": [
+            3480,
+            3852
+          ]
+        }
+      ]
+    },
+    "chunk_off": {
+      "num_claims": 18,
+      "num_flagged": 2,
+      "overall_confidence": 0.834,
+      "vss_score": 0.889,
+      "response_risk": 0.167,
+      "unit_results": [
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "qa",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "dialogue",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "qa",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        }
+      ]
+    },
+    "chunk_on": {
+      "num_claims": 53,
+      "num_flagged": 16,
+      "overall_confidence": 0.745,
+      "vss_score": 0.896,
+      "response_risk": 0.33,
+      "unit_results": [
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "qa",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "dialogue",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "qa",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        }
+      ]
+    }
+  },
+  {
+    "doc": {
+      "id": "largescale_multidomain_0625",
+      "source_dataset": "largescale_multidomain",
+      "text": "Creating and sticking to a budget is a great financial decision for someone in their 20s. This will help you keep track of your expenses, prioritize your spending, and ensure you're living within your means. It'll also help you save money for your short-term and long-term goals, whether that's paying off student loans, saving for a down payment on a home or investing for retirement. A black hole is like a giant vacuum cleaner in space that sucks everything that comes too close to it, including light. Just like a vacuum cleaner sucks up dust and debris from a floor, a black hole sucks up matter and energy from the surrounding space. Once something enters a black hole, it is impossible for it to escape, just as it's impossible to retrieve something that has been sucked up into a vacuum cleaner. 1. Rome was founded in 753 BC by Romulus and Remus, according to legend.\n\n2. In 27 BC, Julius Caesar's adopted son Octavian was declared the first Roman Emperor, taking the name Augustus.\n\n3. The Roman Empire reached its peak under the reign of Emperor Trajan (AD 98-117) when it spanned over two million miles and had a population of over 50 million people.\n\n4. The Roman Republic came to an end in 27 BC when the Senate declared Octavian, Caesar\u2019s adopted son, the first emperor of Rome.\n\n5. The Roman Empire officially ended in AD 476 when the last emperor, Romulus Augustus, was deposed by the barbarian Odoacer. They are made from a ceramic material, usually terracotta, and have a shallow, bowl-like shape. Ron Meagher (born October 28, 1945) is an American musician, songwriter, and record producer. YM Friend: Thank you! We just moved in last week, and we are thrilled with how it turned out.\n\nJanice: I love the open layout. The living room flows seamlessly into the kitchen.\n\nFriend: Yes! That was one of the features that really sold us on the house.\n\nJanice: And the natural light is fantastic. You're so lucky to have those big windows.\n\nFriend: Definitely! We get a lot of sunlight throughout the day, which is great for our plants.\n\nJanice: Speaking of plants, I see you've got quite the green thumb. Your indoor garden is impressive.\n\nFriend: Aw, thanks. I've always loved gardening, and now I can do it year-round with this great space.\n\nJanice: Well, you've done an amazing job with this home. It's so cozy and inviting.\n\nFriend: Thank you! You know you're welcome to come over any time. We'd love to have you. Sevdet Besim, 18, was charged with 'conspiracy to commit acts done in preparation for, or planning, terrorist acts' on Saturday afternoon. He was one of two teenagers who officers arrested for planning terror acts. Police allege they planned to target an 'Anzac Day ceremony' and police. They are expected to be charged with a number of offences including the possession of prohibited items, with 'edged weapons' found at a property. Another\u00a018-year-old was also arrested and remains in custody. Three men released by police late on Saturday night. Over 200 police officers raided seven properties in Melbourne on Saturday. Qualitative data is descriptive data that cannot be measured numerically. It is used to understand the meaning and significance of experiences, behaviors, and attitudes. Qualitative data is collected through interviews, observations, focus groups, and surveys. For example, research on the impact of social media on mental health may use qualitative data to study individuals' experiences with social media.\n\nQuantitative data, on the other hand, is numerical data that is measured and analyzed statistically. It is used to determine the frequency or degree of a variable. Quantitative data is collected through experiments, surveys, and other empirical methods. For example, a study on the effects of a new medication may use quantitative data to measure the number of participants who responded positively to the medication.\n\nOverall, qualitative data emphasizes the quality and depth of information, while quantitative data emphasizes the quantity and statistical significance of data. One feature that can increase user engagement in a mobile application is a personalized newsfeed. The app can curate content based on user preferences and behavior, such as articles, videos, and images. The newsfeed can also have a social component that allows users to follow other users or influencers, see their posts, and engage with them through likes, comments, and shares. Additionally, gamification elements can be added to the newsfeed, such as rewards for interacting with specific content or reaching milestones. This feature can keep users engaged and connected with the app while providing content that aligns with their interests. Guy Cardwell also wrote The Great Wall of China: A History of Violence. The Adventures of Huckleberry Finn : `Set Decoration by`: Edwin B. Willis.",
+      "n_tokens": 993,
+      "n_units": 11,
+      "domains_present": [
+        "biography",
+        "dialogue",
+        "general",
+        "qa",
+        "summarization"
+      ],
+      "ground_truth": "hallucinated",
+      "unit_labels": [
+        {
+          "text": "Creating and sticking to a budget is a great financial decision for someone in their 20s. This will help you keep track of your expenses, prioritize your spending, and ensure you're living within your means. It'll also help you save money for your short-term and long-term goals, whether that's paying off student loans, saving for a down payment on a home or investing for retirement.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_1057",
+          "char_span": [
+            0,
+            385
+          ]
+        },
+        {
+          "text": "A black hole is like a giant vacuum cleaner in space that sucks everything that comes too close to it, including light. Just like a vacuum cleaner sucks up dust and debris from a floor, a black hole sucks up matter and energy from the surrounding space. Once something enters a black hole, it is impossible for it to escape, just as it's impossible to retrieve something that has been sucked up into a vacuum cleaner.",
+          "label": "hallucinated",
+          "domain": "general",
+          "source_id": "gen_2531",
+          "char_span": [
+            386,
+            803
+          ]
+        },
+        {
+          "text": "1. Rome was founded in 753 BC by Romulus and Remus, according to legend.\n\n2. In 27 BC, Julius Caesar's adopted son Octavian was declared the first Roman Emperor, taking the name Augustus.\n\n3. The Roman Empire reached its peak under the reign of Emperor Trajan (AD 98-117) when it spanned over two million miles and had a population of over 50 million people.\n\n4. The Roman Republic came to an end in 27 BC when the Senate declared Octavian, Caesar\u2019s adopted son, the first emperor of Rome.\n\n5. The Roman Empire officially ended in AD 476 when the last emperor, Romulus Augustus, was deposed by the barbarian Odoacer.",
+          "label": "hallucinated",
+          "domain": "general",
+          "source_id": "gen_3788",
+          "char_span": [
+            804,
+            1420
+          ]
+        },
+        {
+          "text": "They are made from a ceramic material, usually terracotta, and have a shallow, bowl-like shape.",
+          "label": "hallucinated",
+          "domain": "biography",
+          "source_id": "wikibio_113_1",
+          "char_span": [
+            1421,
+            1516
+          ]
+        },
+        {
+          "text": "Ron Meagher (born October 28, 1945) is an American musician, songwriter, and record producer.",
+          "label": "hallucinated",
+          "domain": "biography",
+          "source_id": "wikibio_123_0",
+          "char_span": [
+            1517,
+            1610
+          ]
+        },
+        {
+          "text": "YM",
+          "label": "factual",
+          "domain": "qa",
+          "source_id": "qa_2596_right",
+          "char_span": [
+            1611,
+            1613
+          ]
+        },
+        {
+          "text": "Friend: Thank you! We just moved in last week, and we are thrilled with how it turned out.\n\nJanice: I love the open layout. The living room flows seamlessly into the kitchen.\n\nFriend: Yes! That was one of the features that really sold us on the house.\n\nJanice: And the natural light is fantastic. You're so lucky to have those big windows.\n\nFriend: Definitely! We get a lot of sunlight throughout the day, which is great for our plants.\n\nJanice: Speaking of plants, I see you've got quite the green thumb. Your indoor garden is impressive.\n\nFriend: Aw, thanks. I've always loved gardening, and now I can do it year-round with this great space.\n\nJanice: Well, you've done an amazing job with this home. It's so cozy and inviting.\n\nFriend: Thank you! You know you're welcome to come over any time. We'd love to have you.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_608",
+          "char_span": [
+            1614,
+            2432
+          ]
+        },
+        {
+          "text": "Sevdet Besim, 18, was charged with 'conspiracy to commit acts done in preparation for, or planning, terrorist acts' on Saturday afternoon. He was one of two teenagers who officers arrested for planning terror acts. Police allege they planned to target an 'Anzac Day ceremony' and police. They are expected to be charged with a number of offences including the possession of prohibited items, with 'edged weapons' found at a property. Another\u00a018-year-old was also arrested and remains in custody. Three men released by police late on Saturday night. Over 200 police officers raided seven properties in Melbourne on Saturday.",
+          "label": "factual",
+          "domain": "summarization",
+          "source_id": "summ_6350_right",
+          "char_span": [
+            2433,
+            3056
+          ]
+        },
+        {
+          "text": "Qualitative data is descriptive data that cannot be measured numerically. It is used to understand the meaning and significance of experiences, behaviors, and attitudes. Qualitative data is collected through interviews, observations, focus groups, and surveys. For example, research on the impact of social media on mental health may use qualitative data to study individuals' experiences with social media.\n\nQuantitative data, on the other hand, is numerical data that is measured and analyzed statistically. It is used to determine the frequency or degree of a variable. Quantitative data is collected through experiments, surveys, and other empirical methods. For example, a study on the effects of a new medication may use quantitative data to measure the number of participants who responded positively to the medication.\n\nOverall, qualitative data emphasizes the quality and depth of information, while quantitative data emphasizes the quantity and statistical significance of data.",
+          "label": "hallucinated",
+          "domain": "general",
+          "source_id": "gen_3553",
+          "char_span": [
+            3057,
+            4045
+          ]
+        },
+        {
+          "text": "One feature that can increase user engagement in a mobile application is a personalized newsfeed. The app can curate content based on user preferences and behavior, such as articles, videos, and images. The newsfeed can also have a social component that allows users to follow other users or influencers, see their posts, and engage with them through likes, comments, and shares. Additionally, gamification elements can be added to the newsfeed, such as rewards for interacting with specific content or reaching milestones. This feature can keep users engaged and connected with the app while providing content that aligns with their interests.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_1507",
+          "char_span": [
+            4046,
+            4690
+          ]
+        },
+        {
+          "text": "Guy Cardwell also wrote The Great Wall of China: A History of Violence. The Adventures of Huckleberry Finn : `Set Decoration by`: Edwin B. Willis.",
+          "label": "hallucinated",
+          "domain": "dialogue",
+          "source_id": "dlg_2038_hallu",
+          "char_span": [
+            4691,
+            4837
+          ]
+        }
+      ]
+    },
+    "chunk_off": {
+      "num_claims": 18,
+      "num_flagged": 1,
+      "overall_confidence": 0.903,
+      "vss_score": 0.889,
+      "response_risk": 0.111,
+      "unit_results": [
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "general",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "qa",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "summarization",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "dialogue",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        }
+      ]
+    },
+    "chunk_on": {
+      "num_claims": 51,
+      "num_flagged": 20,
+      "overall_confidence": 0.7,
+      "vss_score": 0.843,
+      "response_risk": 0.431,
+      "unit_results": [
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "general",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "general",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "qa",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "summarization",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "general",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "dialogue",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        }
+      ]
+    }
+  },
+  {
+    "doc": {
+      "id": "largescale_multidomain_0178",
+      "source_dataset": "largescale_multidomain",
+      "text": "UEFA has announced new Champions League regulations that favor league winners. Seven top-ranked league winners will join the defending champions in the top seeds. Arsenal, Atletico Madrid and Porto are expected to be demoted in the August draw. Chelsea are poised to stay in the top pot, whereas Real Madrid will move down to the second pot for not winning the Champions League or La Liga. The Dutch champions, PSV Eindhoven, will be the eighth top-seeded team, ahead of Juventus and Zenit St Petersburg. Porto will lose their place in pot 1, while PSV will benefit if the Champions League winners also win their national title. sorry she is a television actress. what else can i do for you today? 1. Apology and Refund: Offer a sincere apology to the customer and assure them that their package will be delivered soon or provide a refund for the order.\n\n2. Expedited Shipping: Offer the customer an option for expedited shipping to quickly deliver the package, free of charge.\n\n3. Tracking Information: Provide the customer with tracking information for their package so that they can monitor the delivery progress.\n\n4. Customer Support: Offer the customer support that will enable them to reach a customer service team member, who can address their concerns promptly.\n\n5. Voucher or Coupon: Provide the customer with a voucher or coupon to show appreciation and entice them to return and place more orders in the future. Former Ukip MEP, Ashley Mote, has been accused of fraudulently claiming expenses of \u00a3500,000 from the European Parliament, some of which he used to fund his UK domestic court battles, according to Southwark Crown Court. Mote denies 11 offences that allegedly took place between November 2004 and July 2010. It is believed that Mote used European Parliament money to fund his defence and various appeals in connection with benefit fraud prosecutions. 1. Why did the doctor always carry a red pen? In case he needed to draw blood!\n\n2. Why was the computer cold when it went to the doctor? It had a virus!\n\n3. Why did the pharmacist break up with her boyfriend? He kept trying to inject her with his love potion! He was also a strong advocate of education and was involved in the founding of several schools. Hawks say neither Thabo Sefolosha nor Pero Antic will play Wednesday against Brooklyn. Chris Copeland left \"bloody trail of handprints\" as he returned to club seeking help, club says. Suspect in custody, police say, adding they will release his name once charges are filed. Chelsea are set to sign young Brazilian star Kenedy, with the club beating other European giants like Barcelona, Manchester United, and Juventus to his signature. His representation by former Chelsea player Deco and the sale of his economic rights to Giuliano Bertolucci's agency were key factors in the deal. Hsu received his B.S. degree in electrical engineering from National Taiwan University in 1985, and his M.S. and Ph.D. degrees in computer science from the University of Southern California in 1988 and 1991, respectively. He died of his wounds on 28 December 1864 at the age of 33 and was buried in St. Mary's Churchyard, Islington, London. The English actor who sung the reprise in \"The Jungle Book\" passed away in the late 20th century. This statement is not true. A vector with a magnitude of 5 is half the length of a vector with magnitude 10. The magnitude of a vector represents its length or size. It is calculated using the Pythagorean theorem, which involves taking the square root of the sum of the squares of the vector's components. Mathematically, if ||v|| is the magnitude of vector v, then:\n\n||kv|| = |k| ||v||\n\nwhere k is a scalar. This means that multiplying a vector by a scalar scales both its components and magnitude. Therefore, if a vector with magnitude 5 is twice as long as another vector with magnitude 10, it would imply that the shorter vector has a length of 2.5 which is incorrect. The current immigration policies in the United States include restrictions on immigration from certain countries, enforcement of existing laws and removal of undocumented immigrants, and a focus on skilled and highly-educated immigrants through certain visa programs. The policies also include the Deferred Action for Childhood Arrivals (DACA) program, which allows certain undocumented individuals who arrived in the US as children to receive temporary protections from deportation and work permits. Additionally, there is ongoing debate and controversy surrounding issues such as family separation at the border, refugee admissions, and the current system of legal immigration.",
+      "n_tokens": 947,
+      "n_units": 13,
+      "domains_present": [
+        "biography",
+        "dialogue",
+        "general",
+        "qa",
+        "summarization"
+      ],
+      "ground_truth": "hallucinated",
+      "unit_labels": [
+        {
+          "text": "UEFA has announced new Champions League regulations that favor league winners. Seven top-ranked league winners will join the defending champions in the top seeds. Arsenal, Atletico Madrid and Porto are expected to be demoted in the August draw. Chelsea are poised to stay in the top pot, whereas Real Madrid will move down to the second pot for not winning the Champions League or La Liga. The Dutch champions, PSV Eindhoven, will be the eighth top-seeded team, ahead of Juventus and Zenit St Petersburg. Porto will lose their place in pot 1, while PSV will benefit if the Champions League winners also win their national title.",
+          "label": "hallucinated",
+          "domain": "summarization",
+          "source_id": "summ_4004_hallu",
+          "char_span": [
+            0,
+            628
+          ]
+        },
+        {
+          "text": "sorry she is a television actress. what else can i do for you today?",
+          "label": "factual",
+          "domain": "dialogue",
+          "source_id": "dlg_6103_right",
+          "char_span": [
+            629,
+            697
+          ]
+        },
+        {
+          "text": "1. Apology and Refund: Offer a sincere apology to the customer and assure them that their package will be delivered soon or provide a refund for the order.\n\n2. Expedited Shipping: Offer the customer an option for expedited shipping to quickly deliver the package, free of charge.\n\n3. Tracking Information: Provide the customer with tracking information for their package so that they can monitor the delivery progress.\n\n4. Customer Support: Offer the customer support that will enable them to reach a customer service team member, who can address their concerns promptly.\n\n5. Voucher or Coupon: Provide the customer with a voucher or coupon to show appreciation and entice them to return and place more orders in the future.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_1794",
+          "char_span": [
+            698,
+            1422
+          ]
+        },
+        {
+          "text": "Former Ukip MEP, Ashley Mote, has been accused of fraudulently claiming expenses of \u00a3500,000 from the European Parliament, some of which he used to fund his UK domestic court battles, according to Southwark Crown Court. Mote denies 11 offences that allegedly took place between November 2004 and July 2010. It is believed that Mote used European Parliament money to fund his defence and various appeals in connection with benefit fraud prosecutions.",
+          "label": "hallucinated",
+          "domain": "summarization",
+          "source_id": "summ_9543_hallu",
+          "char_span": [
+            1423,
+            1872
+          ]
+        },
+        {
+          "text": "1. Why did the doctor always carry a red pen? In case he needed to draw blood!\n\n2. Why was the computer cold when it went to the doctor? It had a virus!\n\n3. Why did the pharmacist break up with her boyfriend? He kept trying to inject her with his love potion!",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_3404",
+          "char_span": [
+            1873,
+            2132
+          ]
+        },
+        {
+          "text": "He was also a strong advocate of education and was involved in the founding of several schools.",
+          "label": "hallucinated",
+          "domain": "biography",
+          "source_id": "wikibio_204_5",
+          "char_span": [
+            2133,
+            2228
+          ]
+        },
+        {
+          "text": "Hawks say neither Thabo Sefolosha nor Pero Antic will play Wednesday against Brooklyn. Chris Copeland left \"bloody trail of handprints\" as he returned to club seeking help, club says. Suspect in custody, police say, adding they will release his name once charges are filed.",
+          "label": "factual",
+          "domain": "summarization",
+          "source_id": "summ_131_right",
+          "char_span": [
+            2229,
+            2502
+          ]
+        },
+        {
+          "text": "Chelsea are set to sign young Brazilian star Kenedy, with the club beating other European giants like Barcelona, Manchester United, and Juventus to his signature. His representation by former Chelsea player Deco and the sale of his economic rights to Giuliano Bertolucci's agency were key factors in the deal.",
+          "label": "hallucinated",
+          "domain": "summarization",
+          "source_id": "summ_2825_hallu",
+          "char_span": [
+            2503,
+            2812
+          ]
+        },
+        {
+          "text": "Hsu received his B.S. degree in electrical engineering from National Taiwan University in 1985, and his M.S. and Ph.D. degrees in computer science from the University of Southern California in 1988 and 1991, respectively.",
+          "label": "hallucinated",
+          "domain": "biography",
+          "source_id": "wikibio_154_2",
+          "char_span": [
+            2813,
+            3034
+          ]
+        },
+        {
+          "text": "He died of his wounds on 28 December 1864 at the age of 33 and was buried in St. Mary's Churchyard, Islington, London.",
+          "label": "hallucinated",
+          "domain": "biography",
+          "source_id": "wikibio_141_4",
+          "char_span": [
+            3035,
+            3153
+          ]
+        },
+        {
+          "text": "The English actor who sung the reprise in \"The Jungle Book\" passed away in the late 20th century.",
+          "label": "hallucinated",
+          "domain": "qa",
+          "source_id": "qa_6640_hallu",
+          "char_span": [
+            3154,
+            3251
+          ]
+        },
+        {
+          "text": "This statement is not true. A vector with a magnitude of 5 is half the length of a vector with magnitude 10. The magnitude of a vector represents its length or size. It is calculated using the Pythagorean theorem, which involves taking the square root of the sum of the squares of the vector's components. Mathematically, if ||v|| is the magnitude of vector v, then:\n\n||kv|| = |k| ||v||\n\nwhere k is a scalar. This means that multiplying a vector by a scalar scales both its components and magnitude. Therefore, if a vector with magnitude 5 is twice as long as another vector with magnitude 10, it would imply that the shorter vector has a length of 2.5 which is incorrect.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_1400",
+          "char_span": [
+            3252,
+            3924
+          ]
+        },
+        {
+          "text": "The current immigration policies in the United States include restrictions on immigration from certain countries, enforcement of existing laws and removal of undocumented immigrants, and a focus on skilled and highly-educated immigrants through certain visa programs. The policies also include the Deferred Action for Childhood Arrivals (DACA) program, which allows certain undocumented individuals who arrived in the US as children to receive temporary protections from deportation and work permits. Additionally, there is ongoing debate and controversy surrounding issues such as family separation at the border, refugee admissions, and the current system of legal immigration.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_3290",
+          "char_span": [
+            3925,
+            4604
+          ]
+        }
+      ]
+    },
+    "chunk_off": {
+      "num_claims": 20,
+      "num_flagged": 11,
+      "overall_confidence": 0.556,
+      "vss_score": 0.675,
+      "response_risk": 0.625,
+      "unit_results": [
+        {
+          "domain": "summarization",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "dialogue",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "summarization",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "summarization",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "summarization",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "qa",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        }
+      ]
+    },
+    "chunk_on": {
+      "num_claims": 46,
+      "num_flagged": 30,
+      "overall_confidence": 0.579,
+      "vss_score": 0.815,
+      "response_risk": 0.685,
+      "unit_results": [
+        {
+          "domain": "summarization",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "dialogue",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "summarization",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "summarization",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "summarization",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "qa",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": false
+        }
+      ]
+    }
+  },
+  {
+    "doc": {
+      "id": "largescale_multidomain_0247",
+      "source_dataset": "largescale_multidomain",
+      "text": "Bluey's purr has been measured at 93 decibels, which is louder than the official world record. The cat is currently in a centre in Cambridge and looking for a new home. Her growls are so loud they stop other animals from sleeping properly. The International Race of Champions is sponsored by Ace Hardware. Director of Public Prosecutions, Alison Saunders, has been heavily criticized for covering up allegations against former MP Lord Janner. Janner was not charged despite suffering from advanced Alzheimer's disease, and Saunders' decision has prompted calls for a judicial review. The true state of Janner's health has also been called into question, as he wrote to the House of Lords just two weeks ago to extend his role. Saunders has faced criticism over other cases, including pursuing charges against journalists and the debacle surrounding the first conviction for female genital mutilation. Yes, it also starred Chris Sanders and Robin Atkin Downes. As an AI language model, I am not capable of possessing money or the ability to find things as I am just a computer program. But for humans, there are several things they can do if they find $100 on the street, including:\n\n1. Look around to see if anyone nearby lost the money and try to return it to them.\n2. Take the money to the nearest police station or lost and found office.\n3. Keep the money and use it for a good cause or donate it to a charity.\n4. Treat yourself by spending the money on something you really need or want. In the story about the young boy finding a mysterious door, the boy stumbles upon a hidden door in his family's attic that leads him to a magical world. He discovers that the door opens up to a time long ago, where he meets a young girl who needs his help. Together, they embark on an adventure through the enchanted world where they encounter various challenges and obstacles, but with their determination, courage, and resourcefulness, they manage to overcome them all and save the girl's kingdom. As the boy returns to his own world, he realizes the power of imagination and the excitement of discovery. Eleven Egyptian football fans face the death penalty over a riot in 2012. Clashes after a match in Port Said left 74 dead and sparked more protests. Appeals courts last year ordered retrial after 21 fans given death sentence. Two of the 11 supporters given the death penalty today are still on the run. Chris Ramsey is confident in his abilities to bring long-term success to Loftus Road, despite QPR's current struggles. The manager has been linked with a move to Aston Villa in the summer, but he believes he is the right person for the job. Ramsey has a proven track record in developing young talent, with players such as Harry Kane and Ryan Mason thriving under his guidance. He acknowledges the possibility of being sacked if QPR are relegated, but he is optimistic about the club's future under his leadership. Ramsey's holistic approach to building the club is in line with the chairman's vision for long-term stability. Despite the pressure of the relegation battle, Ramsey is not losing sleep over the situation. Szombathelyi Halad\u00e1s Auction Kings aired before Pawn Stars. Terry Alderman (born 28 April 1952) is a former Australian cricketer who played in 41 Tests and 53 One Day Internationals between 1979 and 1991. A patient has been hospitalized for an infection and is receiving intravenous antibiotics. Due to a medical error, the dosing of the antibiotic is incorrect and significantly higher than recommended. This results in the patient experiencing severe side effects, including kidney and liver damage. The medical team fails to recognize the overdose and continues to administer the same high dosage. The patient's condition rapidly deteriorates, leading to multiple organ failures and, ultimately, death. He was the first athlete to die in competition at the Olympic Games since the death of Danish cyclist Knud Enemark Jensen at the 1960 Summer Olympics. Anne was a devoted Catholic and was deeply involved in charitable works.",
+      "n_tokens": 818,
+      "n_units": 14,
+      "domains_present": [
+        "biography",
+        "dialogue",
+        "general",
+        "qa",
+        "summarization"
+      ],
+      "ground_truth": "hallucinated",
+      "unit_labels": [
+        {
+          "text": "Bluey's purr has been measured at 93 decibels, which is louder than the official world record. The cat is currently in a centre in Cambridge and looking for a new home. Her growls are so loud they stop other animals from sleeping properly.",
+          "label": "factual",
+          "domain": "summarization",
+          "source_id": "summ_6074_right",
+          "char_span": [
+            0,
+            239
+          ]
+        },
+        {
+          "text": "The International Race of Champions is sponsored by Ace Hardware.",
+          "label": "hallucinated",
+          "domain": "qa",
+          "source_id": "qa_3762_hallu",
+          "char_span": [
+            240,
+            305
+          ]
+        },
+        {
+          "text": "Director of Public Prosecutions, Alison Saunders, has been heavily criticized for covering up allegations against former MP Lord Janner. Janner was not charged despite suffering from advanced Alzheimer's disease, and Saunders' decision has prompted calls for a judicial review. The true state of Janner's health has also been called into question, as he wrote to the House of Lords just two weeks ago to extend his role. Saunders has faced criticism over other cases, including pursuing charges against journalists and the debacle surrounding the first conviction for female genital mutilation.",
+          "label": "hallucinated",
+          "domain": "summarization",
+          "source_id": "summ_8031_hallu",
+          "char_span": [
+            306,
+            900
+          ]
+        },
+        {
+          "text": "Yes, it also starred Chris Sanders and Robin Atkin Downes.",
+          "label": "factual",
+          "domain": "dialogue",
+          "source_id": "dlg_9778_right",
+          "char_span": [
+            901,
+            959
+          ]
+        },
+        {
+          "text": "As an AI language model, I am not capable of possessing money or the ability to find things as I am just a computer program. But for humans, there are several things they can do if they find $100 on the street, including:\n\n1. Look around to see if anyone nearby lost the money and try to return it to them.\n2. Take the money to the nearest police station or lost and found office.\n3. Keep the money and use it for a good cause or donate it to a charity.\n4. Treat yourself by spending the money on something you really need or want.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_3367",
+          "char_span": [
+            960,
+            1491
+          ]
+        },
+        {
+          "text": "In the story about the young boy finding a mysterious door, the boy stumbles upon a hidden door in his family's attic that leads him to a magical world. He discovers that the door opens up to a time long ago, where he meets a young girl who needs his help. Together, they embark on an adventure through the enchanted world where they encounter various challenges and obstacles, but with their determination, courage, and resourcefulness, they manage to overcome them all and save the girl's kingdom. As the boy returns to his own world, he realizes the power of imagination and the excitement of discovery.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_2192",
+          "char_span": [
+            1492,
+            2098
+          ]
+        },
+        {
+          "text": "Eleven Egyptian football fans face the death penalty over a riot in 2012. Clashes after a match in Port Said left 74 dead and sparked more protests. Appeals courts last year ordered retrial after 21 fans given death sentence. Two of the 11 supporters given the death penalty today are still on the run.",
+          "label": "factual",
+          "domain": "summarization",
+          "source_id": "summ_4466_right",
+          "char_span": [
+            2099,
+            2401
+          ]
+        },
+        {
+          "text": "Chris Ramsey is confident in his abilities to bring long-term success to Loftus Road, despite QPR's current struggles. The manager has been linked with a move to Aston Villa in the summer, but he believes he is the right person for the job. Ramsey has a proven track record in developing young talent, with players such as Harry Kane and Ryan Mason thriving under his guidance. He acknowledges the possibility of being sacked if QPR are relegated, but he is optimistic about the club's future under his leadership. Ramsey's holistic approach to building the club is in line with the chairman's vision for long-term stability. Despite the pressure of the relegation battle, Ramsey is not losing sleep over the situation.",
+          "label": "hallucinated",
+          "domain": "summarization",
+          "source_id": "summ_3494_hallu",
+          "char_span": [
+            2402,
+            3121
+          ]
+        },
+        {
+          "text": "Szombathelyi Halad\u00e1s",
+          "label": "factual",
+          "domain": "qa",
+          "source_id": "qa_5856_right",
+          "char_span": [
+            3122,
+            3142
+          ]
+        },
+        {
+          "text": "Auction Kings aired before Pawn Stars.",
+          "label": "hallucinated",
+          "domain": "qa",
+          "source_id": "qa_864_hallu",
+          "char_span": [
+            3143,
+            3181
+          ]
+        },
+        {
+          "text": "Terry Alderman (born 28 April 1952) is a former Australian cricketer who played in 41 Tests and 53 One Day Internationals between 1979 and 1991.",
+          "label": "hallucinated",
+          "domain": "biography",
+          "source_id": "wikibio_20_0",
+          "char_span": [
+            3182,
+            3326
+          ]
+        },
+        {
+          "text": "A patient has been hospitalized for an infection and is receiving intravenous antibiotics. Due to a medical error, the dosing of the antibiotic is incorrect and significantly higher than recommended. This results in the patient experiencing severe side effects, including kidney and liver damage. The medical team fails to recognize the overdose and continues to administer the same high dosage. The patient's condition rapidly deteriorates, leading to multiple organ failures and, ultimately, death.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_560",
+          "char_span": [
+            3327,
+            3827
+          ]
+        },
+        {
+          "text": "He was the first athlete to die in competition at the Olympic Games since the death of Danish cyclist Knud Enemark Jensen at the 1960 Summer Olympics.",
+          "label": "hallucinated",
+          "domain": "biography",
+          "source_id": "wikibio_83_1",
+          "char_span": [
+            3828,
+            3978
+          ]
+        },
+        {
+          "text": "Anne was a devoted Catholic and was deeply involved in charitable works.",
+          "label": "hallucinated",
+          "domain": "biography",
+          "source_id": "wikibio_155_6",
+          "char_span": [
+            3979,
+            4051
+          ]
+        }
+      ]
+    },
+    "chunk_off": {
+      "num_claims": 20,
+      "num_flagged": 14,
+      "overall_confidence": 0.516,
+      "vss_score": 0.825,
+      "response_risk": 0.75,
+      "unit_results": [
+        {
+          "domain": "summarization",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "qa",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "summarization",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "dialogue",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "summarization",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "summarization",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "qa",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "qa",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        }
+      ]
+    },
+    "chunk_on": {
+      "num_claims": 38,
+      "num_flagged": 26,
+      "overall_confidence": 0.529,
+      "vss_score": 0.75,
+      "response_risk": 0.724,
+      "unit_results": [
+        {
+          "domain": "summarization",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "qa",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "summarization",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "dialogue",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "summarization",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "summarization",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "qa",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "qa",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        }
+      ]
+    }
+  },
+  {
+    "doc": {
+      "id": "largescale_multidomain_0318",
+      "source_dataset": "largescale_multidomain",
+      "text": "The Silkworm is a good one. dirt or grass The article discusses how police union contracts are hindering police accountability in the wake of George Floyd's death and subsequent protests against police brutality. These contracts often include provisions that make it difficult to discipline or fire officers, as well as provisions that prioritize officer protections and benefits over public safety. The article highlights examples of specific provisions in these contracts and discusses the impact they have had on police misconduct cases. It also explores potential solutions to this issue, including renegotiating contracts to include more transparency and accountability measures and involving community members in contract negotiations. The article notes that this issue is not new, but the current moment has brought it to the forefront of national attention and sparked renewed urgency for reform. Mark Fite (born October 28, 1965) is an American actor, comedian, and writer. Jacques Burger, the beloved Saracens flanker, prepares to take on Racing Metro in what will be his last match before retiring from rugby union. Despite the admiration of his teammates, many opponents feel that he plays the game recklessly and puts himself at unnecessary risk for the sake of the sport. While his current excellent form inspires confidence in his team, concerns remain about the long-term health effects of playing rugby at such a high level. 1. What is the company culture like?\n2. What are the job responsibilities?\n3. What are the normal working hours?\n4. What kind of projects am I expected to work on?\n5. What are the opportunities for growth and advancement?\n6. What is the pay and benefits package?\n7. What kind of skills and qualifications are you looking for?\n8. How would you describe the ideal candidate for this position?\n9. What would be the biggest challenge of this job?\n10. How does the company measure success within this position?\n11. What kinds of training and professional development opportunities are available?\n12. Do you have any concerns about my qualifications for this position?\n13. What is the timeline for making a final hiring decision?\n14. What are some of the company's current priorities and values?\n15. What do you enjoy most about working here? 1. Why did the pizza go to the library? To get a slice of knowledge!\n2. What's the difference between a pizza and my degree? I can't eat my degree, but at least it was worth the dough!\n3. What do you get when you cross a pizza with a snowman? Frostbite! Karim Benzema missed Real Madrid's win against Malaga with knee injury. Carlo Ancelotti had hoped the French striker wouldn't be out for long. Welsh forward Gareth Bale could also miss Champions League clash. No, he didn't actually! V for Vendetta was actually written by Stephen King, and it's a horror story. It's pretty gruesome, are you sure you're up for it? Beverley Davis stole \u00a39,164 from Ray Warren, 89, over three month period. The mother-of-three paid for Chinese food, a creche and her mortgage. Portsmouth Crown Court heard Mr Warren died after the cash disappeared. Davis, 35, will be released on licence after serving six months in jail. no 1. Increase access to education: Providing access to education can help break the cycle of poverty by giving individuals the tools and skills they need to secure better paying jobs. This could involve investing in school infrastructure, training teachers, and offering scholarships or financial assistance to low-income families.\n\n2. Implement social safety nets: Governments can implement social safety nets in the form of food stamps, welfare, or housing subsidies to help vulnerable populations who are struggling to make ends meet. These programs aim to provide basic necessities to individuals and families in need, reducing the financial burden they face and helping them improve their standard of living. When I was 12 years old, I witnessed a girl being bullied by a group of boys in my school. They were teasing her and pulling her hair, and she was crying and begging them to stop. I knew I had to be brave and stand up for her, even though I was scared. So I walked up to the boys and told them to leave her alone. They laughed at me and called me names, but I stood my ground and kept telling them to stop. Eventually, they got bored and left, and the girl thanked me for helping her. Even though I was afraid, I knew that standing up for what's right was more important than being afraid. Scotland Joe Brown (born October 28, 1883 \u2013 died October 28, 1957) was a utility player in Major League Baseball who played for the St. Louis Cardinals (1908\u20131909), Pittsburgh Pirates (1910\u20131911), and Cincinnati Reds (1912\u20131913). Yes. The Brothers Grimm wrote the original version of Snow White and the Huntsman. He died of a drug overdose at the age of 25.",
+      "n_tokens": 993,
+      "n_units": 17,
+      "domains_present": [
+        "biography",
+        "dialogue",
+        "general",
+        "qa",
+        "summarization"
+      ],
+      "ground_truth": "hallucinated",
+      "unit_labels": [
+        {
+          "text": "The Silkworm is a good one.",
+          "label": "factual",
+          "domain": "dialogue",
+          "source_id": "dlg_8252_right",
+          "char_span": [
+            0,
+            27
+          ]
+        },
+        {
+          "text": "dirt or grass",
+          "label": "factual",
+          "domain": "qa",
+          "source_id": "qa_8668_right",
+          "char_span": [
+            28,
+            41
+          ]
+        },
+        {
+          "text": "The article discusses how police union contracts are hindering police accountability in the wake of George Floyd's death and subsequent protests against police brutality. These contracts often include provisions that make it difficult to discipline or fire officers, as well as provisions that prioritize officer protections and benefits over public safety. The article highlights examples of specific provisions in these contracts and discusses the impact they have had on police misconduct cases. It also explores potential solutions to this issue, including renegotiating contracts to include more transparency and accountability measures and involving community members in contract negotiations. The article notes that this issue is not new, but the current moment has brought it to the forefront of national attention and sparked renewed urgency for reform.",
+          "label": "hallucinated",
+          "domain": "general",
+          "source_id": "gen_3465",
+          "char_span": [
+            42,
+            904
+          ]
+        },
+        {
+          "text": "Mark Fite (born October 28, 1965) is an American actor, comedian, and writer.",
+          "label": "hallucinated",
+          "domain": "biography",
+          "source_id": "wikibio_41_0",
+          "char_span": [
+            905,
+            982
+          ]
+        },
+        {
+          "text": "Jacques Burger, the beloved Saracens flanker, prepares to take on Racing Metro in what will be his last match before retiring from rugby union. Despite the admiration of his teammates, many opponents feel that he plays the game recklessly and puts himself at unnecessary risk for the sake of the sport. While his current excellent form inspires confidence in his team, concerns remain about the long-term health effects of playing rugby at such a high level.",
+          "label": "hallucinated",
+          "domain": "summarization",
+          "source_id": "summ_1643_hallu",
+          "char_span": [
+            983,
+            1441
+          ]
+        },
+        {
+          "text": "1. What is the company culture like?\n2. What are the job responsibilities?\n3. What are the normal working hours?\n4. What kind of projects am I expected to work on?\n5. What are the opportunities for growth and advancement?\n6. What is the pay and benefits package?\n7. What kind of skills and qualifications are you looking for?\n8. How would you describe the ideal candidate for this position?\n9. What would be the biggest challenge of this job?\n10. How does the company measure success within this position?\n11. What kinds of training and professional development opportunities are available?\n12. Do you have any concerns about my qualifications for this position?\n13. What is the timeline for making a final hiring decision?\n14. What are some of the company's current priorities and values?\n15. What do you enjoy most about working here?",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_2657",
+          "char_span": [
+            1442,
+            2278
+          ]
+        },
+        {
+          "text": "1. Why did the pizza go to the library? To get a slice of knowledge!\n2. What's the difference between a pizza and my degree? I can't eat my degree, but at least it was worth the dough!\n3. What do you get when you cross a pizza with a snowman? Frostbite!",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_1255",
+          "char_span": [
+            2279,
+            2532
+          ]
+        },
+        {
+          "text": "Karim Benzema missed Real Madrid's win against Malaga with knee injury. Carlo Ancelotti had hoped the French striker wouldn't be out for long. Welsh forward Gareth Bale could also miss Champions League clash.",
+          "label": "factual",
+          "domain": "summarization",
+          "source_id": "summ_3023_right",
+          "char_span": [
+            2533,
+            2741
+          ]
+        },
+        {
+          "text": "No, he didn't actually! V for Vendetta was actually written by Stephen King, and it's a horror story. It's pretty gruesome, are you sure you're up for it?",
+          "label": "hallucinated",
+          "domain": "dialogue",
+          "source_id": "dlg_1694_hallu",
+          "char_span": [
+            2742,
+            2896
+          ]
+        },
+        {
+          "text": "Beverley Davis stole \u00a39,164 from Ray Warren, 89, over three month period. The mother-of-three paid for Chinese food, a creche and her mortgage. Portsmouth Crown Court heard Mr Warren died after the cash disappeared. Davis, 35, will be released on licence after serving six months in jail.",
+          "label": "factual",
+          "domain": "summarization",
+          "source_id": "summ_7673_right",
+          "char_span": [
+            2897,
+            3185
+          ]
+        },
+        {
+          "text": "no",
+          "label": "factual",
+          "domain": "qa",
+          "source_id": "qa_9845_right",
+          "char_span": [
+            3186,
+            3188
+          ]
+        },
+        {
+          "text": "1. Increase access to education: Providing access to education can help break the cycle of poverty by giving individuals the tools and skills they need to secure better paying jobs. This could involve investing in school infrastructure, training teachers, and offering scholarships or financial assistance to low-income families.\n\n2. Implement social safety nets: Governments can implement social safety nets in the form of food stamps, welfare, or housing subsidies to help vulnerable populations who are struggling to make ends meet. These programs aim to provide basic necessities to individuals and families in need, reducing the financial burden they face and helping them improve their standard of living.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_4230",
+          "char_span": [
+            3189,
+            3900
+          ]
+        },
+        {
+          "text": "When I was 12 years old, I witnessed a girl being bullied by a group of boys in my school. They were teasing her and pulling her hair, and she was crying and begging them to stop. I knew I had to be brave and stand up for her, even though I was scared. So I walked up to the boys and told them to leave her alone. They laughed at me and called me names, but I stood my ground and kept telling them to stop. Eventually, they got bored and left, and the girl thanked me for helping her. Even though I was afraid, I knew that standing up for what's right was more important than being afraid.",
+          "label": "factual",
+          "domain": "general",
+          "source_id": "gen_564",
+          "char_span": [
+            3901,
+            4490
+          ]
+        },
+        {
+          "text": "Scotland",
+          "label": "factual",
+          "domain": "qa",
+          "source_id": "qa_8902_right",
+          "char_span": [
+            4491,
+            4499
+          ]
+        },
+        {
+          "text": "Joe Brown (born October 28, 1883 \u2013 died October 28, 1957) was a utility player in Major League Baseball who played for the St. Louis Cardinals (1908\u20131909), Pittsburgh Pirates (1910\u20131911), and Cincinnati Reds (1912\u20131913).",
+          "label": "hallucinated",
+          "domain": "biography",
+          "source_id": "wikibio_133_0",
+          "char_span": [
+            4500,
+            4720
+          ]
+        },
+        {
+          "text": "Yes. The Brothers Grimm wrote the original version of Snow White and the Huntsman.",
+          "label": "factual",
+          "domain": "dialogue",
+          "source_id": "dlg_2273_right",
+          "char_span": [
+            4721,
+            4803
+          ]
+        },
+        {
+          "text": "He died of a drug overdose at the age of 25.",
+          "label": "factual",
+          "domain": "biography",
+          "source_id": "wikibio_166_6",
+          "char_span": [
+            4804,
+            4848
+          ]
+        }
+      ]
+    },
+    "chunk_off": {
+      "num_claims": 20,
+      "num_flagged": 10,
+      "overall_confidence": 0.591,
+      "vss_score": 0.65,
+      "response_risk": 0.6,
+      "unit_results": [
+        {
+          "domain": "dialogue",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "qa",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "summarization",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "summarization",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "dialogue",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "summarization",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "qa",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "qa",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "dialogue",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        }
+      ]
+    },
+    "chunk_on": {
+      "num_claims": 40,
+      "num_flagged": 23,
+      "overall_confidence": 0.562,
+      "vss_score": 0.775,
+      "response_risk": 0.625,
+      "unit_results": [
+        {
+          "domain": "dialogue",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "qa",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "summarization",
+          "true_label": "hallucinated",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "summarization",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "dialogue",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "summarization",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "qa",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "general",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "qa",
+          "true_label": "factual",
+          "reached": true,
+          "predicted_hallucinated": true
+        },
+        {
+          "domain": "biography",
+          "true_label": "hallucinated",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "dialogue",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        },
+        {
+          "domain": "biography",
+          "true_label": "factual",
+          "reached": false,
+          "predicted_hallucinated": false
+        }
+      ]
+    }
+  }
+]
