@@ -95,6 +95,28 @@ async def test_decompose_invalid_claim_type_defaults_to_factual() -> None:
 
 
 @pytest.mark.asyncio
+async def test_decompose_sanitizes_inverted_source_span() -> None:
+    """An LLM-provided source_span with start > end must be reordered and
+    clamped, not stored as-is (would silently slice to '' downstream)."""
+    payload = json.dumps({
+        "claims": [{"text": "Reversed span claim.", "claim_type": "factual", "source_span": [50, 10]}]
+    })
+    decomposer = ClaimDecomposer(MockProvider(response=payload), max_claims=5)
+    claims = await decomposer.decompose("x" * 100)
+    assert claims[0].source_span == (10, 50)
+
+
+@pytest.mark.asyncio
+async def test_decompose_clamps_out_of_bounds_source_span() -> None:
+    payload = json.dumps({
+        "claims": [{"text": "Overflowing span claim.", "claim_type": "factual", "source_span": [5, 500]}]
+    })
+    decomposer = ClaimDecomposer(MockProvider(response=payload), max_claims=5)
+    claims = await decomposer.decompose("x" * 20)
+    assert claims[0].source_span == (5, 20)
+
+
+@pytest.mark.asyncio
 async def test_decompose_skips_malformed_items() -> None:
     payload = json.dumps({
         "claims": [
@@ -206,11 +228,12 @@ async def test_cross_checker_degrades_on_bad_json() -> None:
 # ConfidenceAggregator
 # ===========================================================================
 
-def _steps(claim_text: str, verdicts: list[str]) -> list[VerificationStep]:
+def _steps(claim: Claim, verdicts: list[str]) -> list[VerificationStep]:
     return [
         VerificationStep(
+            claim_id=claim.claim_id,
             depth=i,
-            claim_text=claim_text,
+            claim_text=claim.text,
             verdict=v,  # type: ignore[arg-type]
             reasoning="",
             confidence_delta=0.1,
@@ -222,7 +245,7 @@ def _steps(claim_text: str, verdicts: list[str]) -> list[VerificationStep]:
 def test_aggregator_stable_supported_high_confidence() -> None:
     agg = ConfidenceAggregator(confidence_threshold=0.4)
     claim = _claim("Paris is in France.")
-    steps = _steps("Paris is in France.", ["supported", "supported", "supported"])
+    steps = _steps(claim, ["supported", "supported", "supported"])
     updated, overall, vss = agg.aggregate([claim], steps)
     assert updated[0].confidence > 0.5
     assert updated[0].vss_score == 1.0
@@ -233,7 +256,7 @@ def test_aggregator_stable_supported_high_confidence() -> None:
 def test_aggregator_flipping_verdicts_low_vss() -> None:
     agg = ConfidenceAggregator(confidence_threshold=0.5)
     claim = _claim("Claim X.")
-    steps = _steps("Claim X.", ["supported", "contradicted", "supported"])
+    steps = _steps(claim, ["supported", "contradicted", "supported"])
     updated, _, vss = agg.aggregate([claim], steps)
     assert updated[0].flip_count == 2
     assert updated[0].vss_score < 1.0
@@ -242,7 +265,7 @@ def test_aggregator_flipping_verdicts_low_vss() -> None:
 def test_aggregator_contradicted_flags_claim() -> None:
     agg = ConfidenceAggregator(confidence_threshold=0.5)
     claim = _claim("The sky is green.")
-    steps = _steps("The sky is green.", ["contradicted", "contradicted"])
+    steps = _steps(claim, ["contradicted", "contradicted"])
     updated, _, _ = agg.aggregate([claim], steps)
     assert updated[0].flagged is True
 
@@ -256,27 +279,43 @@ def test_aggregator_no_steps_flags_claim() -> None:
 
 def test_aggregator_overall_confidence_average() -> None:
     agg = ConfidenceAggregator(confidence_threshold=0.1)
-    claims = [_claim("A."), _claim("B.")]
-    steps = _steps("A.", ["supported", "supported"]) + _steps("B.", ["supported", "supported"])
+    claim_a, claim_b = _claim("A."), _claim("B.")
+    claims = [claim_a, claim_b]
+    steps = _steps(claim_a, ["supported", "supported"]) + _steps(claim_b, ["supported", "supported"])
     _, overall, _ = agg.aggregate(claims, steps)
     assert 0.0 <= overall <= 1.0
 
 
 def test_aggregator_vss_average_across_claims() -> None:
     agg = ConfidenceAggregator(confidence_threshold=0.1)
-    claims = [_claim("A."), _claim("B.")]
+    claim_a, claim_b = _claim("A."), _claim("B.")
+    claims = [claim_a, claim_b]
     # A is stable, B flips
-    steps = _steps("A.", ["supported", "supported"]) + _steps("B.", ["supported", "contradicted"])
+    steps = _steps(claim_a, ["supported", "supported"]) + _steps(claim_b, ["supported", "contradicted"])
     _, _, vss = agg.aggregate(claims, steps)
     assert 0.0 < vss < 1.0
+
+
+def test_aggregator_distinguishes_claims_with_identical_text() -> None:
+    """Two distinct claims sharing identical text must not have their steps merged."""
+    agg = ConfidenceAggregator(confidence_threshold=0.5)
+    claim_a = _claim("Paris is the capital.")
+    claim_b = _claim("Paris is the capital.")
+    assert claim_a.claim_id != claim_b.claim_id
+    steps = _steps(claim_a, ["supported", "supported"]) + _steps(claim_b, ["contradicted", "contradicted"])
+    updated, _, _ = agg.aggregate([claim_a, claim_b], steps)
+    by_id = {c.claim_id: c for c in updated}
+    assert by_id[claim_a.claim_id].flagged is False
+    assert by_id[claim_b.claim_id].flagged is True
 
 
 def test_aggregator_cross_check_included() -> None:
     agg = ConfidenceAggregator(confidence_threshold=0.5)
     claim = _claim("Paris is in France.")
-    self_steps = _steps("Paris is in France.", ["supported", "supported"])
+    self_steps = _steps(claim, ["supported", "supported"])
     cross = [
         VerificationStep(
+            claim_id=claim.claim_id,
             depth=-1,
             claim_text="Paris is in France.",
             verdict="supported",
@@ -299,7 +338,7 @@ def test_dual_signal_confidence_only_flags() -> None:
     agg = ConfidenceAggregator(confidence_threshold=0.5, vss_threshold=0.3)
     claim = _claim("The sky is green.")
     # All contradicted → stable (high VSS), but low confidence
-    steps = _steps("The sky is green.", ["contradicted", "contradicted"])
+    steps = _steps(claim, ["contradicted", "contradicted"])
     updated, _, _ = agg.aggregate([claim], steps)
     assert updated[0].flagged is True
     assert "confidence" in updated[0].verification_notes
@@ -310,7 +349,7 @@ def test_dual_signal_vss_only_flags() -> None:
     agg = ConfidenceAggregator(confidence_threshold=0.1, vss_threshold=0.9)
     claim = _claim("Some claim.")
     # Flipping → low VSS
-    steps = _steps("Some claim.", ["supported", "contradicted"])
+    steps = _steps(claim, ["supported", "contradicted"])
     updated, _, _ = agg.aggregate([claim], steps)
     assert updated[0].flagged is True
     assert "vss" in updated[0].verification_notes
@@ -320,7 +359,7 @@ def test_dual_signal_both_flags() -> None:
     """Claim triggering both signals gets flag_reason='both'."""
     agg = ConfidenceAggregator(confidence_threshold=0.9, vss_threshold=0.9)
     claim = _claim("Uncertain claim.")
-    steps = _steps("Uncertain claim.", ["uncertain", "contradicted"])
+    steps = _steps(claim, ["uncertain", "contradicted"])
     updated, _, _ = agg.aggregate([claim], steps)
     assert updated[0].flagged is True
     assert "both" in updated[0].verification_notes
@@ -330,7 +369,7 @@ def test_dual_signal_passes_when_both_ok() -> None:
     """Claim with high confidence and high VSS is NOT flagged."""
     agg = ConfidenceAggregator(confidence_threshold=0.5, vss_threshold=0.5)
     claim = _claim("Paris is the capital of France.")
-    steps = _steps("Paris is the capital of France.", ["supported", "supported"])
+    steps = _steps(claim, ["supported", "supported"])
     updated, _, _ = agg.aggregate([claim], steps)
     assert updated[0].flagged is False
 
@@ -339,6 +378,6 @@ def test_dual_signal_flag_reason_in_notes() -> None:
     """flag= prefix appears in verification_notes when flagged."""
     agg = ConfidenceAggregator(confidence_threshold=0.5, vss_threshold=0.5)
     claim = _claim("Bad claim.")
-    steps = _steps("Bad claim.", ["contradicted", "contradicted"])
+    steps = _steps(claim, ["contradicted", "contradicted"])
     updated, _, _ = agg.aggregate([claim], steps)
     assert "flag=" in updated[0].verification_notes

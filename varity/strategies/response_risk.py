@@ -44,13 +44,15 @@ def response_risk(claims: list[Claim], steps: list[VerificationStep]) -> tuple[l
         Tuple of (claims with ``risk`` set, response risk in [0, 1]). Claims without any vote keep ``risk=0.0`` and are
         excluded from the mean. The response risk is 0.0 when no claim has a vote.
     """
+    # Keyed by claim_id, not claim_text — see confidence.py for why text is
+    # not a safe join key once documents can contain repeated phrasing.
     by_claim: dict[str, list[VerificationStep]] = {}
     for step in steps:
-        by_claim.setdefault(step.claim_text, []).append(step)
+        by_claim.setdefault(step.claim_id, []).append(step)
     scored: list[Claim] = []
     risks: list[float] = []
     for claim in claims:
-        r = claim_risk(by_claim.get(claim.text, []))
+        r = claim_risk(by_claim.get(claim.claim_id, []))
         if r is None:
             scored.append(claim)
             continue

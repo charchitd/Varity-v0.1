@@ -30,6 +30,13 @@ def test_claim_vss_score_clamped() -> None:
         Claim(text="x", claim_type="factual", source_span=(0, 1), vss_score=1.5)
 
 
+def test_claim_id_auto_generated_and_unique() -> None:
+    a = Claim(text="same text", claim_type="factual", source_span=(0, 1))
+    b = Claim(text="same text", claim_type="factual", source_span=(0, 1))
+    assert a.claim_id and b.claim_id
+    assert a.claim_id != b.claim_id
+
+
 # ---------------------------------------------------------------------------
 # VerificationStep
 # ---------------------------------------------------------------------------
@@ -78,6 +85,7 @@ def test_check_result_defaults() -> None:
     )
     assert result.corrected_response is None
     assert result.token_usage == {}
+    assert result.section_risks == []
 
 
 def test_check_result_confidence_clamped() -> None:
@@ -127,3 +135,10 @@ def test_varity_config_invalid_strategy() -> None:
 def test_varity_config_depth_bounds() -> None:
     with pytest.raises(ValidationError):
         VarityConfig(depth=10)
+
+
+def test_varity_config_chunking_defaults() -> None:
+    cfg = VarityConfig()
+    assert cfg.chunk_threshold_tokens == 800
+    assert cfg.chunk_size_tokens == 500
+    assert cfg.chunk_overlap_tokens == 50

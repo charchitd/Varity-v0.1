@@ -77,23 +77,27 @@ class ConfidenceAggregator:
             - overall_confidence (float in [0, 1]).
             - vss_score (float in [0, 1], average across claims).
         """
-        # Build lookup: claim_text → list of depth-sorted self-verify steps
+        # Build lookup: claim_id → list of depth-sorted self-verify steps.
+        # Keyed by claim_id, not claim_text: a long document can contain two
+        # distinct claims with identical or near-identical text (a repeated
+        # name or date), and keying by text would silently merge their
+        # verification steps together.
         self_steps: dict[str, list[VerificationStep]] = {}
         for step in verification_chain:
             if step.depth >= 0:
-                self_steps.setdefault(step.claim_text, []).append(step)
+                self_steps.setdefault(step.claim_id, []).append(step)
         for steps in self_steps.values():
             steps.sort(key=lambda s: s.depth)
 
-        # Build lookup: claim_text → cross-check step
+        # Build lookup: claim_id → cross-check step
         cross_map: dict[str, VerificationStep] = {}
         for step in (cross_check_steps or []):
-            cross_map[step.claim_text] = step
+            cross_map[step.claim_id] = step
 
         updated: list[Claim] = []
         for claim in claims:
-            steps = self_steps.get(claim.text, [])
-            cross = cross_map.get(claim.text)
+            steps = self_steps.get(claim.claim_id, [])
+            cross = cross_map.get(claim.claim_id)
             scored = self._score_claim(claim, steps, cross)
             updated.append(scored)
 

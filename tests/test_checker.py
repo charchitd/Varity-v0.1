@@ -8,8 +8,9 @@ import pytest
 
 from varity import Varity, VarityConfig
 from varity.checker import RecursiveChecker
-from varity.models import CheckResult
+from varity.models import CheckResult, Claim
 from varity.providers.base import BaseLLMProvider
+from varity.strategies.chunking import Chunk
 
 
 # ---------------------------------------------------------------------------
@@ -193,6 +194,91 @@ async def test_token_usage_populated() -> None:
         result.token_usage["total_tokens"]
         == result.token_usage["prompt_tokens"] + result.token_usage["completion_tokens"]
     )
+
+
+# ===========================================================================
+# Long-document chunking (v0.3.0)
+# ===========================================================================
+
+@pytest.mark.asyncio
+async def test_long_document_is_chunked_and_not_capped_at_max_claims() -> None:
+    """A long response with a low chunk threshold decomposes per-chunk, not globally."""
+    text = "\n\n".join(f"Paragraph {i} states fact {i} about the topic." for i in range(40))
+    # Force chunking on this input: threshold well below its real token count.
+    config = VarityConfig(
+        depth=0,
+        strategy="quick",
+        max_claims=1,  # per-chunk cap — would cap the whole doc at 1 claim pre-v0.3
+        chunk_threshold_tokens=100,
+        chunk_size_tokens=50,
+        chunk_overlap_tokens=5,
+    )
+
+    # One decompose-shaped response per chunk (max_claims=1 each), then plenty
+    # of verify-shaped responses for whatever claims result.
+    responses = [_decompose_payload(1) for _ in range(20)]
+    responses += [_verify_payload("supported") for _ in range(100)]
+    provider = _MultiResponseProvider(responses)
+
+    checker = RecursiveChecker(provider, config)
+    result = await checker.run(text)
+
+    # With max_claims=1 applied per chunk instead of globally, a multi-chunk
+    # document must be able to exceed the old global cap.
+    assert len(result.claims) > 1
+    assert len(result.section_risks) > 0
+
+
+def _claim_at(text: str, start: int, end: int, risk: float = 0.0, flagged: bool = False) -> Claim:
+    c = Claim(text=text, claim_type="factual", source_span=(start, end))
+    c.risk = risk
+    c.flagged = flagged
+    return c
+
+
+def test_dedupe_overlapping_claims_drops_near_identical_overlap_duplicate() -> None:
+    """A claim decomposed twice from a chunk-overlap region must be merged, not double-counted."""
+    kept = RecursiveChecker._dedupe_overlapping_claims(
+        [
+            _claim_at("Marie Curie discovered radium.", 100, 131),
+            _claim_at("Marie Curie discovered radium", 102, 132),  # same sentence, 2nd chunk's call
+            _claim_at("Marie Curie also discovered polonium.", 200, 238),  # distinct, no overlap
+        ]
+    )
+    assert len(kept) == 2
+    assert kept[0].text == "Marie Curie discovered radium."
+    assert kept[1].text == "Marie Curie also discovered polonium."
+
+
+def test_dedupe_overlapping_claims_keeps_distinct_non_overlapping_claims() -> None:
+    kept = RecursiveChecker._dedupe_overlapping_claims(
+        [_claim_at("Fact one.", 0, 9), _claim_at("Fact two.", 50, 59)]
+    )
+    assert len(kept) == 2
+
+
+def test_compute_section_risks_does_not_double_count_claim_in_overlap_region() -> None:
+    """A claim whose span starts inside the overlap between two chunks must
+    be assigned to exactly one section, not counted toward both."""
+    chunks = [
+        Chunk(index=0, text="a", start=0, end=120),
+        Chunk(index=1, text="b", start=100, end=220),  # overlaps chunk 0 by [100,120)
+    ]
+    # This claim's start (110) falls inside BOTH chunk ranges.
+    overlap_claim = _claim_at("Shared claim.", 110, 125, risk=1.0, flagged=True)
+    sections = RecursiveChecker._compute_section_risks(chunks, [overlap_claim])
+
+    total_claim_ids = sections[0].claim_ids + sections[1].claim_ids
+    assert total_claim_ids.count(overlap_claim.claim_id) == 1
+
+
+@pytest.mark.asyncio
+async def test_short_response_has_no_section_risks() -> None:
+    """Short text never triggers chunking; section_risks stays empty (no behavior change)."""
+    provider = _make_provider(n_claims=2)
+    checker = RecursiveChecker(provider, VarityConfig(depth=1, strategy="quick"))
+    result = await checker.run("Some short response text.")
+    assert result.section_risks == []
 
 
 @pytest.mark.asyncio
