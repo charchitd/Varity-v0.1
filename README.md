@@ -39,29 +39,9 @@ parallel, and stitches the results back together with stable claim IDs and
 section-aware risk scoring — so a 10-page document gets the same rigor as a
 one-line answer, without you writing a single line of chunking logic yourself.
 
-```text
-   Long document (any size)
-            │
-            ▼
-   ┌─────────────────────────────┐
-   │   Overlapping Chunk Splitter │   ← new in v0.3.0
-   └───────────┬─────────────────┘
-               │  parallel, asyncio.gather
-      ┌────────┼────────┬────────┐
-      ▼        ▼        ▼        ▼
-   ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐
-   │Chunk1│ │Chunk2│ │Chunk3│ │ChunkN│   ← each chunk runs the full
-   └───┬──┘ └───┬──┘ └───┬──┘ └───┬──┘     5-stage Varity pipeline
-       │        │        │        │
-       ▼        ▼        ▼        ▼
-   ┌─────────────────────────────────┐
-   │  Dedupe overlap + stable claim   │   ← no double-counted claims
-   │  IDs + exclusive section assign  │     at chunk boundaries
-   └───────────────┬─────────────────┘
-                    ▼
-        Unified CheckResult, with
-        section-level risk attribution
-```
+<div align="center">
+  <img src="https://raw.githubusercontent.com/charchitd/Varity-v0.1/main/docs/assets/longdoc_architecture.svg" alt="Varity v0.3.0 long-document chunked architecture diagram" width="100%">
+</div>
 
 **Result: ~1.7x more claims caught (recall) with zero precision loss**,
 validated on real multi-domain documents at both n=40 and n=80 (see
