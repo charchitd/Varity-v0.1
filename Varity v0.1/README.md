@@ -1,268 +1,145 @@
-<div align="center">
-  <h1>Varity v0.1</h1>
-  <p><em>Recursive Self-Checking for LLM Hallucination Reduction</em></p>
-  
-  [![PyPI - Version](https://img.shields.io/pypi/v/varity.svg)](https://pypi.org/project/varity/)
-  [![Python Versions](https://img.shields.io/pypi/pyversions/varity.svg)](https://pypi.org/project/varity/)
-  [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-  [![CI](https://github.com/charchitd/Varity-v0.1/actions/workflows/ci.yml/badge.svg)](https://github.com/charchitd/Varity-v0.1/actions/workflows/ci.yml)
-  [![Landing Page](https://img.shields.io/badge/UI-Interactive_Demo-00e5ff.svg)](https://charchitd.github.io/Varity-v0.1/)
-  [![Type Checked](https://img.shields.io/badge/mypy-strict-success.svg)](#)
-  [![Code Style: Ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](#)
-</div>
+# Varity v0.1 — Recursive Self-Checking for LLM Hallucination Reduction
 
-<div align="center">
-  <img src="docs/assets/ui-flag.png" alt="Varity Interactive Simulator Interface Layout" width="100%">
-</div>
+Varity is a Python library (`pip install varity`) that takes any LLM response, decomposes it
+into atomic claims, recursively verifies each claim using the LLM itself, and returns
+confidence scores with auto-corrections. Its novel contribution is the **Verdict Stability
+Score (VSS)** — using verdict flips across recursive verification depths as a hallucination
+signal.
+
+This folder is the **v0.1 line** of the project: the original recursive-VSS pipeline and its
+diagnostic benchmarking, before the v0.3 long-document rearchitecture. It is kept as a
+snapshot of the `v0.1.1` release tag.
+
+> Looking for the current release? See [`../Varity v0.3/`](../Varity%20v0.3/README.md).
 
 ---
-# Overview
 
-**🚀 Try the Interactive BYOK Simulator / Landing Page locally via [`docs/index.html`](docs/index.html) or live at [Varity UI](https://charchitd.github.io/Varity-v0.1/)**
+## Spec
 
-**📖 Read the Architectural Whitepaper:** Dive into the mathematical models behind the Verdict Stability Score (VSS) and Recursive Interrogation at [`docs/CONCEPTS.md`](docs/CONCEPTS.md).
-
-**Varity** is a lightweight, zero-dependency Python library designed to natively mitigate Large Language Model (LLM) hallucinations. It operates by systematically decomposing generated responses into atomic claims, recursively verifying each claim across iterative context depths, and computing a **Verdict Stability Score (VSS)**.
-
-Unlike traditional single-pass evaluation frameworks, Varity asserts that hallucinatory or uncertain generations are mathematically unstable. By challenging the LLM to verify its own sub-claims recursively, unstable claims will "flip" their verdicts under analytical pressure. Varity measures these algorithmic flips to calculate rigorous confidence bounds.
-
-### Key Capabilities
-
-- **Recursive Verification (Depth N):** Stresses the model to re-evaluate claims repeatedly to track verdict stability.
-- **Verdict Stability Score (VSS):** A mathematical metric bounding the resilience of an LLM generation against self-contradiction.
-- **Provider Agnostic (BYOK):** Supports Anthropic, OpenAI, and Google Gemini via raw HTTP integrations, ensuring zero telemetry and guaranteeing Bring-Your-Own-Key data sovereignty.
-- **Graceful Degradation:** Safely handles upstream provider rate limits (`HTTP 429`) and degradation faults without interrupting the execution pipeline.
-## Why Varity?
-
-| Problem | Varity's Approach |
-|---|---|
-| Single-pass fact-checking misses nuanced errors | Recursive depth-N verification exposes instability |
-| External knowledge bases go stale | Uses the LLM's own parametric knowledge as the oracle |
-| Heavy SDK dependencies increase attack surface | Zero vendor SDKs — raw `httpx` only |
-| API keys leak through telemetry | Strict BYOK — keys are never logged, cached, or transmitted beyond the provider endpoint |
-
-## Installation
-
-```bash
-pip install varity
+### Pipeline
+```
+response text
+   │
+   ▼
+ClaimDecomposer      → list of typed atomic Claims
+   │
+   ▼
+SelfVerifier          → verify each claim at recursion depth 0..N
+   │
+   ▼
+CrossChecker          → independent second opinion (different prompt)
+   │
+   ▼
+ConfidenceAggregator  → Bayesian scoring + VSS (verdict stability)
+   │
+   ▼
+Correction generator  → rewrite flagged claims
 ```
 
-Requires **Python 3.9+**. Core dependencies: `pydantic>=2.0`, `httpx>=0.25`, `tiktoken>=0.5`.
+**Verdict Stability Score (VSS):** the key metric is `flip_count` — how many times a claim's
+verdict changes across recursion depths. High flip count ⇒ unstable ⇒ likely hallucinated.
 
-## Supported Providers
-
-| Provider | Default Model | Free Tier |
-|---|---|---|
-| **Google Gemini** | `gemini-2.0-flash` | Yes |
-| **Anthropic Claude** | `claude-sonnet-4-20250514` | No (credits required) |
-| **OpenAI** | `gpt-4o-mini` | No (credits required) |
-
-All providers are accessed via direct HTTP — no `google-generativeai`, `anthropic`, or
-`openai` SDK packages are required.
-
-## Quick Start
-
-### 1. Set your API key
-
-```bash
-# Option A: Environment variable
-export VARITY_PROVIDER="gemini"
-export VARITY_API_KEY="your-api-key"
-
-# Option B: Create a .env file in your project root
-echo 'VARITY_PROVIDER=gemini' > .env
-echo 'VARITY_API_KEY=your-api-key' >> .env
+### Package layout
+```
+varity/
+├── __init__.py          # Public API: Varity class, __version__ (0.1.1)
+├── checker.py            # RecursiveChecker: main pipeline orchestrator
+├── strategies/
+│   ├── claim_decompose.py   # Response → list[Claim]
+│   ├── self_verify.py       # Recursive depth-N verification loop
+│   ├── cross_check.py       # Independent second-opinion check
+│   └── confidence.py        # Bayesian scoring + VSS calculation
+├── providers/
+│   ├── base.py            # BaseLLMProvider ABC
+│   ├── anthropic.py        # Claude via user's API key (httpx)
+│   ├── openai.py            # GPT via user's API key (httpx)
+│   └── gemini.py            # Gemini via user's API key (httpx)
+├── models.py             # Pydantic v2: Claim, CheckResult, VerificationStep, VarityConfig
+├── prompts.py             # All prompt templates as string constants
+├── exceptions.py          # VarityError, ProviderError, DecompositionError, etc.
+├── cli.py                   # CLI entry point: varity check / varity demo / varity batch
+└── utils.py                # Retry decorator, token counter, cost estimator, logging
 ```
 
-### 2. Verify a response programmatically
-
+### API
 ```python
-import asyncio
 from varity import Varity, VarityConfig
 from varity.providers import get_provider
 
-async def main():
-    provider = get_provider("gemini", api_key="your-api-key")
-    config = VarityConfig(depth=1, confidence_threshold=0.6)
-    varity = Varity(provider=provider, config=config)
+provider = get_provider("anthropic", api_key="sk-ant-...")
+varity = Varity(provider)
 
-    result = await varity.acheck(
-        "The Eiffel Tower is 10,000 feet tall and was completed in 1887."
-    )
-
-    print(f"Confidence : {result.overall_confidence:.2f}")
-    print(f"VSS        : {result.vss_score:.2f}")
-    print(f"Claims     : {len(result.claims)}")
-    print(f"Flagged    : {len(result.flagged_claims)}")
-
-    for claim in result.flagged_claims:
-        print(f"  [FLAGGED] {claim.text}")
-        print(f"            verdict={claim.verdict}, vss={claim.vss_score:.2f}")
-
-    if result.corrected_response:
-        print(f"\nCorrected  : {result.corrected_response}")
-
-    await provider.close()
-
-asyncio.run(main())
+result = varity.check("The Eiffel Tower was built in 1887.")
+print(result.overall_confidence, result.vss_score)
 ```
+- `Varity(provider, config=None)` — no `cross_provider` argument yet (added in v0.3).
+- Sync `check()` / async `acheck()`.
+- **BYOK** — you supply the API key directly to the provider; Varity never stores, logs,
+  caches, or transmits it anywhere except the direct API call.
 
-### 3. Use the CLI
+### Tech stack
+Python ≥3.9 · Pydantic ≥2.0 · httpx ≥0.25 · tiktoken ≥0.5 — no provider SDKs, no heavy
+frameworks.
 
-```text
- __      __        _ _         
- \ \    / /       (_) |        
-  \ \  / /_ _ _ __ _| |_ _   _ 
-   \ \/ / _` | '__| | __| | | |
-    \  / (_| | |  | | |_| |_| |
-     \/ \__,_|_|  |_|\__|\__, |  v0.1
-                          __/ |
-                         |___/ 
-```
-
+### Commands
 ```bash
-# Single-text evaluation
-varity check "Einstein won the Nobel Prize for Relativity." --provider gemini
-
-# Batch processing from JSONL
-varity batch input.jsonl output.jsonl --provider openai
-
-# Interactive demo
-varity demo
-```
-
-### CI/CD Integration
-
-Varity is designed to be easily integrated into CI/CD pipelines to enforce hallucination checks on generated outputs before deployment.
-
-#### Example: GitHub Actions
-
-Create a `.github/workflows/varity-check.yml` file:
-
-```yaml
-name: Varity Hallucination Check
-on: [push, pull_request]
-
-jobs:
-  varity_check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: "3.9"
-      - name: Install dependencies
-        run: pip install varity
-      - name: Run dynamic cycle checks
-        env:
-          VARITY_PROVIDER: ${{ secrets.VARITY_PROVIDER }}
-          VARITY_API_KEY: ${{ secrets.VARITY_API_KEY }}
-        run: |
-          # Example: Run 5 evaluation cycles on your test script
-          python test101.py --cycles 5
-```
-
-## How It Works
-
-## Core Architecture
-
-Varity governs a strict 5-stage deterministic evaluation flow:
-
-```mermaid
-graph TD;
-    A[Raw Response Payload] --> B[1. Claim Decomposer]
-    B --> C[2. Recursive Self-Verifier]
-    B --> D[3. Independent Cross-Check]
-    C --> E[4. Confidence Aggregator]
-    D --> E
-    E --> F[5. Correction Generator]
-    F --> G[Validated Output Structure]
-```
-
-1. **Claim Decomposition**: Segments cohesive text strings into isolated, atomic `Claim` schema nodes.
-2. **Recursive Self-Verification**: Executes isolated iterative passes across isolated claims (Depth 0...N), dynamically tracking historical verdict variance.
-3. **Cross-Checking**: Instantiates an identical external process verifying the claim devoid of the initial contextual bias.
-4. **Confidence Aggregator**: Maps the volume of boolean "flips" and base metric alignments to construct the total `vss_score`.
-5. **Correction Generation**: Automatically rebuilds text omitting nodes scored beneath the rigorous confidence threshold.
-```
-
-**Verdict Stability Score (VSS):** For each claim, Varity counts how many times the
-verdict flipped between `supported` and `contradicted` across recursive depths.
-A claim verified as `supported` at every depth receives VSS = 1.0. A claim that
-flips on every pass approaches VSS = 0.0. Claims below the configured
-`confidence_threshold` are flagged and eligible for automatic correction.
-
-```
-## Configuration Reference
-
-`VarityConfig` accepts the following parameters:
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `depth` | `int` | `1` | Number of recursive self-verification passes (0 = single pass) |
-| `confidence_threshold` | `float` | `0.5` | Claims scoring below this are flagged |
-| `vss_threshold` | `float` | `0.5` | Claims with VSS below this are flagged (independently of confidence) |
-| `strategy` | `str` | `"standard"` | Verification strategy (`"quick"`, `"standard"`, `"thorough"`) |
-| `max_claims` | `int` | `20` | Maximum number of claims to extract per response |
-| `enable_correction` | `bool` | `True` | Whether to generate corrected text for flagged claims |
-
-## Return Schema
-
-`CheckResult` contains:
-
-| Field | Type | Description |
-|---|---|---|
-| `original_response` | `str` | The input text that was evaluated |
-| `claims` | `list[Claim]` | All extracted atomic claims with individual scores |
-| `flagged_claims` | `list[Claim]` | Subset of claims below the confidence threshold |
-| `corrected_response` | `str \| None` | Auto-corrected text (if corrections were generated) |
-| `overall_confidence` | `float` | Weighted average confidence across all claims |
-| `vss_score` | `float` | Average VSS across all claims |
-| `verification_chain` | `list[VerificationStep]` | Full audit trail of every verification pass |
-| `duration_ms` | `int` | Wall-clock execution time in milliseconds |
-| `token_usage` | `dict` | Estimated token consumption breakdown |
-
-## Commercial Use Cases
-
-Because Varity mathematically filters out unstable generations, it serves as the perfect underlying engine for building high-value, hallucination-free applications:
-
-### 1. "Zero-Hallucination" Legal or Medical Writers
-General LLMs are dangerous in high-stakes fields because they can invent case studies or medical facts with complete semantic confidence. By piping raw LLM output through Varity (`depth=3`) and only rendering the `corrected_response` in your UI, you guarantee factuality for professionals who cannot afford hallucinations.
-
-### 2. Academic & SEO Fact-Checking Automation
-Content teams and researchers spend countless hours manually fact-checking AI outputs. Varity can be wrapped into a Chrome Extension or text-editor plugin where users highlight generated text and instantly receive a boolean breakdown of Verified vs. Hallucinated claims, drastically reducing manual audit times.
-
-## Stress Testing
-
-The included `test101.py` script runs Varity against a known-hallucination payload
-over a configurable number of cycles:
-
-```bash
-# Run 100 consecutive evaluation cycles
-python test101.py --cycles 100
-
-# Or configure via environment
-export VARITY_CYCLES=50
-python test101.py
-```
-
-## Development
-
-```bash
-# Clone and install in development mode
-git clone https://github.com/charchitd/Varity-v0.1.git
-cd varity
 pip install -e ".[dev]"
-
-# Run the test suite (76 unit tests + 10 integration tests)
 pytest tests/ -v
-
-# Lint and type-check
-ruff check .
-mypy --strict varity/
+ruff check varity/
+mypy varity/ --strict
+python -m build
+python -m varity.cli demo
 ```
 
-## License
+---
 
-Distributed under the MIT License. See [LICENSE](LICENSE) for details.
+## Benchmarks
+
+All numbers below are sourced from files in [`benchmarking/`](benchmarking/); see
+[`benchmarking/BENCHMARK_RESULTS.md`](benchmarking/BENCHMARK_RESULTS.md) for the full report
+and [`benchmarking/varity_benchmark_strategy.md`](benchmarking/varity_benchmark_strategy.md)
+for the original pre-run design (datasets, research questions, protocol).
+
+### Headline findings (status: 2026-11-19)
+
+| Question | Answer | Strength |
+|---|---|---|
+| Does "flag the response if any claim fails" work on long answers? | **No.** Flags 80–98% of correct 17-claim passages. | Strong (3 models) |
+| Does the false-flag rate grow with claim count? | **Yes**, consistent with 1 − (1 − p)ⁿ compounding. | Moderate |
+| Does a stricter "two calls must agree" flag fix it? | **No.** The two calls agree 81–95% of the time. | Solid |
+| Is VSS the best detector? | **No.** P(True) matches or beats it in almost every cell. | Moderate |
+| Does extra recursion depth help? | **No measurable gain** (42 / 41 / 41 true positives at d0/d1/d2). The original v0.1 depth effect did not replicate. | Weak (n=100) |
+| Can self-checks see confident errors? | **No** — on confidently-wrong answers, detectors are at or below chance. | Moderate |
+
+**The original v0.1 benchmark report (`Benchmarking/BENCHMARK_REPORT.md`, superseded) should
+not be cited** — its tables show identical tiny-sample cells and a WikiBio loader bug that
+labelled every passage factual. The results above are from the corrected v0.2/v0.2.1
+diagnostic re-run, retained here because they characterize this v0.1 pipeline's actual
+behavior before the v0.3 rearchitecture.
+
+### What this led to
+The any-flag aggregation rule and lack of depth benefit documented here are exactly what the
+v0.2.1 library reform (`response_risk`, calibrated thresholds) was built to address — carried
+forward into [Varity v0.3](../Varity%20v0.3/README.md), which replaced any-flag with a
+calibrated response-risk score and later added chunked decomposition for long documents.
+
+### Where things are
+| Item | Location |
+|---|---|
+| Original (superseded) v0.1 report | `benchmarking/benchmark_v0.2/` → see `BENCHMARK_RESULTS.md` §1 |
+| Diagnostic re-run design, preregistration, amendments | `benchmarking/benchmark_v0.2/preregistration.md`, `cost_estimate.md` |
+| Diagnostic re-run raw traces, tables, figures | `benchmarking/benchmark_v0.2/results/`, `tables/`, `figures/` |
+| Library reform (`response_risk`) validation | `benchmarking/benchmark_v0.2.1/validate.py`, `results.json` |
+| Full consolidated report | `benchmarking/BENCHMARK_RESULTS.md` |
+| Original benchmark strategy (pre-run design) | `benchmarking/varity_benchmark_strategy.md` |
+
+**Reproduce:** `python -m v02.analysis` from inside `benchmarking/benchmark_v0.2` (see
+`REPLICATION.md`); `python benchmarking/benchmark_v0.2.1/validate.py` for the offline
+validation.
+
+### Honest limitations
+- Two models (gpt-4o-mini, Qwen3.6-35b) in the main run; one random seed.
+- 56–61 passages per class — wide confidence intervals.
+- HaluEval has a length shortcut (answer-length AUROC 0.96) — a possible confound.
+- Dataset contamination cannot be ruled out.
+- Multiple secondary tests were run with no multiplicity correction.
