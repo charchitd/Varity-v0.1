@@ -113,10 +113,10 @@ python -m varity.cli demo
 ## Benchmarks
 
 Full writeup and reproduction guide:
-[`benchmarking/Benchmarking/PUBLISHABLE_RESULTS.md`](benchmarking/Benchmarking/PUBLISHABLE_RESULTS.md).
-Supporting docs: [`LARGESCALE_DATASET.md`](benchmarking/Benchmarking/LARGESCALE_DATASET.md),
-[`LONG_DOC_VALIDATION.md`](benchmarking/Benchmarking/LONG_DOC_VALIDATION.md),
-[`LONG_DOC_STUDY.md`](benchmarking/Benchmarking/LONG_DOC_STUDY.md).
+[`benchmarking/longdoc_chunking_results/PUBLISHABLE_RESULTS.md`](benchmarking/longdoc_chunking_results/PUBLISHABLE_RESULTS.md).
+Supporting docs: [`LARGESCALE_DATASET.md`](benchmarking/longdoc_chunking_results/LARGESCALE_DATASET.md),
+[`LONG_DOC_VALIDATION.md`](benchmarking/longdoc_chunking_results/LONG_DOC_VALIDATION.md),
+[`LONG_DOC_STUDY.md`](benchmarking/longdoc_chunking_results/LONG_DOC_STUDY.md).
 
 ### What's actually novel
 | Claim | Status |
@@ -167,7 +167,7 @@ ceiling to address.
 
 ### Reproduce
 ```bash
-cd "Varity v0.3/benchmarking/Benchmarking"
+cd "Varity v0.3/benchmarking/longdoc_chunking_results"
 python build_largescale_dataset.py     # rebuild dataset (already built at data/)
 python -u run_largescale_batched.py    # resumable; CHECKPOINTS = [6, 20, 40, 60, 80]
 ```
