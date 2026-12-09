@@ -62,6 +62,6 @@ Whether you are building high-stakes autonomous agents, legal writers, or automa
 
 📦 **Install it:** `pip install varity`
 💻 **View the Source:** [GitHub](https://github.com/charchitd/varity)
-🎮 **Run the Demo:** [Varity Interface](https://charchitd.github.io/Varity-v0.1/)
+🎮 **Run the Demo:** [Varity Interface](https://charchitd.github.io/varity/)
 
 *Read the full academic methodology in our repo at `docs/CONCEPTS.md`!*

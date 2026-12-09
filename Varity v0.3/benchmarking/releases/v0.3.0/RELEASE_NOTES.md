@@ -20,11 +20,11 @@ across chunk overlaps.
 
 ## Known limitations
 - The max_claims-vs-chunking ablation is still open — see
-  `Benchmarking/PUBLISHABLE_RESULTS.md` for details and the plan to close it.
+  `benchmarking/longdoc_chunking_results/PUBLISHABLE_RESULTS.md` for details and the plan to close it.
 
 ## Checklist before publish
 - [x] pyproject.toml version is `0.3.0`
-- [x] Benchmark artifacts committed (`Benchmarking/`)
+- [x] Benchmark artifacts committed (`benchmarking/`)
 - [ ] Build sdist + wheel
 - [ ] Upload to PyPI via twine
 - [ ] Tag `v0.3.0` on this branch after upload
