@@ -110,6 +110,22 @@ python -m varity.cli demo
 
 ---
 
+## Changelog
+- **0.3.3** — README/docs fixes: corrected `benchmarking/` casing in reproduction steps,
+  fixed stale `Varity-v0.1` repo links in `docs/index.html` and `docs/medium_post.md`.
+  No functional changes.
+- **0.3.2** — Replaced the ASCII architecture diagram with a static SVG
+  (`docs/assets/longdoc_architecture.svg`). README-only.
+- **0.3.1** — README rewrite: "What's New" section for the v0.3.0 chunking architecture
+  and long-document benchmark summary. README-only.
+- **0.3.0** — Long-document chunked decomposition architecture: per-chunk claim
+  verification with stable IDs, section-aware risk scoring, duplicate-claim removal
+  across chunk overlaps, and a cross-provider verification path.
+
+Full per-release notes: [`benchmarking/releases/`](benchmarking/releases/).
+
+---
+
 ## Benchmarks
 
 Full writeup and reproduction guide:
@@ -171,7 +187,7 @@ cd "Varity v0.3/benchmarking/longdoc_chunking_results"
 python build_largescale_dataset.py     # rebuild dataset (already built at data/)
 python -u run_largescale_batched.py    # resumable; CHECKPOINTS = [6, 20, 40, 60, 80]
 ```
-Requires `OPENROUTER_API_KEY` in `.env` inside `Benchmarking/`. If any result row has
+Requires `OPENROUTER_API_KEY` in `.env` inside `benchmarking/longdoc_chunking_results/`. If any result row has
 `num_claims == 0` in both conditions, it's a provider failure (rate limit/key cap) — purge
 and re-run those `doc_id`s before trusting cumulative stats (see PUBLISHABLE_RESULTS.md §8).
 
