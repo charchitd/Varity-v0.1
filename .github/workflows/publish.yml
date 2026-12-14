@@ -37,12 +37,14 @@ jobs:
           python-version: "3.11"
       - run: pip install build
       - run: python -m build
+      - name: Stage dist for publish action (avoids space in folder name)
+        run: mv dist "$GITHUB_WORKSPACE/publish-dist"
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           # Uses OIDC Trusted Publishing natively (requires id-token: write)
           skip_existing: true
-          packages-dir: "Varity v0.3/dist"
+          packages-dir: publish-dist
 
   release:
     needs: build-and-publish
