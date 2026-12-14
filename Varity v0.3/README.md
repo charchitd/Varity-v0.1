@@ -111,6 +111,11 @@ python -m varity.cli demo
 ---
 
 ## Changelog
+- **0.3.4** — Repo reorganized into version-scoped folders (`Varity v0.1/`, `Varity v0.3/`);
+  CI/publish workflows updated for the new layout and a Python 3.9 runner that GitHub no
+  longer supports was dropped from the test matrix; fixed a lint-config bug (a stray
+  `ruff.toml` was silently overriding `pyproject.toml`'s rule selection) and the lint
+  findings it uncovered. No functional changes.
 - **0.3.3** — README/docs fixes: corrected `benchmarking/` casing in reproduction steps,
   fixed stale `Varity-v0.1` repo links in `docs/index.html` and `docs/medium_post.md`.
   No functional changes.

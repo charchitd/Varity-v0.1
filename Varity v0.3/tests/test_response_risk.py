@@ -30,7 +30,7 @@ def _step(claim: Claim, depth: int, verdict: str) -> VerificationStep:
 
 
 def test_version_bumped() -> None:
-    assert varity.__version__ == "0.3.3"
+    assert varity.__version__ == "0.3.4"
 
 
 def test_claim_risk_uses_depth0_and_cross_only() -> None:
