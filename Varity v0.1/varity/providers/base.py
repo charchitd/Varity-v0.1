@@ -115,7 +115,7 @@ class BaseLLMProvider(ABC):
     # Context manager support
     # ------------------------------------------------------------------
 
-    async def __aenter__(self) -> "BaseLLMProvider":
+    async def __aenter__(self) -> BaseLLMProvider:
         """Enter the async context manager.
 
         Returns:

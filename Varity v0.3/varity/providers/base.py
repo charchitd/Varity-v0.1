@@ -115,7 +115,7 @@ class BaseLLMProvider(ABC):
     # Context manager support
     # ------------------------------------------------------------------
 
-    async def __aenter__(self) -> "BaseLLMProvider":
+    async def __aenter__(self) -> BaseLLMProvider:
         """Enter the async context manager.
 
         Returns:
@@ -166,7 +166,7 @@ class BaseLLMProvider(ABC):
                     last_exc = exc
                     # Respect Retry-After header (seconds)
                     retry_after = exc.response.headers.get("Retry-After")
-                    
+
                     try:
                         wait_time = float(retry_after) if retry_after else delay
                     except (ValueError, TypeError):

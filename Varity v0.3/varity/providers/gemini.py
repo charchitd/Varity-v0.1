@@ -83,7 +83,7 @@ class GeminiProvider(BaseLLMProvider):
                                 if "PerDay" in v.get("quotaId", ""):
                                     is_exhausted = True
                                     break
-                    
+
                     if is_exhausted:
                         raise QuotaExceededError(
                             "Gemini: Daily request quota exhausted. "
